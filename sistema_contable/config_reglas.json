@@ -109,10 +109,14 @@
   "estatus_sat_timeout": 15,
   "estatus_sat_horas_cache": 24,
 
-  "_boveda": "Boveda cifrada de e.firma. ruta_boveda puede apuntar a una carpeta sincronizada (OneDrive, Google Drive, Dropbox) para abrirla desde cualquier equipo: el archivo ya sale cifrado. No la abras en dos equipos a la vez.",
-  "ruta_boveda": "boveda/boveda.enc",
+  "_carpetas": "El sistema crea solo la carpeta SistemaContable con descargas/, depurado/ y boveda/ (mismos nombres en cualquier equipo). carpeta_base = donde se crea SistemaContable (vacio = tu carpeta de usuario). Para trabajar desde cualquier equipo pon aqui la unidad de Cryptomator ya desbloqueada (ej. \"X:\\\\\"), que vive dentro de tu Google Drive. Deja vacias las otras tres para usar los nombres predefinidos.",
+  "carpeta_base": "",
+  "carpeta_descargas": "",
+  "carpeta_depurado": "",
+
+  "_boveda": "Boveda cifrada de e.firma (ya va cifrada con tu frase). ruta_boveda vacia = SistemaContable/boveda/boveda.enc. Puedes apuntarla a una carpeta normal de Google Drive para abrirla desde otro equipo. No la abras en dos equipos a la vez.",
+  "ruta_boveda": "",
   "boveda_minutos_inactividad": 15,
-  "carpeta_descargas": "descargas",
 
   "_alertas": "Avisos que no cambian la suma: nota de credito sin relacion, descripcion generica, PUE con forma 99, retenciones faltantes o mal calculadas, datos del receptor, proveedor 69-B presunto.",
   "alertas": true,

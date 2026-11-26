@@ -25,6 +25,26 @@ También funciona por consola:
 python procesador_cfdi.py "Emitidas Agosto.xlsx" "Recibidas Agosto.xlsx" "Pagos Agosto.xlsx"
 ```
 
+## Carpetas fijas y trabajo desde varios equipos
+
+El sistema crea solo la carpeta `SistemaContable` (mismo nombre en cualquier equipo):
+
+```
+SistemaContable/
+  descargas/<RFC>/<emitidos|recibidos>/   lo que baja del SAT, ordenado por contribuyente
+  depurado/<RFC>/                         Excel depurado (copia automática de cada reporte)
+  boveda/boveda.enc                       e.firma cifrada con tu frase maestra
+```
+
+Por defecto se crea en tu carpeta de usuario. Para trabajar desde cualquier equipo:
+
+1. Instala **Google Drive para escritorio** y **Cryptomator** en cada equipo.
+2. Crea una bóveda de Cryptomator dentro de tu carpeta de Google Drive y desbloquéala (queda como una unidad, p. ej. `X:\`).
+3. En `config_reglas.json` pon `"carpeta_base": "X:\\"`. Opcional: `"ruta_boveda"` apuntando a una carpeta normal de Drive (la bóveda de e.firma ya va cifrada).
+4. En `/contribuyentes`, sección **4 · Carpetas de trabajo**, pulsa **Depurar toda la carpeta** para procesar todo lo de un contribuyente.
+
+Usa un solo equipo a la vez. Si cambias `carpeta_base`, mueve a mano lo que ya tengas en la carpeta anterior.
+
 ## Archivos
 
 | Archivo | Qué hace |

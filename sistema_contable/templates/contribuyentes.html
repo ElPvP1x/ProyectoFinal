@@ -120,6 +120,16 @@
         <input type="checkbox" id="chkEstatus" style="width:auto"> Verificar cancelaciones en el SAT al procesar</label>
     </div>
   </section>
+
+  <!-- 4. CARPETAS -->
+  <section id="secCarpetas">
+    <h2>4 · Carpetas de trabajo</h2>
+    <p class="nota">Todo vive en una carpeta con nombre fijo que el sistema crea solo: lo que baja del SAT llega a
+      <b>descargas</b>, ordenado por contribuyente, y lo depurado se guarda en <b>depurado</b>.</p>
+    <div id="rutasCarpetas" class="nota mono" style="margin-bottom:10px"></div>
+    <div id="tablaCarpetas"></div>
+    <div class="acciones"><button class="fantasma" id="btnCarpetas">Actualizar carpetas</button></div>
+  </section>
 </main>
 
 <script>
@@ -268,7 +278,26 @@ $('#btnSolicitar').onclick = async () => {
 };
 $('#btnRefrescar').onclick = solicitudes;
 
+/* ---------- Carpetas ---------- */
+async function carpetas(){
+  const j = await api('/sat/carpetas'); if (!j.ok) return;
+  $('#rutasCarpetas').innerHTML = 'Raíz: ' + esc(j.raiz) + '<br>Descargas: ' + esc(j.descargas) +
+    '<br>Depurado: ' + esc(j.depurado) + '<br>Bóveda: ' + esc(j.boveda);
+  if (!j.contribuyentes.length) { $('#tablaCarpetas').innerHTML = '<p class="nota">Aún no hay descargas. Cuando bajes algo del SAT (o pegues ZIP/XML en descargas/&lt;RFC&gt;/), aparece aquí.</p>'; return; }
+  $('#tablaCarpetas').innerHTML = '<table><tr><th>RFC</th><th>ZIP/XML listos</th><th></th></tr>' +
+    j.contribuyentes.map(c => `<tr><td class="mono">${esc(c.rfc)}</td><td>${c.archivos}</td>
+      <td><button class="primario" data-carpeta="${esc(c.rfc)}" ${c.archivos ? '' : 'disabled'}>Depurar toda la carpeta</button></td></tr>`).join('') + '</table>';
+  document.querySelectorAll('[data-carpeta]').forEach(b => b.onclick = async () => {
+    b.disabled = true; b.textContent = 'Procesando…';
+    const r = await post('/sat/procesar_carpeta', {rfc: b.dataset.carpeta, verificar_estatus_sat: $('#chkEstatus').checked});
+    if (!r.ok) { b.disabled = false; b.textContent = 'Depurar toda la carpeta'; return msg('error', r.error); }
+    location.href = '/?resultado=' + encodeURIComponent(r.id_sesion);
+  });
+}
+$('#btnCarpetas').onclick = carpetas;
+
 estado();
+carpetas();
 </script>
 </body>
 </html>

@@ -8,6 +8,7 @@ Abrir:      http://127.0.0.1:5000
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import tempfile
 import traceback
@@ -58,17 +59,64 @@ app.config["TEMPLATES_AUTO_RELOAD"] = True
 RESULTADOS: Dict[str, Dict[str, Any]] = {}
 
 
-# ---- Boveda de e.firma y descarga del SAT ---------------------------------
-def _ruta_boveda() -> str:
-    ruta = str(cargar_config().get("ruta_boveda") or os.path.join("boveda", "boveda.enc"))
+# ---- Carpetas fijas --------------------------------------------------------
+# Mismos nombres en cualquier equipo. Si no existen, el sistema las crea solo:
+#   <carpeta_base>/SistemaContable/descargas/<RFC>/<emitidos|recibidos>/   (lo que baja del SAT)
+#   <carpeta_base>/SistemaContable/depurado/<RFC>/                          (Excel depurado)
+#   <carpeta_base>/SistemaContable/boveda/boveda.enc                        (e.firma cifrada)
+# "carpeta_base" (config_reglas.json) es donde se crea "SistemaContable": vacia = tu carpeta de
+# usuario; para trabajar desde cualquier equipo, apunta a la unidad de Cryptomator desbloqueada.
+NOMBRE_RAIZ = "SistemaContable"
+SUB_DESCARGAS, SUB_DEPURADO, SUB_BOVEDA = "descargas", "depurado", "boveda"
+RFC_VALIDO = re.compile(r"^[A-Z&Ñ0-9]{12,13}$")
+
+
+def _absoluta(ruta: str) -> str:
+    ruta = os.path.expanduser(ruta)
     return ruta if os.path.isabs(ruta) else os.path.join(BASE_DIR, ruta)
 
 
+def _raiz() -> str:
+    base = str(cargar_config().get("carpeta_base") or "").strip()
+    return os.path.join(_absoluta(base) if base else os.path.expanduser("~"), NOMBRE_RAIZ)
+
+
+def _carpeta(clave: str, sub: str) -> str:
+    """Ruta de una carpeta: la que fije el usuario en la config o la predefinida dentro de la raiz."""
+    puesta = str(cargar_config().get(clave) or "").strip()
+    return _absoluta(puesta) if puesta else os.path.join(_raiz(), sub)
+
+
+def _ruta_boveda() -> str:
+    puesta = str(cargar_config().get("ruta_boveda") or "").strip()
+    return _absoluta(puesta) if puesta else os.path.join(_raiz(), SUB_BOVEDA, "boveda.enc")
+
+
+def _asegurar_carpetas() -> None:
+    """Crea las carpetas predefinidas si el equipo no las tiene."""
+    for ruta in (_raiz(), _carpeta("carpeta_descargas", SUB_DESCARGAS),
+                 _carpeta("carpeta_depurado", SUB_DEPURADO), os.path.dirname(_ruta_boveda())):
+        os.makedirs(ruta, exist_ok=True)
+
+
+def _migrar_boveda_anterior() -> None:
+    """Versiones anteriores guardaban la boveda dentro del proyecto: la mueve al sitio nuevo (una vez)."""
+    nueva = _ruta_boveda()
+    vieja = os.path.join(BASE_DIR, "boveda", "boveda.enc")
+    if os.path.isfile(vieja) and not os.path.exists(nueva) \
+            and os.path.abspath(vieja) != os.path.abspath(nueva):
+        os.makedirs(os.path.dirname(nueva), exist_ok=True)
+        for sufijo in ("", ".bak"):
+            if os.path.isfile(vieja + sufijo):
+                shutil.move(vieja + sufijo, nueva + sufijo)
+
+
+# ---- Boveda de e.firma y descarga del SAT ---------------------------------
 _cfg0 = cargar_config()
+_migrar_boveda_anterior()
+_asegurar_carpetas()
 BOVEDA = Boveda(_ruta_boveda(), float(_cfg0.get("boveda_minutos_inactividad", 15)))
-_carpeta_desc = str(_cfg0.get("carpeta_descargas") or "descargas")
-DESCARGA = DescargaSAT(BOVEDA, _carpeta_desc if os.path.isabs(_carpeta_desc)
-                       else os.path.join(BASE_DIR, _carpeta_desc))
+DESCARGA = DescargaSAT(BOVEDA, _carpeta("carpeta_descargas", SUB_DESCARGAS))
 HOSTS_OK = {"127.0.0.1", "localhost", "[::1]"}
 
 
@@ -138,6 +186,21 @@ def ver_config():
     return jsonify(cargar_config())
 
 
+def _guardar_depurado(ruta_excel: str, cfg: Dict[str, Any]) -> str:
+    """Copia el Excel depurado a depurado/<RFC>/ (o GENERAL si no se sabe el contribuyente)."""
+    rfc = str(cfg.get("rfc_contribuyente") or "").strip().upper()
+    sub = rfc if RFC_VALIDO.match(rfc) else "GENERAL"
+    try:
+        destino = os.path.join(_carpeta("carpeta_depurado", SUB_DEPURADO), sub)
+        os.makedirs(destino, exist_ok=True)
+        final = os.path.join(destino, os.path.basename(ruta_excel))
+        shutil.copy2(ruta_excel, final)
+        return final
+    except OSError:
+        traceback.print_exc()
+        return ""          # no impide mostrar el resultado; el Excel sigue disponible para bajarse
+
+
 def _responder(rutas: List[str], id_sesion: str, carpeta: str, cfg: Dict[str, Any]):
     """Procesa las rutas, arma el Excel y la respuesta del dashboard."""
     df, totales, diagnosticos = procesar_archivos(rutas, cfg)
@@ -150,6 +213,7 @@ def _responder(rutas: List[str], id_sesion: str, carpeta: str, cfg: Dict[str, An
     nombre_excel = f"Reporte_CFDI_{datetime.now():%Y%m%d_%H%M}.xlsx"
     ruta_excel = os.path.join(carpeta, nombre_excel)
     exportar_excel(df, totales, ruta_excel)
+    ruta_depurado = _guardar_depurado(ruta_excel, cfg)
 
     cols = COLUMNAS_TABLA + COLUMNAS_RESULTADO
 
@@ -181,6 +245,7 @@ def _responder(rutas: List[str], id_sesion: str, carpeta: str, cfg: Dict[str, An
         "ok": True,
         "id_sesion": id_sesion,
         "archivo_excel": nombre_excel,
+        "ruta_depurado": ruta_depurado,
         "totales": totales,
         "diagnosticos": diagnosticos,
         "limite_previa": LIMITE_PREVIA,
@@ -383,6 +448,55 @@ def sat_procesar():
         cfg["verificar_estatus_sat"] = True
     if d.get("rfc"):
         cfg["rfc_contribuyente"] = str(d["rfc"]).upper()
+    try:
+        return _responder(rutas, id_sesion, carpeta, cfg)
+    except Exception as exc:  # noqa: BLE001
+        traceback.print_exc()
+        return jsonify({"ok": False, "error": f"{type(exc).__name__}: {exc}"}), 500
+
+
+def _archivos_de(rfc: str) -> List[str]:
+    """ZIP y XML ya descargados de un contribuyente (descargas/<RFC>/**)."""
+    base = os.path.join(_carpeta("carpeta_descargas", SUB_DESCARGAS), rfc)
+    encontrados: List[str] = []
+    for raiz, _dirs, nombres in os.walk(base):
+        encontrados += [os.path.join(raiz, n) for n in sorted(nombres)
+                        if os.path.splitext(n)[1].lower() in {".zip", ".xml"}]
+    return encontrados
+
+
+@app.route("/sat/carpetas")
+def sat_carpetas():
+    """Rutas fijas y, por contribuyente, cuantos archivos hay listos para depurar."""
+    _asegurar_carpetas()
+    desc = _carpeta("carpeta_descargas", SUB_DESCARGAS)
+    contribuyentes = []
+    for nombre in sorted(os.listdir(desc)):
+        if RFC_VALIDO.match(nombre) and os.path.isdir(os.path.join(desc, nombre)):
+            contribuyentes.append({"rfc": nombre, "archivos": len(_archivos_de(nombre))})
+    return jsonify({"ok": True, "raiz": _raiz(), "descargas": desc,
+                    "depurado": _carpeta("carpeta_depurado", SUB_DEPURADO),
+                    "boveda": _ruta_boveda(), "contribuyentes": contribuyentes})
+
+
+@app.route("/sat/procesar_carpeta", methods=["POST"])
+def sat_procesar_carpeta():
+    """Depura de una vez todo lo que hay en la carpeta de un contribuyente."""
+    d = request.get_json(silent=True) or {}
+    rfc = str(d.get("rfc", "")).strip().upper()
+    if not RFC_VALIDO.match(rfc):
+        return _error(ValueError("RFC no valido."))
+    rutas = _archivos_de(rfc)
+    if not rutas:
+        return _error(ValueError(f"No hay ZIP ni XML en descargas/{rfc}."), 404)
+    _purgar()
+    id_sesion = uuid_lib.uuid4().hex[:12]
+    carpeta = os.path.join(CARPETA_TRABAJO, id_sesion)
+    os.makedirs(carpeta, exist_ok=True)
+    cfg = cargar_config()
+    cfg["rfc_contribuyente"] = rfc
+    if d.get("verificar_estatus_sat"):
+        cfg["verificar_estatus_sat"] = True
     try:
         return _responder(rutas, id_sesion, carpeta, cfg)
     except Exception as exc:  # noqa: BLE001

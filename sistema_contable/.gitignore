@@ -7,6 +7,8 @@ boveda/
 *.cer
 *.key
 descargas/
+depurado/
+SistemaContable/
 cache_estatus_sat.json
 tipo_cambio_cache.json
 *.log
