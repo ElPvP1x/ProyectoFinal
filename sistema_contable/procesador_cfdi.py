@@ -1333,6 +1333,19 @@ def _suma(sub: pd.DataFrame, col: str) -> float:
     return round(float(pd.to_numeric(sub[col], errors="coerce").fillna(0).sum()), 2)
 
 
+def _suma_neta(sub: pd.DataFrame, col: str) -> float:
+    """
+    Como _suma, pero las notas de credito (tipo E) restan. Solo importa con
+    notas_credito = "restar": ahi las notas entran en la suma y sus bases e IVA
+    vienen en positivo, asi que sin esto se sumaban en lugar de descontarse.
+    """
+    if sub is None or sub.empty or col not in sub.columns:
+        return 0.0
+    valores = pd.to_numeric(sub[col], errors="coerce").fillna(0)
+    signo = (sub["Tipo Comprobante"] == "E").map({True: -1.0, False: 1.0})
+    return round(float((valores * signo).sum()), 2)
+
+
 def sumar_por_moneda(df: pd.DataFrame,
                      columnas: Optional[List[str]] = None) -> List[Dict[str, Any]]:
     """
@@ -1397,7 +1410,7 @@ def calcular_bloque(sub: pd.DataFrame, origen: str) -> Dict[str, Any]:
         "total": _suma(suma, "Importe Computado"),
         "subtotal": _suma(suma, "Subtotal"),
         "descuento": _suma(suma, "Descuento"),
-        "iva": _suma(suma, "IVA"),
+        "iva": _suma_neta(suma, "IVA"),
         "iva_acreditable": _suma(sub, "IVA Acreditable"),
         "ieps": _suma(suma, "IEPS"),
         "iva_retenido": _suma(suma, "IVA Retenido"),
@@ -1407,12 +1420,12 @@ def calcular_bloque(sub: pd.DataFrame, origen: str) -> Dict[str, Any]:
         "deducciones": _suma(suma, "Deducciones"),
         "otros_pagos": _suma(suma, "Otros Pagos"),
         "neto_pagado": _suma(suma, "Total"),
-        "base_16": _suma(suma, "Base 16"),
-        "base_8": _suma(suma, "Base 8"),
-        "base_0": _suma(suma, "Base 0"),
-        "base_exento": _suma(suma, "Base Exento"),
-        "base_sin_clasificar": _suma(suma, "Base Sin Clasificar"),
-        "iva_8": _suma(suma, "IVA Tasa 8"),
+        "base_16": _suma_neta(suma, "Base 16"),
+        "base_8": _suma_neta(suma, "Base 8"),
+        "base_0": _suma_neta(suma, "Base 0"),
+        "base_exento": _suma_neta(suma, "Base Exento"),
+        "base_sin_clasificar": _suma_neta(suma, "Base Sin Clasificar"),
+        "iva_8": _suma_neta(suma, "IVA Tasa 8"),
         "deducciones_personales": {
             "conteo": int((sub["Regla Aplicada"] == "Deduccion personal").sum()),
             "monto": _suma(sub[sub["Regla Aplicada"] == "Deduccion personal"],
@@ -1711,7 +1724,8 @@ def _filas_resumen(totales: Dict[str, Any]) -> List[Tuple[Any, Any]]:
     f += [
         ("", ""),
         ("--- Excluido de la sumatoria ---", ""),
-        (f"Notas de credito ({totales.get('conteo_notas_credito', 0)} CFDI)",
+        (f"Notas de credito ({totales.get('conteo_notas_credito', 0)} CFDI)"
+         + (" - ya restadas del total" if totales.get("modo_notas_credito") == "restar" else ""),
          totales.get("total_notas_credito", 0)),
         (f"PPD sin REP ({totales.get('conteo_ppd_excluido', 0)} CFDI)",
          totales.get("total_ppd_excluido", 0)),
@@ -1772,7 +1786,8 @@ def _filas_resumen(totales: Dict[str, Any]) -> List[Tuple[Any, Any]]:
             if bloque.get(clave):
                 f.append((f"   {etiqueta}", bloque[clave]))
         if bloque["notas_credito"]["conteo"]:
-            f.append((f"   (excluido) Notas de credito x{bloque['notas_credito']['conteo']}",
+            marca = "(restadas)" if totales.get("modo_notas_credito") == "restar" else "(excluido)"
+            f.append((f"   {marca} Notas de credito x{bloque['notas_credito']['conteo']}",
                       bloque["notas_credito"]["monto"]))
         if bloque["ppd_excluido"]["conteo"]:
             f.append((f"   (excluido) PPD sin REP x{bloque['ppd_excluido']['conteo']}",
@@ -2350,6 +2365,8 @@ def procesar_archivos(rutas: List[str], config: Optional[Dict[str, Any]] = None,
 
     df = aplicar_reglas(df, cfg)
     totales = calcular_totales(df)
+    totales["modo_notas_credito"] = ("restar" if str(cfg.get("notas_credito", "excluir")).lower() == "restar"
+                                     else "excluir")
     totales["tipos_cambio"] = tipos_cambio
     totales["estatus_sat"] = totales_sat or {}
     totales["deducciones_personales_tope"] = _tope_global_personales(df, cfg)

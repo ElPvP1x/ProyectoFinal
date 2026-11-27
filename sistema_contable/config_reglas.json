@@ -10,8 +10,8 @@
   "_nomina_suma": "percepciones = el gasto de nomina es el total de percepciones + otros pagos (el ISR retenido tambien es erogacion del patron). total = suma el neto depositado.",
   "nomina_suma": "percepciones",
 
-  "_notas_credito": "excluir = se informan pero NO entran en la suma (lo que pediste). restar = se descuentan del total, como antes.",
-  "notas_credito": "excluir",
+  "_notas_credito": "restar = las notas de credito se descuentan de la suma y de la base de su tasa (asi las trabaja el contador). excluir = se informan pero NO entran en la suma.",
+  "notas_credito": "restar",
 
   "_divisas": "Todo el dashboard trabaja en MXN. modo_tipo_cambio: 'actual' usa la tasa de hoy; 'fecha' usa la del dia de cada CFDI. tipos_cambio_fijos manda sobre todo: capturalo con el tipo de cambio DOF, que es el unico valido fiscalmente (Art. 20 CFF).",
   "_iva_por_defecto": "Si un CFDI no trae NI subtotal NI impuestos, el sistema solo conoce el Total y lo marca como incompleto. Pon 0.16 para que lo desglose asumiendo IVA del 16%.",

@@ -288,7 +288,7 @@ function render(){
     <div class="kpi neutro"><h4>Comprobantes</h4><div class="v">${t.conteo_total}</div>
       <small>${t.conteo_suma} suman · ${t.conteo_total - t.conteo_suma} quedan fuera</small></div>
     <div class="kpi resta"><h4>Notas de crédito</h4><div class="v chico">${mx(t.total_notas_credito)}</div>
-      <small>${t.conteo_notas_credito} CFDI · <b>no</b> entran en la suma</small></div>
+      <small>${t.conteo_notas_credito} CFDI · ${t.modo_notas_credito === 'restar' ? 'se <b>restan</b> de la suma' : '<b>no</b> entran en la suma'}</small></div>
     <div class="kpi alerta"><h4>PPD sin REP</h4><div class="v chico">${mx(t.total_ppd_excluido)}</div>
       <small>${t.conteo_ppd_excluido} CFDI · suman cuando llegue su pago</small></div>
     <div class="kpi resta"><h4>Rechazado por reglas</h4><div class="v chico">${mx(t.total_rechazado)}</div>
@@ -307,7 +307,7 @@ function render(){
 
   pintarPerfil(t.perfil);
   pintarTasas(t.desglose_tasas);
-  pintarBloques(t.bloques || []);
+  pintarBloques(t.bloques || [], t.modo_notas_credito);
   pintarAvisos(t);
 
   const orden = datos.orden_tablas || [];
@@ -401,7 +401,7 @@ function linea(etiqueta, valor, clase){
   if (!valor) return '';
   return `<dt class="${clase||''}">${etiqueta}</dt><dd class="${clase||''}">${mx(valor)}</dd>`;
 }
-function pintarBloques(bloques){
+function pintarBloques(bloques, modoNotas){
   $('#tituloBloques').textContent = `Detalle por archivo (${bloques.length})`;
   $('#bloques').innerHTML = bloques.map(b => {
     let detalle = '';
@@ -422,7 +422,8 @@ function pintarBloques(bloques){
                         (b.deducciones_personales||{}).monto, 'fuera')
                 + linea(`Combustible sin medio bancario ×${(b.combustible_rechazado||{}).conteo}`,
                         (b.combustible_rechazado||{}).monto, 'fuera')
-                + linea(`Notas de crédito ×${b.notas_credito.conteo}`, b.notas_credito.monto, 'fuera')
+                + linea(`Notas de crédito ×${b.notas_credito.conteo}` + (modoNotas === 'restar' ? ' (ya restadas)' : ''),
+                        b.notas_credito.monto, 'fuera')
                 + linea(`PPD sin REP ×${b.ppd_excluido.conteo}`, b.ppd_excluido.monto, 'fuera')
                 + linea(`Rechazados ×${b.rechazado.conteo}`, b.rechazado.monto, 'fuera');
 

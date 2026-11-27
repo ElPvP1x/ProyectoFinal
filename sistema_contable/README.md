@@ -103,8 +103,9 @@ que entra, ni antes ni después.
 ## Reglas
 
 1. **Notas de crédito** — si el tipo dice `NotaCredito`, `Nota de Crédito` o `E`,
-   el CFDI **se informa pero no entra en la sumatoria**, en cualquiera de los cinco
-   archivos. Con `"notas_credito": "restar"` vuelve al comportamiento de restarlas.
+   el CFDI **se resta** de la sumatoria y de la base de su tasa (así las trabaja el
+   contador), en cualquiera de los cinco archivos. Con `"notas_credito": "excluir"`
+   solo se informan y no entran en la suma.
 2. **PPD** — una factura timbrada en parcialidades no suma: acumula o deduce
    cuando llega su REP. No se marca como rechazo, se marca como pendiente.
 3. **Tope de efectivo** — forma de pago `01` por `>= tope_efectivo` ($2,000) no es
