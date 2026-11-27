@@ -1093,6 +1093,8 @@ def aplicar_reglas(df: pd.DataFrame, config: Dict[str, Any]) -> pd.DataFrame:
     palabras_combustible = [normalizar(p) for p in
                             config.get("palabras_combustible", []) if normalizar(p)]
     modo_nc = str(config.get("notas_credito", "excluir")).lower()
+    # IVA de los complementos de pago (REP): una factura PPD acredita su IVA cuando se paga.
+    iva_en_reps = bool(config.get("iva_acreditable_complementos_pago", True))
     ctx = reglas_md.construir_contexto(config, os.path.dirname(os.path.abspath(__file__)))
 
     aceptado, suma, importe, base_all, motivo, clasif, regla = [], [], [], [], [], [], []
@@ -1149,6 +1151,8 @@ def aplicar_reglas(df: pd.DataFrame, config: Dict[str, Any]) -> pd.DataFrame:
             else:
                 etiqueta = FORMAS_PAGO.get(f["Forma Pago"], "Forma no especificada")
                 cls, rg = f"Pago: {etiqueta}", "Regla 6"
+                if iva_en_reps:
+                    iva_especial = float(f.get("IVA") or 0)   # IVA acreditable al pagar (LIVA 5-III)
 
         # ---- NOMINAS -----------------------------------------------------
         elif origen == "NOMINAS":
@@ -1491,7 +1495,8 @@ def calcular_totales(df: pd.DataFrame) -> Dict[str, Any]:
     ingresos = por_origen.get("EMITIDAS", {}).get("total", 0.0)
     otros = sum(b["total"] for b in bloques if b["origen"] not in gasto + ["EMITIDAS"])
 
-    iva_acreditable = sum(por_origen[o]["iva_acreditable"] for o in ("RECIBIDAS", "EGRESOS")
+    # PAGOS: IVA de los complementos de pago recibidos (el de las facturas PPD, al pagarse).
+    iva_acreditable = sum(por_origen[o]["iva_acreditable"] for o in ("RECIBIDAS", "EGRESOS", "PAGOS")
                           if o in por_origen)
 
     # --- Desglose por tasa de lo que se compro y se pago ------------------
@@ -1674,7 +1679,7 @@ def _filas_resumen(totales: Dict[str, Any]) -> List[Tuple[Any, Any]]:
         ("TOTAL DEDUCIBLE (gastos + nomina + REP)", totales.get("total_deducible", 0)),
         ("", ""),
         ("IVA trasladado (de lo emitido)", totales.get("iva_trasladado", 0)),
-        ("IVA acreditable (de lo recibido)", totales.get("iva_acreditable", 0)),
+        ("IVA acreditable (recibido + complementos de pago)", totales.get("iva_acreditable", 0)),
         ("IEPS", totales.get("total_ieps", 0)),
         ("IVA retenido", totales.get("total_iva_retenido", 0)),
         ("ISR retenido", totales.get("total_isr_retenido", 0)),

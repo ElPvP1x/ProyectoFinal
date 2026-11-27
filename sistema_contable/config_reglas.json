@@ -103,7 +103,10 @@
   "uma_diaria": 117.31,
   "ingresos_anuales": null,
 
-  "_estatus_sat": "Consulta en linea el estatus de cada CFDI en el SAT (vigente, cancelado, en proceso de cancelacion). No necesita e.firma. Tarda: unos 2 minutos por cada mil CFDI. Un CFDI cancelado nunca suma. Con divisas, el SAT compara contra el total original.",
+  "_iva_complementos": "true = el IVA de los complementos de pago (REP) recibidos se suma al IVA acreditable, que es cuando se acredita el de una factura PPD. Un REP pagado en efectivo por el tope o mas no cuenta. false = solo el IVA de las facturas PUE.",
+  "iva_acreditable_complementos_pago": true,
+
+  "_estatus_sat":"Consulta en linea el estatus de cada CFDI en el SAT (vigente, cancelado, en proceso de cancelacion). No necesita e.firma. Tarda: unos 2 minutos por cada mil CFDI. Un CFDI cancelado nunca suma. Con divisas, el SAT compara contra el total original.",
   "verificar_estatus_sat": false,
   "estatus_sat_hilos": 4,
   "estatus_sat_timeout": 15,
