@@ -1,32 +1,56 @@
 {
-  "elementos_bronce": 5234,
-  "validos": 5234,
+  "elementos_bronce": 5238,
+  "validos": 5238,
   "cuarentena": 0,
   "motivos_cuarentena": {},
   "por_categoria": {
-    "banco": 5025,
+    "banco": 5029,
     "despacho_contable": 83,
     "oficina_sat": 63,
     "recaudacion_local": 58,
     "asesor_fiscal": 5
   },
   "asignacion": {
-    "dentro": 5227,
+    "dentro": 5231,
     "mas_cercana_5km": 7
   },
   "entidades": 32,
   "entidades_sin_despachos": 5,
   "denue": {
-    "capturado": false
+    "capturado": true,
+    "reutilizado": false,
+    "capturas_descartadas": [],
+    "registros": 16988,
+    "validos": 16988,
+    "cuarentena": 0,
+    "por_clase": {
+      "contabilidad_y_auditoria": 16398,
+      "otros_contabilidad": 590
+    },
+    "de_11_o_mas_personas": 1701,
+    "concordancia_entidad_pct": 99.99,
+    "asignacion": {
+      "dentro": 16961,
+      "mas_cercana_5km": 27
+    },
+    "osm_entre_denue_pct": 0.52,
+    "municipios_con_despachos": 992,
+    "linaje": {
+      "fuente": "inegi_denue",
+      "serie": "denue_sector54",
+      "archivo_bronce": "datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip",
+      "sha256_bronce": "f45285df388328968d6896baa94e35e72480294371942dcf02f54243c0770fd8",
+      "fecha_ingesta": "2026-11-30T16:09:34Z"
+    }
   },
   "capturas_descartadas": [],
   "linaje": {
     "puntos": {
       "fuente": "osm_overpass",
       "serie": "infraestructura_contable_mx",
-      "archivo_bronce": "datos/bronce/osm_overpass/infraestructura_contable_mx/20261123T144742Z.json",
-      "sha256_bronce": "f6998a73391814972e64736c3534a60a56555e1e8cccabfc95fb42afa3373c44",
-      "fecha_ingesta": "2026-11-23T14:47:42Z"
+      "archivo_bronce": "datos/bronce/osm_overpass/infraestructura_contable_mx/20261130T160922Z.json",
+      "sha256_bronce": "fa781eae2668d1fe1b0bcc64ce67555adc57747a3c5157f40991692bbf655062",
+      "fecha_ingesta": "2026-11-30T16:09:22Z"
     },
     "entidades": {
       "fuente": "geoboundaries",
@@ -35,6 +59,12 @@
       "sha256_bronce": "c535c8f8ffeacd1905178c27577f25c83cb4a155b5d7e6dbe910a76e7d2d9896",
       "fecha_ingesta": "2026-11-23T14:47:43Z"
     },
-    "denue": null
+    "denue": {
+      "fuente": "inegi_denue",
+      "serie": "denue_sector54",
+      "archivo_bronce": "datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip",
+      "sha256_bronce": "f45285df388328968d6896baa94e35e72480294371942dcf02f54243c0770fd8",
+      "fecha_ingesta": "2026-11-30T16:09:34Z"
+    }
   }
 }

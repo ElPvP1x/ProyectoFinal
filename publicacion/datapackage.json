@@ -134,6 +134,80 @@
       "filas": 190
     },
     {
+      "name": "despachos_contables_municipios",
+      "title": "Establecimientos de contabilidad (SCIAN 541211 y 541219) por municipio",
+      "path": "despachos_contables_municipios.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE)",
+          "path": "https://www.inegi.org.mx/app/descarga/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "cve_geo",
+            "type": "string",
+            "description": "Clave geoestadística del municipio (entidad + municipio, 5 dígitos)"
+          },
+          {
+            "name": "cve_ent",
+            "type": "string",
+            "description": "Clave de la entidad (2 dígitos)"
+          },
+          {
+            "name": "entidad",
+            "type": "string",
+            "description": "Nombre de la entidad"
+          },
+          {
+            "name": "cve_mun",
+            "type": "string",
+            "description": "Clave del municipio (3 dígitos)"
+          },
+          {
+            "name": "municipio",
+            "type": "string",
+            "description": "Nombre del municipio"
+          },
+          {
+            "name": "denue_contables",
+            "type": "integer",
+            "description": "Establecimientos de contabilidad registrados en el DENUE"
+          },
+          {
+            "name": "denue_contables_11_o_mas",
+            "type": "integer",
+            "description": "De ellos, con 11 o más personas ocupadas"
+          },
+          {
+            "name": "fecha_ingesta",
+            "type": "string",
+            "description": "Fecha y hora UTC (ISO 8601) de la captura de Bronce más reciente usada"
+          },
+          {
+            "name": "archivo_bronce",
+            "type": "string",
+            "description": "Zip del DENUE del que salió el conteo"
+          }
+        ],
+        "primaryKey": [
+          "cve_geo"
+        ]
+      },
+      "filas": 992
+    },
+    {
       "name": "infraestructura_fiscal_entidades",
       "title": "Infraestructura contable y fiscal por entidad federativa (OSM y DENUE)",
       "path": "infraestructura_fiscal_entidades.csv",
@@ -179,6 +253,26 @@
             "description": "Área en km² (EPSG:6372)"
           },
           {
+            "name": "denue_contables",
+            "type": "integer",
+            "description": "Establecimientos de contabilidad en el DENUE"
+          },
+          {
+            "name": "denue_contables_11_o_mas",
+            "type": "integer",
+            "description": "De ellos, con 11 o más personas ocupadas"
+          },
+          {
+            "name": "denue_por_1000km2",
+            "type": "number",
+            "description": "Establecimientos de contabilidad por 1,000 km²"
+          },
+          {
+            "name": "pct_nacional_denue",
+            "type": "number",
+            "description": "Porcentaje nacional de establecimientos de contabilidad"
+          },
+          {
             "name": "despacho_contable",
             "type": "integer",
             "description": "Despachos contables en OpenStreetMap"
@@ -207,6 +301,11 @@
             "name": "bancos_por_1000km2",
             "type": "number",
             "description": "Sucursales bancarias por 1,000 km²"
+          },
+          {
+            "name": "cobertura_osm_pct",
+            "type": "number",
+            "description": "Despachos y asesores de OSM como porcentaje de los del DENUE"
           },
           {
             "name": "fecha_ingesta",

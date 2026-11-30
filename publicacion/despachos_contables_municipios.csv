@@ -1,0 +1,993 @@
+cve_geo,cve_ent,entidad,cve_mun,municipio,denue_contables,denue_contables_11_o_mas,fecha_ingesta,archivo_bronce
+01001,01,Aguascalientes,001,Aguascalientes,240,35,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+01002,01,Aguascalientes,002,Asientos,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+01003,01,Aguascalientes,003,Calvillo,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+01005,01,Aguascalientes,005,Jesús María,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+01006,01,Aguascalientes,006,Pabellón de Arteaga,6,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+01007,01,Aguascalientes,007,Rincón de Romos,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+01008,01,Aguascalientes,008,San José de Gracia,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+01009,01,Aguascalientes,009,Tepezalá,1,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+01011,01,Aguascalientes,011,San Francisco de los Romo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+02001,02,Baja California,001,Ensenada,131,10,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+02002,02,Baja California,002,Mexicali,196,27,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+02003,02,Baja California,003,Tecate,14,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+02004,02,Baja California,004,Tijuana,383,57,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+02005,02,Baja California,005,Playas de Rosarito,15,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+02006,02,Baja California,006,San Quintín,21,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+02007,02,Baja California,007,San Felipe                                                                  ,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+03001,03,Baja California Sur,001,Comondú,25,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+03002,03,Baja California Sur,002,Mulegé,15,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+03003,03,Baja California Sur,003,La Paz,110,15,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+03008,03,Baja California Sur,008,Los Cabos,124,16,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+03009,03,Baja California Sur,009,Loreto,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+04001,04,Campeche,001,Calkiní,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+04002,04,Campeche,002,Campeche,72,4,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+04003,04,Campeche,003,Carmen,42,5,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+04004,04,Campeche,004,Champotón,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+04006,04,Campeche,006,Hopelchén,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+04007,04,Campeche,007,Palizada,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+04009,04,Campeche,009,Escárcega,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+04011,04,Campeche,011,Candelaria,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+04012,04,Campeche,012,Seybaplaya,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+04013,04,Campeche,013,Dzitbalché                                                                  ,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05002,05,Coahuila de Zaragoza,002,Acuña,24,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05003,05,Coahuila de Zaragoza,003,Allende,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05004,05,Coahuila de Zaragoza,004,Arteaga,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05007,05,Coahuila de Zaragoza,007,Cuatro Ciénegas,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05009,05,Coahuila de Zaragoza,009,Francisco I. Madero,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05010,05,Coahuila de Zaragoza,010,Frontera,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05017,05,Coahuila de Zaragoza,017,Matamoros,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05018,05,Coahuila de Zaragoza,018,Monclova,59,5,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05019,05,Coahuila de Zaragoza,019,Morelos,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05020,05,Coahuila de Zaragoza,020,Múzquiz,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05022,05,Coahuila de Zaragoza,022,Nava,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05023,05,Coahuila de Zaragoza,023,Ocampo,1,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05024,05,Coahuila de Zaragoza,024,Parras,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05025,05,Coahuila de Zaragoza,025,Piedras Negras,27,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05027,05,Coahuila de Zaragoza,027,Ramos Arizpe,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05028,05,Coahuila de Zaragoza,028,Sabinas,17,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05030,05,Coahuila de Zaragoza,030,Saltillo,113,17,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05031,05,Coahuila de Zaragoza,031,San Buenaventura,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05032,05,Coahuila de Zaragoza,032,San Juan de Sabinas,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05033,05,Coahuila de Zaragoza,033,San Pedro,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05035,05,Coahuila de Zaragoza,035,Torreón,212,37,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+05038,05,Coahuila de Zaragoza,038,Zaragoza,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+06001,06,Colima,001,Armería,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+06002,06,Colima,002,Colima,77,10,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+06003,06,Colima,003,Comala,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+06004,06,Colima,004,Coquimatlán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+06005,06,Colima,005,Cuauhtémoc,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+06006,06,Colima,006,Ixtlahuacán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+06007,06,Colima,007,Manzanillo,45,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+06008,06,Colima,008,Minatitlán,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+06009,06,Colima,009,Tecomán,31,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+06010,06,Colima,010,Villa de Álvarez,20,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07001,07,Chiapas,001,Acacoyagua,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07002,07,Chiapas,002,Acala,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07008,07,Chiapas,008,Angel Albino Corzo,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07009,07,Chiapas,009,Arriaga,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07012,07,Chiapas,012,Berriozábal,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07013,07,Chiapas,013,Bochil,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07017,07,Chiapas,017,Cintalapa,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07019,07,Chiapas,019,Comitán de Domínguez,71,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07027,07,Chiapas,027,Chiapa de Corzo,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07032,07,Chiapas,032,Escuintla,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07034,07,Chiapas,034,Frontera Comalapa,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07037,07,Chiapas,037,Huehuetán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07040,07,Chiapas,040,Huixtla,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07046,07,Chiapas,046,Jiquipilas,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07047,07,Chiapas,047,Jitotol,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07048,07,Chiapas,048,Juárez,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07051,07,Chiapas,051,Mapastepec,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07052,07,Chiapas,052,Las Margaritas,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07057,07,Chiapas,057,Motozintla,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07059,07,Chiapas,059,Ocosingo,15,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07061,07,Chiapas,061,Ocozocoautla de Espinosa,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07062,07,Chiapas,062,Ostuacán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07065,07,Chiapas,065,Palenque,25,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07068,07,Chiapas,068,Pichucalco,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07069,07,Chiapas,069,Pijijiapan,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07071,07,Chiapas,071,Villa Comaltitlán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07072,07,Chiapas,072,Pueblo Nuevo Solistahuacán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07073,07,Chiapas,073,Rayón,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07074,07,Chiapas,074,Reforma,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07077,07,Chiapas,077,Salto de Agua,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07078,07,Chiapas,078,San Cristóbal de las Casas,53,4,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07079,07,Chiapas,079,San Fernando,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07080,07,Chiapas,080,Siltepec,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07081,07,Chiapas,081,Simojovel,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07086,07,Chiapas,086,Suchiapa,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07087,07,Chiapas,087,Suchiate,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07089,07,Chiapas,089,Tapachula,76,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07091,07,Chiapas,091,Tapilula,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07094,07,Chiapas,094,Teopisca,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07096,07,Chiapas,096,Tila,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07097,07,Chiapas,097,Tonalá,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07101,07,Chiapas,101,Tuxtla Gutiérrez,162,16,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07104,07,Chiapas,104,Tzimol,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07106,07,Chiapas,106,Venustiano Carranza,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07108,07,Chiapas,108,Villaflores,21,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07109,07,Chiapas,109,Yajalón,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+07114,07,Chiapas,114,Benemérito de las Américas,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08002,08,Chihuahua,002,Aldama,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08005,08,Chihuahua,005,Ascensión,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08009,08,Chihuahua,009,Bocoyna,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08010,08,Chihuahua,010,Buenaventura,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08011,08,Chihuahua,011,Camargo,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08017,08,Chihuahua,017,Cuauhtémoc,100,5,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08019,08,Chihuahua,019,Chihuahua,182,33,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08021,08,Chihuahua,021,Delicias,50,5,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08024,08,Chihuahua,024,Santa Isabel,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08025,08,Chihuahua,025,Gómez Farías,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08027,08,Chihuahua,027,Guachochi,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08028,08,Chihuahua,028,Guadalupe,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08029,08,Chihuahua,029,Guadalupe y Calvo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08031,08,Chihuahua,031,Guerrero,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08032,08,Chihuahua,032,Hidalgo del Parral,58,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08035,08,Chihuahua,035,Janos,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08036,08,Chihuahua,036,Jiménez,12,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08037,08,Chihuahua,037,Juárez,111,16,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08039,08,Chihuahua,039,López,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08040,08,Chihuahua,040,Madera,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08043,08,Chihuahua,043,Matachí,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08045,08,Chihuahua,045,Meoqui,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08048,08,Chihuahua,048,Namiquipa,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08050,08,Chihuahua,050,Nuevo Casas Grandes,43,4,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08052,08,Chihuahua,052,Ojinaga,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08053,08,Chihuahua,053,Praxedis G. Guerrero,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08060,08,Chihuahua,060,Santa Bárbara,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+08062,08,Chihuahua,062,Saucillo,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09002,09,Ciudad de México,002,Azcapotzalco,40,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09003,09,Ciudad de México,003,Coyoacán,46,13,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09004,09,Ciudad de México,004,Cuajimalpa de Morelos,28,8,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09005,09,Ciudad de México,005,Gustavo A. Madero,73,9,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09006,09,Ciudad de México,006,Iztacalco,33,4,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09007,09,Ciudad de México,007,Iztapalapa,66,4,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09008,09,Ciudad de México,008,La Magdalena Contreras,15,4,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09009,09,Ciudad de México,009,Milpa Alta,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09010,09,Ciudad de México,010,Álvaro Obregón,58,11,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09011,09,Ciudad de México,011,Tláhuac,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09012,09,Ciudad de México,012,Tlalpan,37,7,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09013,09,Ciudad de México,013,Xochimilco,45,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09014,09,Ciudad de México,014,Benito Juárez,302,73,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09015,09,Ciudad de México,015,Cuauhtémoc,294,51,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09016,09,Ciudad de México,016,Miguel Hidalgo,185,89,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+09017,09,Ciudad de México,017,Venustiano Carranza,21,4,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10001,10,Durango,001,Canatlán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10004,10,Durango,004,Cuencamé,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10005,10,Durango,005,Durango,164,9,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10007,10,Durango,007,Gómez Palacio,34,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10008,10,Durango,008,Guadalupe Victoria,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10012,10,Durango,012,Lerdo,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10017,10,Durango,017,Ocampo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10018,10,Durango,018,El Oro,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10020,10,Durango,020,Pánuco de Coronado,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10022,10,Durango,022,Poanas,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10023,10,Durango,023,Pueblo Nuevo,13,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10024,10,Durango,024,Rodeo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10026,10,Durango,026,San Dimas,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10029,10,Durango,029,San Luis del Cordero,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10031,10,Durango,031,Santa Clara,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10032,10,Durango,032,Santiago Papasquiaro,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10035,10,Durango,035,Tepehuanes,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10038,10,Durango,038,Vicente Guerrero,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+10039,10,Durango,039,Nuevo Ideal,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11001,11,Guanajuato,001,Abasolo,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11002,11,Guanajuato,002,Acámbaro,30,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11003,11,Guanajuato,003,San Miguel de Allende,30,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11004,11,Guanajuato,004,Apaseo el Alto,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11005,11,Guanajuato,005,Apaseo el Grande,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11007,11,Guanajuato,007,Celaya,83,5,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11008,11,Guanajuato,008,Manuel Doblado,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11009,11,Guanajuato,009,Comonfort,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11010,11,Guanajuato,010,Coroneo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11011,11,Guanajuato,011,Cortazar,12,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11012,11,Guanajuato,012,Cuerámaro,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11013,11,Guanajuato,013,Doctor Mora,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11014,11,Guanajuato,014,Dolores Hidalgo Cuna de la Independencia Nacional,38,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11015,11,Guanajuato,015,Guanajuato,19,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11016,11,Guanajuato,016,Huanímaro,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11017,11,Guanajuato,017,Irapuato,89,6,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11018,11,Guanajuato,018,Jaral del Progreso,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11019,11,Guanajuato,019,Jerécuaro,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11020,11,Guanajuato,020,León,276,49,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11021,11,Guanajuato,021,Moroleón,25,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11023,11,Guanajuato,023,Pénjamo,21,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11024,11,Guanajuato,024,Pueblo Nuevo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11025,11,Guanajuato,025,Purísima del Rincón,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11026,11,Guanajuato,026,Romita,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11027,11,Guanajuato,027,Salamanca,36,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11028,11,Guanajuato,028,Salvatierra,18,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11029,11,Guanajuato,029,San Diego de la Unión,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11030,11,Guanajuato,030,San Felipe,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11031,11,Guanajuato,031,San Francisco del Rincón,28,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11032,11,Guanajuato,032,San José Iturbide,18,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11033,11,Guanajuato,033,San Luis de la Paz,19,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11035,11,Guanajuato,035,Santa Cruz de Juventino Rosas,12,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11037,11,Guanajuato,037,Silao de la Victoria,12,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11038,11,Guanajuato,038,Tarandacuao,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11039,11,Guanajuato,039,Tarimoro,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11041,11,Guanajuato,041,Uriangato,14,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11042,11,Guanajuato,042,Valle de Santiago,22,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11043,11,Guanajuato,043,Victoria,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11044,11,Guanajuato,044,Villagrán,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11045,11,Guanajuato,045,Xichú,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+11046,11,Guanajuato,046,Yuriria,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12001,12,Guerrero,001,Acapulco de Juárez,105,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12007,12,Guerrero,007,Arcelia,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12011,12,Guerrero,011,Atoyac de Álvarez,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12012,12,Guerrero,012,Ayutla de los Libres,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12015,12,Guerrero,015,Buenavista de Cuéllar,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12021,12,Guerrero,021,Coyuca de Benítez,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12023,12,Guerrero,023,Cuajinicuilapa,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12028,12,Guerrero,028,Chilapa de Álvarez,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12029,12,Guerrero,029,Chilpancingo de los Bravo,37,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12034,12,Guerrero,034,Huitzuco de los Figueroa,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12035,12,Guerrero,035,Iguala de la Independencia,29,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12038,12,Guerrero,038,Zihuatanejo de Azueta,26,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12044,12,Guerrero,044,Mochitlán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12046,12,Guerrero,046,Ometepec,9,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12048,12,Guerrero,048,Petatlán,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12050,12,Guerrero,050,Pungarabato,15,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12055,12,Guerrero,055,Taxco de Alarcón,26,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12057,12,Guerrero,057,Técpan de Galeana,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12058,12,Guerrero,058,Teloloapan,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12066,12,Guerrero,066,Tlapa de Comonfort,13,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+12075,12,Guerrero,075,Eduardo Neri,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13002,13,Hidalgo,002,Acaxochitlán,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13003,13,Hidalgo,003,Actopan,15,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13005,13,Hidalgo,005,Ajacuba,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13006,13,Hidalgo,006,Alfajayucan,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13008,13,Hidalgo,008,Apan,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13010,13,Hidalgo,010,Atitalaquia,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13012,13,Hidalgo,012,Atotonilco el Grande,5,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13013,13,Hidalgo,013,Atotonilco de Tula,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13014,13,Hidalgo,014,Calnali,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13016,13,Hidalgo,016,Cuautepec de Hinojosa,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13018,13,Hidalgo,018,Chapulhuacán,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13021,13,Hidalgo,021,Emiliano Zapata,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13023,13,Hidalgo,023,Francisco I. Madero,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13028,13,Hidalgo,028,Huejutla de Reyes,21,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13029,13,Hidalgo,029,Huichapan,4,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13030,13,Hidalgo,030,Ixmiquilpan,20,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13039,13,Hidalgo,039,Mineral del Monte,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13041,13,Hidalgo,041,Mixquiahuala de Juárez,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13042,13,Hidalgo,042,Molango de Escamilla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13048,13,Hidalgo,048,Pachuca de Soto,108,8,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13050,13,Hidalgo,050,Progreso de Obregón,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13051,13,Hidalgo,051,Mineral de la Reforma,19,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13052,13,Hidalgo,052,San Agustín Tlaxiaca,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13056,13,Hidalgo,056,Santiago Tulantepec de Lugo Guerrero,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13057,13,Hidalgo,057,Singuilucan,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13059,13,Hidalgo,059,Tecozautla,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13061,13,Hidalgo,061,Tepeapulco,12,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13063,13,Hidalgo,063,Tepeji del Río de Ocampo,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13064,13,Hidalgo,064,Tepetitlán,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13066,13,Hidalgo,066,Villa de Tezontepec,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13067,13,Hidalgo,067,Tezontepec de Aldama,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13069,13,Hidalgo,069,Tizayuca,22,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13070,13,Hidalgo,070,Tlahuelilpan,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13074,13,Hidalgo,074,Tlaxcoapan,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13076,13,Hidalgo,076,Tula de Allende,24,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13077,13,Hidalgo,077,Tulancingo de Bravo,61,4,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13081,13,Hidalgo,081,Zacualtipán de Ángeles,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13082,13,Hidalgo,082,Zapotlán de Juárez,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13083,13,Hidalgo,083,Zempoala,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+13084,13,Hidalgo,084,Zimapán,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14001,14,Jalisco,001,Acatic,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14002,14,Jalisco,002,Acatlán de Juárez,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14003,14,Jalisco,003,Ahualulco de Mercado,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14005,14,Jalisco,005,Amatitán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14006,14,Jalisco,006,Ameca,10,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14007,14,Jalisco,007,San Juanito de Escobedo,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14008,14,Jalisco,008,Arandas,16,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14009,14,Jalisco,009,El Arenal,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14011,14,Jalisco,011,Atengo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14013,14,Jalisco,013,Atotonilco el Alto,16,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14014,14,Jalisco,014,Atoyac,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14015,14,Jalisco,015,Autlán de Navarro,24,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14016,14,Jalisco,016,Ayotlán,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14017,14,Jalisco,017,Ayutla,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14018,14,Jalisco,018,La Barca,14,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14021,14,Jalisco,021,Casimiro Castillo,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14022,14,Jalisco,022,Cihuatlán,22,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14023,14,Jalisco,023,Zapotlán el Grande,41,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14024,14,Jalisco,024,Cocula,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14025,14,Jalisco,025,Colotlán,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14027,14,Jalisco,027,Cuautitlán de García Barragán,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14028,14,Jalisco,028,Cuautla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14029,14,Jalisco,029,Cuquío,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14030,14,Jalisco,030,Chapala,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14032,14,Jalisco,032,Chiquilistlán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14033,14,Jalisco,033,Degollado,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14035,14,Jalisco,035,Encarnación de Díaz,13,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14036,14,Jalisco,036,Etzatlán,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14037,14,Jalisco,037,El Grullo,12,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14039,14,Jalisco,039,Guadalajara,433,84,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14041,14,Jalisco,041,Huejúcar,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14042,14,Jalisco,042,Huejuquilla el Alto,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14043,14,Jalisco,043,La Huerta,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14044,14,Jalisco,044,Ixtlahuacán de los Membrillos,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14045,14,Jalisco,045,Ixtlahuacán del Río,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14046,14,Jalisco,046,Jalostotitlán,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14047,14,Jalisco,047,Jamay,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14048,14,Jalisco,048,Jesús María,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14050,14,Jalisco,050,Jocotepec,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14051,14,Jalisco,051,Juanacatlán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14052,14,Jalisco,052,Juchitlán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14053,14,Jalisco,053,Lagos de Moreno,31,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14055,14,Jalisco,055,Magdalena,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14058,14,Jalisco,058,Mascota,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14059,14,Jalisco,059,Mazamitla,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14061,14,Jalisco,061,Mezquitic,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14063,14,Jalisco,063,Ocotlán,23,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14064,14,Jalisco,064,Ojuelos de Jalisco,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14065,14,Jalisco,065,Pihuamo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14066,14,Jalisco,066,Poncitlán,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14067,14,Jalisco,067,Puerto Vallarta,82,10,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14068,14,Jalisco,068,Villa Purificación,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14070,14,Jalisco,070,El Salto,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14073,14,Jalisco,073,San Juan de los Lagos,13,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14074,14,Jalisco,074,San Julián,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14077,14,Jalisco,077,San Martín Hidalgo,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14078,14,Jalisco,078,San Miguel el Alto,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14079,14,Jalisco,079,Gómez Farías,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14081,14,Jalisco,081,Santa María de los Ángeles,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14082,14,Jalisco,082,Sayula,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14083,14,Jalisco,083,Tala,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14084,14,Jalisco,084,Talpa de Allende,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14085,14,Jalisco,085,Tamazula de Gordiano,9,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14086,14,Jalisco,086,Tapalpa,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14087,14,Jalisco,087,Tecalitlán,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14088,14,Jalisco,088,Tecolotlán,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14090,14,Jalisco,090,Tenamaxtlán,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14091,14,Jalisco,091,Teocaltiche,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14092,14,Jalisco,092,Teocuitatlán de Corona,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14093,14,Jalisco,093,Tepatitlán de Morelos,53,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14094,14,Jalisco,094,Tequila,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14095,14,Jalisco,095,Teuchitlán,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14096,14,Jalisco,096,Tizapán el Alto,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14097,14,Jalisco,097,Tlajomulco de Zúñiga,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14098,14,Jalisco,098,San Pedro Tlaquepaque,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14100,14,Jalisco,100,Tomatlán,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14101,14,Jalisco,101,Tonalá,10,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14102,14,Jalisco,102,Tonaya,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14105,14,Jalisco,105,Tototlán,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14108,14,Jalisco,108,Tuxpan,12,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14109,14,Jalisco,109,Unión de San Antonio,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14110,14,Jalisco,110,Unión de Tula,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14111,14,Jalisco,111,Valle de Guadalupe,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14112,14,Jalisco,112,Valle de Juárez,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14113,14,Jalisco,113,San Gabriel,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14114,14,Jalisco,114,Villa Corona,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14115,14,Jalisco,115,Villa Guerrero,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14116,14,Jalisco,116,Villa Hidalgo,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14118,14,Jalisco,118,Yahualica de González Gallo,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14119,14,Jalisco,119,Zacoalco de Torres,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14120,14,Jalisco,120,Zapopan,134,22,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14121,14,Jalisco,121,Zapotiltic,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14123,14,Jalisco,123,Zapotlán del Rey,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14124,14,Jalisco,124,Zapotlanejo,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+14125,14,Jalisco,125,San Ignacio Cerro Gordo,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15001,15,México,001,Acambay de Ruíz Castañeda,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15002,15,México,002,Acolman,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15003,15,México,003,Aculco,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15005,15,México,005,Almoloya de Juárez,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15009,15,México,009,Amecameca,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15010,15,México,010,Apaxco,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15011,15,México,011,Atenco,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15012,15,México,012,Atizapán,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15013,15,México,013,Atizapán de Zaragoza,18,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15014,15,México,014,Atlacomulco,21,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15016,15,México,016,Axapusco,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15019,15,México,019,Capulhuac,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15020,15,México,020,Coacalco de Berriozábal,10,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15021,15,México,021,Coatepec Harinas,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15023,15,México,023,Coyotepec,1,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15024,15,México,024,Cuautitlán,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15025,15,México,025,Chalco,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15027,15,México,027,Chapultepec,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15028,15,México,028,Chiautla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15029,15,México,029,Chicoloapan,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15030,15,México,030,Chiconcuac,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15031,15,México,031,Chimalhuacán,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15033,15,México,033,Ecatepec de Morelos,77,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15035,15,México,035,Huehuetoca,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15036,15,México,036,Hueypoxtla,7,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15037,15,México,037,Huixquilucan,18,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15039,15,México,039,Ixtapaluca,15,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15040,15,México,040,Ixtapan de la Sal,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15042,15,México,042,Ixtlahuaca,14,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15043,15,México,043,Xalatlaco,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15044,15,México,044,Jaltenco,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15045,15,México,045,Jilotepec,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15048,15,México,048,Jocotitlán,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15051,15,México,051,Lerma,6,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15052,15,México,052,Malinalco,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15053,15,México,053,Melchor Ocampo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15054,15,México,054,Metepec,36,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15057,15,México,057,Naucalpan de Juárez,85,20,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15058,15,México,058,Nezahualcóyotl,61,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15059,15,México,059,Nextlalpan,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15060,15,México,060,Nicolás Romero,21,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15061,15,México,061,Nopaltepec,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15062,15,México,062,Ocoyoacac,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15064,15,México,064,El Oro,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15065,15,México,065,Otumba,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15067,15,México,067,Otzolotepec,5,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15068,15,México,068,Ozumba,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15070,15,México,070,La Paz,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15073,15,México,073,San Antonio la Isla,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15074,15,México,074,San Felipe del Progreso,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15075,15,México,075,San Martín de las Pirámides,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15076,15,México,076,San Mateo Atenco,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15079,15,México,079,Soyaniquilpan de Juárez,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15081,15,México,081,Tecámac,23,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15082,15,México,082,Tejupilco,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15084,15,México,084,Temascalapa,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15085,15,México,085,Temascalcingo,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15087,15,México,087,Temoaya,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15088,15,México,088,Tenancingo,15,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15089,15,México,089,Tenango del Aire,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15090,15,México,090,Tenango del Valle,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15091,15,México,091,Teoloyucan,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15092,15,México,092,Teotihuacán,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15095,15,México,095,Tepotzotlán,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15096,15,México,096,Tequixquiac,5,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15099,15,México,099,Texcoco,34,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15100,15,México,100,Tezoyuca,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15101,15,México,101,Tianguistenco,15,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15104,15,México,104,Tlalnepantla de Baz,112,8,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15106,15,México,106,Toluca,110,6,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15107,15,México,107,Tonatico,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15108,15,México,108,Tultepec,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15109,15,México,109,Tultitlán,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15110,15,México,110,Valle de Bravo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15112,15,México,112,Villa del Carbón,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15113,15,México,113,Villa Guerrero,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15115,15,México,115,Xonacatlán,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15118,15,México,118,Zinacantepec,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15120,15,México,120,Zumpango,13,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15121,15,México,121,Cuautitlán Izcalli,52,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+15122,15,México,122,Valle de Chalco Solidaridad,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16004,16,Michoacán de Ocampo,004,Angamacutiro,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16006,16,Michoacán de Ocampo,006,Apatzingán,24,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16009,16,Michoacán de Ocampo,009,Ario,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16010,16,Michoacán de Ocampo,010,Arteaga,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16012,16,Michoacán de Ocampo,012,Buenavista,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16014,16,Michoacán de Ocampo,014,Coahuayana,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16015,16,Michoacán de Ocampo,015,Coalcomán de Vázquez Pallares,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16017,16,Michoacán de Ocampo,017,Contepec,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16019,16,Michoacán de Ocampo,019,Cotija,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16020,16,Michoacán de Ocampo,020,Cuitzeo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16023,16,Michoacán de Ocampo,023,Chavinda,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16024,16,Michoacán de Ocampo,024,Cherán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16033,16,Michoacán de Ocampo,033,Gabriel Zamora,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16034,16,Michoacán de Ocampo,034,Hidalgo,50,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16035,16,Michoacán de Ocampo,035,La Huacana,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16038,16,Michoacán de Ocampo,038,Huetamo,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16042,16,Michoacán de Ocampo,042,Ixtlán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16043,16,Michoacán de Ocampo,043,Jacona,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16045,16,Michoacán de Ocampo,045,Jiquilpan,12,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16050,16,Michoacán de Ocampo,050,Maravatío,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16051,16,Michoacán de Ocampo,051,Marcos Castellanos,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16052,16,Michoacán de Ocampo,052,Lázaro Cárdenas,31,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16053,16,Michoacán de Ocampo,053,Morelia,231,32,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16055,16,Michoacán de Ocampo,055,Múgica,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16058,16,Michoacán de Ocampo,058,Nuevo Parangaricutiro,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16060,16,Michoacán de Ocampo,060,Numarán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16062,16,Michoacán de Ocampo,062,Pajacuarán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16064,16,Michoacán de Ocampo,064,Parácuaro,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16065,16,Michoacán de Ocampo,065,Paracho,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16066,16,Michoacán de Ocampo,066,Pátzcuaro,14,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16067,16,Michoacán de Ocampo,067,Penjamillo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16068,16,Michoacán de Ocampo,068,Peribán,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16069,16,Michoacán de Ocampo,069,La Piedad,44,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16070,16,Michoacán de Ocampo,070,Purépero,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16071,16,Michoacán de Ocampo,071,Puruándiro,16,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16073,16,Michoacán de Ocampo,073,Quiroga,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16074,16,Michoacán de Ocampo,074,Cojumatlán de Régules,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16075,16,Michoacán de Ocampo,075,Los Reyes,23,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16076,16,Michoacán de Ocampo,076,Sahuayo,38,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16078,16,Michoacán de Ocampo,078,Santa Ana Maya,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16079,16,Michoacán de Ocampo,079,Salvador Escalante,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16082,16,Michoacán de Ocampo,082,Tacámbaro,19,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16083,16,Michoacán de Ocampo,083,Tancítaro,12,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16085,16,Michoacán de Ocampo,085,Tangancícuaro,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16086,16,Michoacán de Ocampo,086,Tanhuato,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16088,16,Michoacán de Ocampo,088,Tarímbaro,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16089,16,Michoacán de Ocampo,089,Tepalcatepec,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16090,16,Michoacán de Ocampo,090,Tingambato,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16091,16,Michoacán de Ocampo,091,Tingüindín,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16093,16,Michoacán de Ocampo,093,Tlalpujahua,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16094,16,Michoacán de Ocampo,094,Tlazazalca,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16097,16,Michoacán de Ocampo,097,Turicato,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16098,16,Michoacán de Ocampo,098,Tuxpan,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16099,16,Michoacán de Ocampo,099,Tuzantla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16102,16,Michoacán de Ocampo,102,Uruapan,105,9,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16103,16,Michoacán de Ocampo,103,Venustiano Carranza,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16106,16,Michoacán de Ocampo,106,Yurécuaro,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16107,16,Michoacán de Ocampo,107,Zacapu,32,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16108,16,Michoacán de Ocampo,108,Zamora,63,5,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16110,16,Michoacán de Ocampo,110,Zinapécuaro,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16112,16,Michoacán de Ocampo,112,Zitácuaro,34,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+16113,16,Michoacán de Ocampo,113,José Sixto Verduzco,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17002,17,Morelos,002,Atlatlahucan,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17003,17,Morelos,003,Axochiapan,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17004,17,Morelos,004,Ayala,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17006,17,Morelos,006,Cuautla,34,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17007,17,Morelos,007,Cuernavaca,108,10,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17008,17,Morelos,008,Emiliano Zapata,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17009,17,Morelos,009,Huitzilac,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17011,17,Morelos,011,Jiutepec,13,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17012,17,Morelos,012,Jojutla,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17013,17,Morelos,013,Jonacatepec de Leandro Valle,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17015,17,Morelos,015,Miacatlán,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17017,17,Morelos,017,Puente de Ixtla,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17018,17,Morelos,018,Temixco,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17019,17,Morelos,019,Tepalcingo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17020,17,Morelos,020,Tepoztlán,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17021,17,Morelos,021,Tetecala,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17024,17,Morelos,024,Tlaltizapán de Zapata,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17025,17,Morelos,025,Tlaquiltenango,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17026,17,Morelos,026,Tlayacapan,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17028,17,Morelos,028,Xochitepec,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17029,17,Morelos,029,Yautepec,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17030,17,Morelos,030,Yecapixtla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+17031,17,Morelos,031,Zacatepec,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18001,18,Nayarit,001,Acaponeta,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18002,18,Nayarit,002,Ahuacatlán,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18003,18,Nayarit,003,Amatlán de Cañas,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18004,18,Nayarit,004,Compostela,14,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18006,18,Nayarit,006,Ixtlán del Río,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18007,18,Nayarit,007,Jala,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18008,18,Nayarit,008,Xalisco,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18010,18,Nayarit,010,Rosamorada,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18011,18,Nayarit,011,Ruíz,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18012,18,Nayarit,012,San Blas,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18015,18,Nayarit,015,Santiago Ixcuintla,13,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18016,18,Nayarit,016,Tecuala,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18017,18,Nayarit,017,Tepic,148,8,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18018,18,Nayarit,018,Tuxpan,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+18020,18,Nayarit,020,Bahía de Banderas,21,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19004,19,Nuevo León,004,Allende,12,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19005,19,Nuevo León,005,Anáhuac,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19006,19,Nuevo León,006,Apodaca,15,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19009,19,Nuevo León,009,Cadereyta Jiménez,8,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19010,19,Nuevo León,010,El Carmen,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19011,19,Nuevo León,011,Cerralvo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19012,19,Nuevo León,012,Ciénega de Flores,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19013,19,Nuevo León,013,China,3,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19014,19,Nuevo León,014,Doctor Arroyo,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19017,19,Nuevo León,017,Galeana,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19018,19,Nuevo León,018,García,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19019,19,Nuevo León,019,San Pedro Garza García,156,37,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19021,19,Nuevo León,021,General Escobedo,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19022,19,Nuevo León,022,General Terán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19025,19,Nuevo León,025,General Zuazua,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19026,19,Nuevo León,026,Guadalupe,60,6,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19031,19,Nuevo León,031,Juárez,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19033,19,Nuevo León,033,Linares,19,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19038,19,Nuevo León,038,Montemorelos,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19039,19,Nuevo León,039,Monterrey,425,105,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19044,19,Nuevo León,044,Sabinas Hidalgo,14,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19046,19,Nuevo León,046,San Nicolás de los Garza,48,7,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19047,19,Nuevo León,047,Hidalgo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19048,19,Nuevo León,048,Santa Catarina,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+19049,19,Nuevo León,049,Santiago,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20006,20,Oaxaca,006,Asunción Nochixtlán,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20014,20,Oaxaca,014,Ciudad Ixtepec,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20021,20,Oaxaca,021,Cosolapa,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20025,20,Oaxaca,025,Chahuites,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20028,20,Oaxaca,028,Heroica Ciudad de Ejutla de Crespo,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20030,20,Oaxaca,030,El Espinal,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20039,20,Oaxaca,039,Heroica Ciudad de Huajuapan de León,35,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20041,20,Oaxaca,041,Huautla de Jiménez,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20043,20,Oaxaca,043,Heroica Ciudad de Juchitán de Zaragoza,22,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20044,20,Oaxaca,044,Loma Bonita,13,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20057,20,Oaxaca,057,Matías Romero Avendaño,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20059,20,Oaxaca,059,Miahuatlán de Porfirio Díaz,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20067,20,Oaxaca,067,Oaxaca de Juárez,221,17,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20068,20,Oaxaca,068,Ocotlán de Morelos,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20073,20,Oaxaca,073,Putla Villa de Guerrero,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20079,20,Oaxaca,079,Salina Cruz,22,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20083,20,Oaxaca,083,San Agustín de las Juntas,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20087,20,Oaxaca,087,San Agustín Yatareni,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20102,20,Oaxaca,102,San Andrés Zautla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20107,20,Oaxaca,107,San Antonio de la Cal,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20124,20,Oaxaca,124,San Blas Atempa,2,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20131,20,Oaxaca,131,San Dionisio Ocotepec,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20157,20,Oaxaca,157,San Jacinto Amilpas,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20171,20,Oaxaca,171,San José Tenango,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20184,20,Oaxaca,184,San Juan Bautista Tuxtepec,32,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20190,20,Oaxaca,190,San Juan Cotzocón,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20232,20,Oaxaca,232,San Lucas Ojitlán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20247,20,Oaxaca,247,Capulálpam de Méndez,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20293,20,Oaxaca,293,San Pablo Etla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20295,20,Oaxaca,295,San Pablo Huixtepec,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20318,20,Oaxaca,318,San Pedro Mixtepec,25,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20324,20,Oaxaca,324,San Pedro Pochutla,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20327,20,Oaxaca,327,San Pedro Tapanatepec,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20334,20,Oaxaca,334,Villa de Tututepec,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20338,20,Oaxaca,338,Villa de Etla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20350,20,Oaxaca,350,San Sebastián Tutla,2,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20375,20,Oaxaca,375,Santa Cruz Amilpas,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20385,20,Oaxaca,385,Santa Cruz Xoxocotlán,14,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20390,20,Oaxaca,390,Santa Lucía del Camino,28,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20397,20,Oaxaca,397,Heroica Ciudad de Tlaxiaco,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20399,20,Oaxaca,399,Santa María Atzompa,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20413,20,Oaxaca,413,Santa María Huatulco,16,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20418,20,Oaxaca,418,Santa María Jalapa del Marqués,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20462,20,Oaxaca,462,Santiago Huajolotitlán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20467,20,Oaxaca,467,Santiago Jamiltepec,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20469,20,Oaxaca,469,Santiago Juxtlahuaca,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20482,20,Oaxaca,482,Santiago Pinotepa Nacional,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20515,20,Oaxaca,515,Santo Domingo Tehuantepec,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20525,20,Oaxaca,525,Santo Domingo Zanatepec,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20526,20,Oaxaca,526,Santos Reyes Nopala,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20551,20,Oaxaca,551,Tlacolula de Matamoros,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20553,20,Oaxaca,553,Tlalixtac de Cabrera,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20557,20,Oaxaca,557,Unión Hidalgo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+20570,20,Oaxaca,570,Zimatlán de Álvarez,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21001,21,Puebla,001,Acajete,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21003,21,Puebla,003,Acatlán,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21004,21,Puebla,004,Acatzingo,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21008,21,Puebla,008,Ahuazotepec,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21010,21,Puebla,010,Ajalpan,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21013,21,Puebla,013,Altepexi,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21015,21,Puebla,015,Amozoc,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21017,21,Puebla,017,Atempan,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21019,21,Puebla,019,Atlixco,18,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21034,21,Puebla,034,Coronango,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21041,21,Puebla,041,Cuautlancingo,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21043,21,Puebla,043,Cuetzalan del Progreso,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21044,21,Puebla,044,Cuyoaco,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21045,21,Puebla,045,Chalchicomula de Sesma,13,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21051,21,Puebla,051,Chietla,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21053,21,Puebla,053,Chignahuapan,16,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21054,21,Puebla,054,Chignautla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21058,21,Puebla,058,Chilchotla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21060,21,Puebla,060,Domingo Arenas,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21063,21,Puebla,063,Esperanza,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21065,21,Puebla,065,General Felipe Ángeles,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21067,21,Puebla,067,Guadalupe Victoria,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21071,21,Puebla,071,Huauchinango,18,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21074,21,Puebla,074,Huejotzingo,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21076,21,Puebla,076,Hueytamalco,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21085,21,Puebla,085,Izúcar de Matamoros,23,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21091,21,Puebla,091,Juan Galindo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21094,21,Puebla,094,Libres,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21108,21,Puebla,108,Oriental,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21110,21,Puebla,110,Palmar de Bravo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21114,21,Puebla,114,Puebla,340,48,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21117,21,Puebla,117,Rafael Lara Grajales,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21118,21,Puebla,118,Los Reyes de Juárez,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21119,21,Puebla,119,San Andrés Cholula,22,5,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21132,21,Puebla,132,San Martín Texmelucan,30,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21140,21,Puebla,140,San Pedro Cholula,16,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21142,21,Puebla,142,San Salvador el Seco,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21144,21,Puebla,144,San Salvador Huixcolotla,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21153,21,Puebla,153,Tecali de Herrera,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21154,21,Puebla,154,Tecamachalco,18,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21156,21,Puebla,156,Tehuacán,67,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21164,21,Puebla,164,Tepeaca,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21169,21,Puebla,169,Tepexi de Rodríguez,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21172,21,Puebla,172,Tetela de Ocampo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21173,21,Puebla,173,Teteles de Avila Castillo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21174,21,Puebla,174,Teziutlán,37,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21177,21,Puebla,177,Tlacotepec de Benito Juárez,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21179,21,Puebla,179,Tlachichuca,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21180,21,Puebla,180,Tlahuapan,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21186,21,Puebla,186,Tlatlauquitepec,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21191,21,Puebla,191,Tulcingo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21194,21,Puebla,194,Venustiano Carranza,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21197,21,Puebla,197,Xicotepec,11,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21199,21,Puebla,199,Xiutetelco,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21207,21,Puebla,207,Zacapoaxtla,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21208,21,Puebla,208,Zacatlán,16,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21211,21,Puebla,211,Zaragoza,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21212,21,Puebla,212,Zautla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+21214,21,Puebla,214,Zinacatepec,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+22001,22,Querétaro,001,Amealco de Bonfil,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+22004,22,Querétaro,004,Cadereyta de Montes,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+22005,22,Querétaro,005,Colón,2,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+22006,22,Querétaro,006,Corregidora,24,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+22007,22,Querétaro,007,Ezequiel Montes,10,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+22009,22,Querétaro,009,Jalpan de Serra,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+22011,22,Querétaro,011,El Marqués,10,4,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+22012,22,Querétaro,012,Pedro Escobedo,7,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+22014,22,Querétaro,014,Querétaro,265,45,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+22015,22,Querétaro,015,San Joaquín,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+22016,22,Querétaro,016,San Juan del Río,57,6,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+22017,22,Querétaro,017,Tequisquiapan,16,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+23001,23,Quintana Roo,001,Cozumel,26,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+23002,23,Quintana Roo,002,Felipe Carrillo Puerto,13,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+23003,23,Quintana Roo,003,Isla Mujeres,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+23004,23,Quintana Roo,004,Othón P. Blanco,27,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+23005,23,Quintana Roo,005,Benito Juárez,77,17,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+23006,23,Quintana Roo,006,José María Morelos,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+23008,23,Quintana Roo,008,Solidaridad,11,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+23009,23,Quintana Roo,009,Tulum,7,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+23010,23,Quintana Roo,010,Bacalar,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24005,24,San Luis Potosí,005,Cárdenas,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24008,24,San Luis Potosí,008,Cerritos,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24010,24,San Luis Potosí,010,Ciudad del Maíz,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24011,24,San Luis Potosí,011,Ciudad Fernández,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24012,24,San Luis Potosí,012,Tancanhuitz,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24013,24,San Luis Potosí,013,Ciudad Valles,55,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24015,24,San Luis Potosí,015,Charcas,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24016,24,San Luis Potosí,016,Ebano,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24020,24,San Luis Potosí,020,Matehuala,30,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24023,24,San Luis Potosí,023,Rayón,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24024,24,San Luis Potosí,024,Rioverde,34,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24025,24,San Luis Potosí,025,Salinas,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24027,24,San Luis Potosí,027,San Ciro de Acosta,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24028,24,San Luis Potosí,028,San Luis Potosí,230,36,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24032,24,San Luis Potosí,032,Santa María del Río,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24034,24,San Luis Potosí,034,San Vicente Tancuayalab,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24035,24,San Luis Potosí,035,Soledad de Graciano Sánchez,15,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24036,24,San Luis Potosí,036,Tamasopo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24037,24,San Luis Potosí,037,Tamazunchale,10,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24040,24,San Luis Potosí,040,Tamuín,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24042,24,San Luis Potosí,042,Tanquián de Escobedo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24050,24,San Luis Potosí,050,Villa de Reyes,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24053,24,San Luis Potosí,053,Axtla de Terrazas,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24054,24,San Luis Potosí,054,Xilitla,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24057,24,San Luis Potosí,057,Matlapa,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24058,24,San Luis Potosí,058,El Naranjo,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+24059,24,San Luis Potosí,059,Villa de Pozos SLP,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25001,25,Sinaloa,001,Ahome,129,20,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25002,25,Sinaloa,002,Angostura,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25004,25,Sinaloa,004,Concordia,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25005,25,Sinaloa,005,Cosalá,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25006,25,Sinaloa,006,Culiacán,206,28,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25007,25,Sinaloa,007,Choix,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25008,25,Sinaloa,008,Elota,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25009,25,Sinaloa,009,Escuinapa,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25010,25,Sinaloa,010,El Fuerte,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25011,25,Sinaloa,011,Guasave,55,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25012,25,Sinaloa,012,Mazatlán,159,24,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25013,25,Sinaloa,013,Mocorito,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25014,25,Sinaloa,014,Rosario,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25015,25,Sinaloa,015,Salvador Alvarado,36,4,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25017,25,Sinaloa,017,Sinaloa,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25018,25,Sinaloa,018,Navolato,14,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25019,25,Sinaloa,019,Eldorado,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+25020,25,Sinaloa,020,Juan José Ríos,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26002,26,Sonora,002,Agua Prieta,23,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26003,26,Sonora,003,Alamos,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26004,26,Sonora,004,Altar,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26012,26,Sonora,012,Bácum,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26017,26,Sonora,017,Caborca,36,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26018,26,Sonora,018,Cajeme,112,11,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26019,26,Sonora,019,Cananea,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26023,26,Sonora,023,Cumpas,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26025,26,Sonora,025,Empalme,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26026,26,Sonora,026,Etchojoa,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26029,26,Sonora,029,Guaymas,26,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26030,26,Sonora,030,Hermosillo,226,37,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26033,26,Sonora,033,Huatabampo,16,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26035,26,Sonora,035,Imuris,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26036,26,Sonora,036,Magdalena,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26038,26,Sonora,038,Moctezuma,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26041,26,Sonora,041,Nacozari de García,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26042,26,Sonora,042,Navojoa,25,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26043,26,Sonora,043,Nogales,52,4,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26047,26,Sonora,047,Pitiquito,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26048,26,Sonora,048,Puerto Peñasco,38,5,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26052,26,Sonora,052,Sahuaripa,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26055,26,Sonora,055,San Luis Río Colorado,50,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26058,26,Sonora,058,Santa Ana,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26066,26,Sonora,066,Ures,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26070,26,Sonora,070,General Plutarco Elías Calles,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+26071,26,Sonora,071,Benito Juárez,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27001,27,Tabasco,001,Balancán,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27002,27,Tabasco,002,Cárdenas,28,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27003,27,Tabasco,003,Centla,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27004,27,Tabasco,004,Centro,90,7,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27005,27,Tabasco,005,Comalcalco,20,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27006,27,Tabasco,006,Cunduacán,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27007,27,Tabasco,007,Emiliano Zapata,14,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27008,27,Tabasco,008,Huimanguillo,13,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27010,27,Tabasco,010,Jalpa de Méndez,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27011,27,Tabasco,011,Jonuta,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27012,27,Tabasco,012,Macuspana,12,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27013,27,Tabasco,013,Nacajuca,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27014,27,Tabasco,014,Paraíso,12,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27015,27,Tabasco,015,Tacotalpa,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27016,27,Tabasco,016,Teapa,12,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+27017,27,Tabasco,017,Tenosique,12,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28001,28,Tamaulipas,001,Abasolo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28002,28,Tamaulipas,002,Aldama,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28003,28,Tamaulipas,003,Altamira,10,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28004,28,Tamaulipas,004,Antiguo Morelos,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28005,28,Tamaulipas,005,Burgos,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28007,28,Tamaulipas,007,Camargo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28009,28,Tamaulipas,009,Ciudad Madero,17,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28012,28,Tamaulipas,012,González,12,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28014,28,Tamaulipas,014,Guerrero,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28015,28,Tamaulipas,015,Gustavo Díaz Ordaz,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28017,28,Tamaulipas,017,Jaumave,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28018,28,Tamaulipas,018,Jiménez,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28021,28,Tamaulipas,021,El Mante,47,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28022,28,Tamaulipas,022,Matamoros,91,4,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28024,28,Tamaulipas,024,Mier,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28025,28,Tamaulipas,025,Miguel Alemán,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28027,28,Tamaulipas,027,Nuevo Laredo,49,9,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28029,28,Tamaulipas,029,Ocampo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28032,28,Tamaulipas,032,Reynosa,55,5,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28033,28,Tamaulipas,033,Río Bravo,15,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28035,28,Tamaulipas,035,San Fernando,13,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28037,28,Tamaulipas,037,Soto la Marina,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28038,28,Tamaulipas,038,Tampico,75,15,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28039,28,Tamaulipas,039,Tula,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28040,28,Tamaulipas,040,Valle Hermoso,17,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28041,28,Tamaulipas,041,Victoria,57,9,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+28043,28,Tamaulipas,043,Xicoténcatl,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29001,29,Tlaxcala,001,Amaxac de Guerrero,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29002,29,Tlaxcala,002,Apetatitlán de Antonio Carvajal,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29005,29,Tlaxcala,005,Apizaco,31,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29006,29,Tlaxcala,006,Calpulalpan,12,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29010,29,Tlaxcala,010,Chiautempan,17,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29013,29,Tlaxcala,013,Huamantla,5,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29015,29,Tlaxcala,015,Ixtacuixtla de Mariano Matamoros,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29017,29,Tlaxcala,017,Mazatecochco de José María Morelos,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29018,29,Tlaxcala,018,Contla de Juan Cuamatzi,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29020,29,Tlaxcala,020,Sanctórum de Lázaro Cárdenas,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29021,29,Tlaxcala,021,Nanacamilpa de Mariano Arista,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29025,29,Tlaxcala,025,San Pablo del Monte,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29026,29,Tlaxcala,026,Santa Cruz Tlaxcala,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29028,29,Tlaxcala,028,Teolocholco,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29033,29,Tlaxcala,033,Tlaxcala,27,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29034,29,Tlaxcala,034,Tlaxco,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29036,29,Tlaxcala,036,Totolac,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29039,29,Tlaxcala,039,Xaloztoc,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29041,29,Tlaxcala,041,Papalotla de Xicohténcatl,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29042,29,Tlaxcala,042,Xicohtzinco,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29043,29,Tlaxcala,043,Yauhquemehcan,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29044,29,Tlaxcala,044,Zacatelco,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29047,29,Tlaxcala,047,Lázaro Cárdenas,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29048,29,Tlaxcala,048,La Magdalena Tlaltelulco,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+29059,29,Tlaxcala,059,Santa Cruz Quilehtla,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30003,30,Veracruz de Ignacio de la Llave,003,Acayucan,24,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30009,30,Veracruz de Ignacio de la Llave,009,Alto Lucero de Gutiérrez Barrios,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30010,30,Veracruz de Ignacio de la Llave,010,Altotonga,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30011,30,Veracruz de Ignacio de la Llave,011,Alvarado,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30013,30,Veracruz de Ignacio de la Llave,013,Naranjos Amatlán,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30015,30,Veracruz de Ignacio de la Llave,015,Angel R. Cabada,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30016,30,Veracruz de Ignacio de la Llave,016,La Antigua,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30022,30,Veracruz de Ignacio de la Llave,022,Atzacan,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30026,30,Veracruz de Ignacio de la Llave,026,Banderilla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30027,30,Veracruz de Ignacio de la Llave,027,Benito Juárez,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30028,30,Veracruz de Ignacio de la Llave,028,Boca del Río,34,11,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30030,30,Veracruz de Ignacio de la Llave,030,Camerino Z. Mendoza,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30032,30,Veracruz de Ignacio de la Llave,032,Catemaco,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30034,30,Veracruz de Ignacio de la Llave,034,Cerro Azul,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30038,30,Veracruz de Ignacio de la Llave,038,Coatepec,12,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30039,30,Veracruz de Ignacio de la Llave,039,Coatzacoalcos,59,6,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30040,30,Veracruz de Ignacio de la Llave,040,Coatzintla,4,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30044,30,Veracruz de Ignacio de la Llave,044,Córdoba,98,4,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30045,30,Veracruz de Ignacio de la Llave,045,Cosamaloapan de Carpio,14,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30047,30,Veracruz de Ignacio de la Llave,047,Coscomatepec,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30048,30,Veracruz de Ignacio de la Llave,048,Cosoleacaque,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30049,30,Veracruz de Ignacio de la Llave,049,Cotaxtla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30053,30,Veracruz de Ignacio de la Llave,053,Cuitláhuac,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30058,30,Veracruz de Ignacio de la Llave,058,Chicontepec,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30060,30,Veracruz de Ignacio de la Llave,060,Chinampa de Gorostiza,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30061,30,Veracruz de Ignacio de la Llave,061,Las Choapas,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30065,30,Veracruz de Ignacio de la Llave,065,Emiliano Zapata,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30066,30,Veracruz de Ignacio de la Llave,066,Espinal,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30068,30,Veracruz de Ignacio de la Llave,068,Fortín,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30069,30,Veracruz de Ignacio de la Llave,069,Gutiérrez Zamora,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30070,30,Veracruz de Ignacio de la Llave,070,Hidalgotitlán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30071,30,Veracruz de Ignacio de la Llave,071,Huatusco,17,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30072,30,Veracruz de Ignacio de la Llave,072,Huayacocotla,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30073,30,Veracruz de Ignacio de la Llave,073,Hueyapan de Ocampo,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30077,30,Veracruz de Ignacio de la Llave,077,Isla,12,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30078,30,Veracruz de Ignacio de la Llave,078,Ixcatepec,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30085,30,Veracruz de Ignacio de la Llave,085,Ixtaczoquitlán,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30086,30,Veracruz de Ignacio de la Llave,086,Jalacingo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30087,30,Veracruz de Ignacio de la Llave,087,Xalapa,168,16,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30089,30,Veracruz de Ignacio de la Llave,089,Jáltipan,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30091,30,Veracruz de Ignacio de la Llave,091,Jesús Carranza,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30092,30,Veracruz de Ignacio de la Llave,092,Xico,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30094,30,Veracruz de Ignacio de la Llave,094,Juan Rodríguez Clara,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30095,30,Veracruz de Ignacio de la Llave,095,Juchique de Ferrer,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30097,30,Veracruz de Ignacio de la Llave,097,Lerdo de Tejada,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30100,30,Veracruz de Ignacio de la Llave,100,Manlio Fabio Altamirano,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30102,30,Veracruz de Ignacio de la Llave,102,Martínez de la Torre,34,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30103,30,Veracruz de Ignacio de la Llave,103,Mecatlán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30105,30,Veracruz de Ignacio de la Llave,105,Medellín de Bravo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30108,30,Veracruz de Ignacio de la Llave,108,Minatitlán,16,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30109,30,Veracruz de Ignacio de la Llave,109,Misantla,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30112,30,Veracruz de Ignacio de la Llave,112,Naolinco,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30116,30,Veracruz de Ignacio de la Llave,116,Oluta,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30118,30,Veracruz de Ignacio de la Llave,118,Orizaba,51,7,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30120,30,Veracruz de Ignacio de la Llave,120,Oteapan,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30121,30,Veracruz de Ignacio de la Llave,121,Ozuluama de Mascareñas,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30123,30,Veracruz de Ignacio de la Llave,123,Pánuco,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30124,30,Veracruz de Ignacio de la Llave,124,Papantla,15,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30128,30,Veracruz de Ignacio de la Llave,128,Perote,18,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30129,30,Veracruz de Ignacio de la Llave,129,Platón Sánchez,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30130,30,Veracruz de Ignacio de la Llave,130,Playa Vicente,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30131,30,Veracruz de Ignacio de la Llave,131,Poza Rica de Hidalgo,40,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30138,30,Veracruz de Ignacio de la Llave,138,Río Blanco,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30141,30,Veracruz de Ignacio de la Llave,141,San Andrés Tuxtla,20,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30142,30,Veracruz de Ignacio de la Llave,142,San Juan Evangelista,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30143,30,Veracruz de Ignacio de la Llave,143,Santiago Tuxtla,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30144,30,Veracruz de Ignacio de la Llave,144,Sayula de Alemán,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30148,30,Veracruz de Ignacio de la Llave,148,Soledad de Doblado,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30155,30,Veracruz de Ignacio de la Llave,155,Tantoyuca,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30158,30,Veracruz de Ignacio de la Llave,158,Tecolutla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30160,30,Veracruz de Ignacio de la Llave,160,Álamo Temapache,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30161,30,Veracruz de Ignacio de la Llave,161,Tempoal,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30164,30,Veracruz de Ignacio de la Llave,164,Teocelo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30169,30,Veracruz de Ignacio de la Llave,169,José Azueta,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30172,30,Veracruz de Ignacio de la Llave,172,Texistepec,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30173,30,Veracruz de Ignacio de la Llave,173,Tezonapa,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30174,30,Veracruz de Ignacio de la Llave,174,Tierra Blanca,14,2,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30175,30,Veracruz de Ignacio de la Llave,175,Tihuatlán,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30178,30,Veracruz de Ignacio de la Llave,178,Tlacotalpan,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30181,30,Veracruz de Ignacio de la Llave,181,Tlalixcoyan,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30183,30,Veracruz de Ignacio de la Llave,183,Tlapacoyan,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30189,30,Veracruz de Ignacio de la Llave,189,Tuxpan,28,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30191,30,Veracruz de Ignacio de la Llave,191,Ursulo Galván,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30192,30,Veracruz de Ignacio de la Llave,192,Vega de Alatorre,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30193,30,Veracruz de Ignacio de la Llave,193,Veracruz,98,13,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30196,30,Veracruz de Ignacio de la Llave,196,Yanga,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30200,30,Veracruz de Ignacio de la Llave,200,Zentla,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30204,30,Veracruz de Ignacio de la Llave,204,Agua Dulce,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30205,30,Veracruz de Ignacio de la Llave,205,El Higo,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30207,30,Veracruz de Ignacio de la Llave,207,Tres Valles,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30209,30,Veracruz de Ignacio de la Llave,209,Tatahuicapan de Juárez,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30210,30,Veracruz de Ignacio de la Llave,210,Uxpanapa,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+30211,30,Veracruz de Ignacio de la Llave,211,San Rafael,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31006,31,Yucatán,006,Buctzotz,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31019,31,Yucatán,019,Chemax,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31038,31,Yucatán,038,Hunucmá,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31040,31,Yucatán,040,Izamal,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31041,31,Yucatán,041,Kanasín,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31050,31,Yucatán,050,Mérida,239,53,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31052,31,Yucatán,052,Motul,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31056,31,Yucatán,056,Oxkutzcab,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31057,31,Yucatán,057,Panabá,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31058,31,Yucatán,058,Peto,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31059,31,Yucatán,059,Progreso,6,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31070,31,Yucatán,070,Sucilá,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31079,31,Yucatán,079,Tekax,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31082,31,Yucatán,082,Telchac Pueblo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31084,31,Yucatán,084,Temax,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31089,31,Yucatán,089,Ticul,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31093,31,Yucatán,093,Tixkokob,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31096,31,Yucatán,096,Tizimín,22,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31101,31,Yucatán,101,Umán,5,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31102,31,Yucatán,102,Valladolid,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+31104,31,Yucatán,104,Yaxcabá,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32005,32,Zacatecas,005,Calera,9,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32007,32,Zacatecas,007,Concepción del Oro,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32008,32,Zacatecas,008,Cuauhtémoc,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32009,32,Zacatecas,009,Chalchihuites,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32010,32,Zacatecas,010,Fresnillo,50,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32011,32,Zacatecas,011,Trinidad García de la Cadena,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32017,32,Zacatecas,017,Guadalupe,41,5,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32019,32,Zacatecas,019,Jalpa,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32020,32,Zacatecas,020,Jerez,11,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32022,32,Zacatecas,022,Juan Aldama,7,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32023,32,Zacatecas,023,Juchipila,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32024,32,Zacatecas,024,Loreto,7,1,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32029,32,Zacatecas,029,Miguel Auza,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32033,32,Zacatecas,033,Moyahua de Estrada,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32034,32,Zacatecas,034,Nochistlán de Mejía,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32036,32,Zacatecas,036,Ojocaliente,4,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32037,32,Zacatecas,037,Pánuco,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32038,32,Zacatecas,038,Pinos,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32039,32,Zacatecas,039,Río Grande,16,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32042,32,Zacatecas,042,Sombrerete,8,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32044,32,Zacatecas,044,Tabasco,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32047,32,Zacatecas,047,Teúl de González Ortega,2,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32048,32,Zacatecas,048,Tlaltenango de Sánchez Román,10,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32049,32,Zacatecas,049,Valparaíso,6,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32053,32,Zacatecas,053,Villa González Ortega,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32054,32,Zacatecas,054,Villa Hidalgo,1,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32055,32,Zacatecas,055,Villanueva,3,0,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
+32056,32,Zacatecas,056,Zacatecas,46,3,2026-11-30T16:09:34Z,datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip
