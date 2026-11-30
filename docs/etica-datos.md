@@ -58,6 +58,7 @@ En la prueba del 23 de noviembre el servidor respondió que estaba saturado y re
 - **Bronce crudo.** La respuesta de Overpass se guarda tal cual llega para poder auditarla, y puede incluir el nombre de un negocio que el propio negocio publicó en OSM. Es información pública bajo ODbL, pero no se usa ni se propaga a Plata u Oro.
 - **CFDI del Sistema Contable.** Las facturas que procesa el Auditor de CFDI contienen RFC y montos de personas reales. **No forman parte de este repositorio** ni del observatorio; el Sistema Contable las procesa en local.
 - **Secretos.** Los tokens de Banxico e INEGI viven como secretos de GitHub Actions. El extractor nunca los imprime, ni siquiera en los mensajes de error.
+- **e.firma de los contribuyentes.** El Sistema Contable puede descargar CFDI del SAT con la e.firma de un cliente (`sistema_contable/descarga_sat.py`). La e.firma equivale a la firma autógrafa del contribuyente, así que: (1) sólo se usa con su **autorización por escrito**; (2) se guarda en una **bóveda cifrada** (AES-256-GCM, llave derivada de una frase maestra con scrypt) que nunca se sube al repositorio: el `.gitignore` bloquea `*.cer`, `*.key`, `*.enc` y `boveda/`; (3) cada uso queda en una bitácora sin secretos; (4) la frase maestra no se guarda en ningún lado, así que sin ella nadie, ni los autores, puede abrir la bóveda. Las pruebas usan e.firma **sintéticas** y un SAT simulado. Las facturas descargadas (`descargas/`) tampoco se suben.
 
 ## 5. Trazabilidad como garantía
 

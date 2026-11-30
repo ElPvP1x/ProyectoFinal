@@ -6,6 +6,7 @@ El observatorio se construye alrededor del **Sistema Contable (Auditor de CFDI 4
 
 - **Capa Bronce:** datos económicos crudos (tipo de cambio, inflación, tasas) que afectan el trabajo del contador. Se capturan solos con GitHub Actions.
 - **Sistema Contable:** carpeta `sistema_contable/` (código, reglas fiscales y pruebas). Se arranca con `python app.py` dentro de esa carpeta. Los datos reales de clientes no se suben (ver su `.gitignore`).
+- **Cancelaciones, e.firma y descarga del SAT:** el Sistema Contable consulta en línea si cada CFDI sigue vigente o se canceló, guarda las e.firma de los contribuyentes en una **bóveda cifrada** y descarga los CFDI con el servicio de Descarga Masiva del SAT. Se usa desde `/contribuyentes`; detalles y advertencias en `sistema_contable/README.md` y `docs/etica-datos.md`.
 - **Capas Plata y Oro (E1):** limpieza, puerta de calidad con cuarentena e integración mensual. Se ejecutan solas después de cada captura.
 - **Fuente geoespacial (E2):** establecimientos de contabilidad del DENUE (INEGI) y bancos, oficinas del SAT y recaudadoras de OpenStreetMap, cruzados con las 32 entidades (geoBoundaries / INEGI) usando GeoPandas. Mapas en `docs/E2/`.
 - **Linaje (E2):** cada registro de Oro apunta a su archivo de Bronce, su hash y su fecha de ingesta (`datos/oro/linaje.csv`).
