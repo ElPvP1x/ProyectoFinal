@@ -57,7 +57,13 @@ def test_inegi_se_armoniza_con_banxico(tmp_path):
     d = tmp_path / "datos" / "bronce" / "inegi_bie" / "inpc_general_inegi_mensual"
     d.mkdir(parents=True)
     obs = [{"TIME_PERIOD": "2020/01", "OBS_VALUE": "105.934"}, {"TIME_PERIOD": "2020/02", "OBS_VALUE": "106.2"}]
-    (d / "20260101T000000Z.json").write_text(json.dumps({"Series": [{"OBSERVATIONS": obs}]}), encoding="utf-8")
+    contenido = json.dumps({"Series": [{"OBSERVATIONS": obs}]}).encode()
+    (d / "20260101T000000Z.json").write_bytes(contenido)
+    # desde E3 toda lectura de Bronce verifica el manifiesto
+    import hashlib
+    (tmp_path / "datos" / "bronce" / "manifiesto.csv").write_text(
+        f"20260101T000000Z,inegi_bie,inpc_general_inegi_mensual,20260101T000000Z.json,{len(contenido)},"
+        f"{hashlib.sha256(contenido).hexdigest()}\n", encoding="utf-8")
     df = plata.leer_bronce(tmp_path)
     assert list(df["fecha"]) == [pd.Timestamp("2020-01-01"), pd.Timestamp("2020-02-01")]
     assert df["valor"].dtype == float

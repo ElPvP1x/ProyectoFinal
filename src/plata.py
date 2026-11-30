@@ -18,47 +18,57 @@ CALENDARIO = {  # frecuencia esperada de cada serie
 SERIES_TABULARES = ("banxico_sie", "inegi_bie")  # las geoespaciales tienen su propio flujo (geo.py)
 
 
-def procedencia(raiz=RAIZ) -> pd.DataFrame:
+def parsear(ruta: pathlib.Path, ficha: dict | None = None) -> pd.DataFrame:
+    """Lee una captura de Banxico o INEGI. Lanza ErrorContrato si no tiene la forma esperada."""
+    from capturas import ErrorContrato
+    d = json.loads(ruta.read_text(encoding="utf-8"))
+    if "bmx" in d:      # Banxico: fecha dd/mm/aaaa, dato como texto
+        obs = [(o.get("fecha"), o.get("dato")) for o in d["bmx"]["series"][0].get("datos", [])]
+        fmt = "%d/%m/%Y"
+    elif "Series" in d:  # INEGI: TIME_PERIOD aaaa/mm, OBS_VALUE como texto
+        obs = [(o.get("TIME_PERIOD"), o.get("OBS_VALUE")) for o in d["Series"][0]["OBSERVATIONS"]]
+        fmt = "%Y/%m"
+    else:
+        raise ErrorContrato("la captura no es de Banxico ni de INEGI")
+    if not obs:
+        raise ErrorContrato("la captura no trae observaciones")
+    df = pd.DataFrame(obs, columns=["fecha_texto", "dato_texto"]).astype(str)
+    df["fecha"] = pd.to_datetime(df["fecha_texto"], format=fmt, errors="coerce")
+    df["valor"] = pd.to_numeric(df["dato_texto"].str.replace(",", "", regex=False), errors="coerce")
+    return df
+
+
+def capturas_tabulares(raiz=RAIZ) -> list[tuple[dict, pd.DataFrame, list]]:
+    """Por cada serie: (ficha de linaje, observaciones, capturas descartadas).
+
+    E3: se usa la captura más reciente que cumpla el contrato (capturas.elegir). Antes se
+    tomaba siempre la última y un JSON cortado tumbaba todo el pipeline.
+    """
+    import capturas
+    salida = []
+    for carpeta in sorted((raiz / "datos" / "bronce").glob("*/*")):
+        if not carpeta.is_dir() or carpeta.parent.name not in SERIES_TABULARES or not any(carpeta.glob("*.json")):
+            continue
+        salida.append(capturas.elegir(raiz, carpeta.parent.name, carpeta.name, parsear))
+    return salida
+
+
+def procedencia(raiz=RAIZ, elegidas=None) -> pd.DataFrame:
     """Linaje de cada serie: que archivo de Bronce se uso, su hash y su fecha de ingesta.
 
     El hash se recalcula sobre el archivo y se compara con datos/bronce/manifiesto.csv:
     si no coincide, el archivo cambio despues de la captura y el pipeline se detiene.
     """
-    import linaje
-    filas = []
-    for carpeta in sorted((raiz / "datos" / "bronce").glob("*/*")):
-        if not carpeta.is_dir() or carpeta.parent.name not in SERIES_TABULARES:
-            continue
-        snaps = sorted(carpeta.glob("*.json"))
-        if snaps:
-            filas.append(linaje.ficha_archivo(raiz, snaps[-1]))
+    elegidas = capturas_tabulares(raiz) if elegidas is None else elegidas
     cols = ["fuente", "serie", "archivo_bronce", "sha256_bronce", "fecha_ingesta"]
-    return pd.DataFrame(filas, columns=cols)
+    return pd.DataFrame([f for f, _, _ in elegidas], columns=cols)
 
 
-def leer_bronce(raiz=RAIZ) -> pd.DataFrame:
+def leer_bronce(raiz=RAIZ, elegidas=None) -> pd.DataFrame:
     """Tabla larga con el TEXTO tal como llego mas campos parseados. Armoniza Banxico e INEGI."""
-    partes = []
-    for carpeta in sorted((raiz / "datos" / "bronce").glob("*/*")):
-        if carpeta.parent.name not in SERIES_TABULARES:
-            continue
-        snaps = sorted(carpeta.glob("*.json")) if carpeta.is_dir() else []
-        if not snaps:
-            continue
-        d = json.loads(snaps[-1].read_text(encoding="utf-8"))
-        if "bmx" in d:      # Banxico: fecha dd/mm/aaaa, dato como texto
-            obs = [(o.get("fecha"), o.get("dato")) for o in d["bmx"]["series"][0].get("datos", [])]
-            fmt = "%d/%m/%Y"
-        elif "Series" in d:  # INEGI: TIME_PERIOD aaaa/mm, OBS_VALUE como texto
-            obs = [(o.get("TIME_PERIOD"), o.get("OBS_VALUE")) for o in d["Series"][0]["OBSERVATIONS"]]
-            fmt = "%Y/%m"
-        else:
-            continue
-        df = pd.DataFrame(obs, columns=["fecha_texto", "dato_texto"]).astype(str)
-        df["fecha"] = pd.to_datetime(df["fecha_texto"], format=fmt, errors="coerce")
-        df["valor"] = pd.to_numeric(df["dato_texto"].str.replace(",", "", regex=False), errors="coerce")
-        df["fuente"], df["serie"], df["captura"] = carpeta.parent.name, carpeta.name, snaps[-1].stem
-        partes.append(df)
+    elegidas = capturas_tabulares(raiz) if elegidas is None else elegidas
+    partes = [df.assign(fuente=f["fuente"], serie=f["serie"], captura=pathlib.Path(f["archivo_bronce"]).stem)
+              for f, df, _ in elegidas]
     cols = ["fuente", "serie", "fecha", "valor", "fecha_texto", "dato_texto", "captura"]
     return pd.concat(partes, ignore_index=True)[cols] if partes else pd.DataFrame(columns=cols)
 
@@ -85,7 +95,17 @@ def limpiar_serie(df: pd.DataFrame, freq: str):
 
 
 def ejecutar(raiz=RAIZ, hoy=None) -> dict:
-    bronce = leer_bronce(raiz)
+    import incremental
+    elegidas = capturas_tabulares(raiz)
+    # E3: si las capturas elegidas, el codigo y el dia son los mismos de la corrida anterior, Plata ya esta al dia
+    dia = str((hoy or pd.Timestamp.today()).date())
+    h = incremental.huella([f["sha256_bronce"] for f, _, _ in elegidas] + [dia],
+                           ["plata.py", "limpieza.py", "calidad.py", "capturas.py"])
+    salidas = [raiz / "datos" / "plata" / f"{f['serie']}.csv" for f, _, _ in elegidas] +               [raiz / "datos" / "plata" / "reporte.json", raiz / "datos" / "cuarentena" / "cuarentena.csv"]
+    if incremental.vigente(raiz, "plata", h, salidas):
+        rep = json.loads((raiz / "datos" / "plata" / "reporte.json").read_text(encoding="utf-8"))
+        return rep | {"reutilizado": True}
+    bronce = leer_bronce(raiz, elegidas)
     validos, cuarentena = calidad.compuerta(bronce, hoy)
     dq = raiz / "datos" / "cuarentena"
     dp = raiz / "datos" / "plata"
@@ -96,7 +116,8 @@ def ejecutar(raiz=RAIZ, hoy=None) -> dict:
                "pct_cuarentena": round(100 * len(cuarentena) / max(len(bronce), 1), 4),
                "motivos": cuarentena["motivo"].str.split(" [", regex=False).str[0].value_counts().to_dict() if len(cuarentena) else {},
                "series": {}}
-    proc = procedencia(raiz).set_index("serie")
+    reporte["capturas_descartadas"] = [d for _, _, desc in elegidas for d in desc]
+    proc = procedencia(raiz, elegidas).set_index("serie")
     for serie, df in validos.groupby("serie"):
         out, info = limpiar_serie(df, CALENDARIO[serie])
         # Linaje por registro: de donde salio cada fila de Plata
@@ -110,4 +131,5 @@ def ejecutar(raiz=RAIZ, hoy=None) -> dict:
         info["registros"] = int(len(df))
         reporte["series"][serie] = info
     (dp / "reporte.json").write_text(json.dumps(reporte, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    incremental.guardar(raiz, "plata", h)
     return reporte

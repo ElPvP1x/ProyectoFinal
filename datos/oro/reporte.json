@@ -16,6 +16,7 @@
     "2010-12",
     "2026-11"
   ],
+  "meses_fuera_de_contrato": {},
   "variables_candidatas": [
     "fix_prom",
     "fix_cierre",

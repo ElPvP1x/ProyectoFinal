@@ -12,3 +12,5 @@ nbformat>=5.10
 geopandas>=1.0
 shapely>=2.0
 mapclassify>=2.6
+psutil>=5.9
+pyarrow>=15

@@ -7,6 +7,31 @@ RAIZ = pathlib.Path(__file__).resolve().parents[1]
 LINAJE = ("fecha_ingesta", "archivos_bronce", "registros_bronce")
 PROTEGIDAS = ["fix_prom", "tiie_prom", "inpc", "inflacion_anual"]  # variables que E1/E2/E3 necesitan
 
+# E3: contrato de Oro. La puerta de Plata revisa cada dato contra un rango amplio, pero un INPC
+# mal capturado que siga dentro de 50-300 pasaba sin aviso y deformaba la inflacion de 13 meses.
+# Estas reglas revisan los valores ya integrados por mes; el mes que no cumple deja de ser
+# "completo", no entra a oro_mensual.csv y queda en datos/cuarentena/oro_cuarentena.csv.
+def _fuera(s, lo, hi):
+    return s.notna() & ~s.between(lo, hi)
+
+
+CONTRATO_ORO = {
+    "fix_fuera_de_rango": lambda d: _fuera(d["fix_prom"], 5, 40),
+    "tiie_fuera_de_rango": lambda d: _fuera(d["tiie_prom"], 0.5, 30),
+    "inflacion_anual_implausible": lambda d: _fuera(d["inflacion_anual"], -5, 40),
+    "salto_mensual_fix_mayor_25pct": lambda d: d["fix_var_mensual"].abs() > 25,
+    "salto_mensual_inpc_mayor_5pct": lambda d: (d["inpc"].pct_change(fill_method=None) * 100).abs() > 5,
+}
+
+
+def contrato(df: pd.DataFrame) -> pd.Series:
+    """Motivo por mes ('' si cumple). Los NaN no cuentan como falla: ya los marca mes_completo."""
+    motivo = pd.Series("", index=df.index)
+    for nombre, regla in CONTRATO_ORO.items():
+        falla = regla(df).fillna(False).astype(bool)
+        motivo[falla] += nombre + "; "
+    return motivo.str.rstrip("; ")
+
 
 def _leer(raiz, serie):
     ruta = raiz / "datos" / "plata" / f"{serie}.csv"
@@ -38,6 +63,8 @@ def integrar(raiz=RAIZ) -> pd.DataFrame:
     if "inpc_inegi" in df:  # discrepancia entre fuentes del mismo indicador
         df["dif_inpc_banxico_inegi"] = df["inpc"] - df["inpc_inegi"]
     df["mes_completo"] = df[["fix_prom", "tiie_prom", "inpc", "inflacion_anual"]].notna().all(axis=1)
+    df["motivo_contrato"] = contrato(df)
+    df.loc[df["motivo_contrato"] != "", "mes_completo"] = False
     return df
 
 
@@ -60,8 +87,11 @@ def ejecutar(raiz=RAIZ) -> dict:
     tabla = df.copy()
     tabla.index = tabla.index.astype(str)
     tabla.to_csv(do / "integrado_mensual.csv", encoding="utf-8")
+    malos = tabla[tabla["motivo_contrato"] != ""]
+    (raiz / "datos" / "cuarentena").mkdir(parents=True, exist_ok=True)
+    malos.to_csv(raiz / "datos" / "cuarentena" / "oro_cuarentena.csv", encoding="utf-8")
     comp = df[df["mes_completo"]].copy()
-    excluidas = ("mes_completo", "fix_dias_imputados", "dif_inpc_banxico_inegi", "inpc_inegi") + LINAJE
+    excluidas = ("mes_completo", "motivo_contrato", "fix_dias_imputados", "dif_inpc_banxico_inegi", "inpc_inegi") + LINAJE
     candidatas = [c for c in comp.columns if c not in excluidas]
     elegidas, descartadas = limpieza.seleccionar_variables(comp[candidatas].dropna(), PROTEGIDAS)
     oro = comp[elegidas].copy()
@@ -83,6 +113,7 @@ def ejecutar(raiz=RAIZ) -> dict:
     oro.to_csv(do / "oro_mensual.csv", encoding="utf-8")
     rep = {"meses_integrados": int(len(df)), "meses_completos": int(len(comp)),
            "meses_parciales": [str(i) for i in df.index[~df["mes_completo"]]],
+           "meses_fuera_de_contrato": {str(i): m for i, m in df["motivo_contrato"].items() if m},
            "variables_candidatas": candidatas, "variables_conservadas": elegidas, "variables_descartadas": descartadas,
            "parametros_normalizacion": params,
            "linaje": {"archivo": "datos/oro/linaje.csv", "filas": int(len(lin)),

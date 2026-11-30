@@ -1,0 +1,17 @@
+medida,modo_despues,antes,despues,cambio_pct
+tiempo_plata_s,frio,0.936,1.068,14.2
+tiempo_plata_s,caliente,0.936,0.072,-92.3
+tiempo_oro_s,frio,0.318,0.325,2.2
+tiempo_oro_s,caliente,0.318,0.23,-27.6
+tiempo_geo_s,frio,5.239,4.982,-4.9
+tiempo_geo_s,caliente,5.239,0.471,-91.0
+tiempo_total_s,frio,13.602,13.246,-2.6
+tiempo_total_s,caliente,13.602,7.132,-47.6
+rss_pico_mib,frio,404.023,315.992,-21.8
+rss_pico_mib,caliente,404.023,242.746,-39.9
+memoria_python_plata_mib,frio,7.7,7.9,3.5
+memoria_python_plata_mib,caliente,7.7,2.9,-62.0
+memoria_python_oro_mib,frio,1.7,1.7,2.1
+memoria_python_oro_mib,caliente,1.7,1.8,7.1
+memoria_python_geo_mib,frio,175.4,37.0,-78.9
+memoria_python_geo_mib,caliente,175.4,12.9,-92.7

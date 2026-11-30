@@ -1,0 +1,224 @@
+{
+  "name": "observatorio-contabilidad-cumplimiento-fiscal",
+  "version": "1.0.0",
+  "title": "Observatorio Contabilidad y Cumplimiento Fiscal: dataset curado",
+  "description": "Indicadores macroeconómicos mensuales que usa el trabajo contable (Banxico) e infraestructura contable y fiscal por entidad y municipio (DENUE del INEGI y OpenStreetMap). Ficha técnica: docs/E3/datasheet.md del repositorio.",
+  "homepage": "https://github.com/ElPvP1x/ProyectoFinal",
+  "contributors": [
+    {
+      "title": "Cristopher Amaro Granero",
+      "role": "author"
+    },
+    {
+      "title": "Yerik Monroy García",
+      "role": "author"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "name": "ODbL-1.0",
+      "title": "Open Data Commons Open Database License 1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  ],
+  "temporal": {
+    "inicio": "2011-01",
+    "fin": "2026-10"
+  },
+  "keywords": [
+    "contabilidad",
+    "SAT",
+    "tipo de cambio",
+    "inflación",
+    "DENUE",
+    "México"
+  ],
+  "resources": [
+    {
+      "name": "observatorio_fiscal_mensual",
+      "title": "Indicadores mensuales para el trabajo contable: tipo de cambio, TIIE, INPC e inflación",
+      "path": "observatorio_fiscal_mensual.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Banco de México, Sistema de Información Económica (SIE API)",
+          "path": "https://www.banxico.org.mx/SieAPIRest/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "mes",
+            "type": "string",
+            "description": "Mes en formato AAAA-MM"
+          },
+          {
+            "name": "fix_prom",
+            "type": "number",
+            "description": "Tipo de cambio FIX promedio del mes (pesos por dólar)"
+          },
+          {
+            "name": "fix_cierre",
+            "type": "number",
+            "description": "Tipo de cambio FIX del último día hábil del mes"
+          },
+          {
+            "name": "fix_std",
+            "type": "number",
+            "description": "Desviación estándar diaria del FIX en el mes"
+          },
+          {
+            "name": "fix_var_mensual",
+            "type": "number",
+            "description": "Variación porcentual del FIX promedio contra el mes anterior"
+          },
+          {
+            "name": "tiie_prom",
+            "type": "number",
+            "description": "TIIE a 28 días promedio del mes (%)"
+          },
+          {
+            "name": "udis_prom",
+            "type": "number",
+            "description": "Valor promedio de la UDI en el mes (pesos)"
+          },
+          {
+            "name": "inpc",
+            "type": "number",
+            "description": "Índice Nacional de Precios al Consumidor (base 2Q jul 2018 = 100)"
+          },
+          {
+            "name": "inflacion_anual",
+            "type": "number",
+            "description": "Variación porcentual del INPC contra el mismo mes del año anterior"
+          },
+          {
+            "name": "tasa_real",
+            "type": "number",
+            "description": "TIIE promedio menos inflación anual (puntos porcentuales)"
+          },
+          {
+            "name": "dias_fix_imputados",
+            "type": "integer",
+            "description": "Días hábiles sin FIX publicado que se completaron por interpolación"
+          },
+          {
+            "name": "fecha_ingesta",
+            "type": "string",
+            "description": "Fecha y hora UTC (ISO 8601) de la captura de Bronce más reciente usada"
+          },
+          {
+            "name": "archivos_bronce",
+            "type": "string",
+            "description": "Archivos de Bronce que formaron el registro, separados por ';' (ver repositorio)"
+          }
+        ],
+        "primaryKey": [
+          "mes"
+        ]
+      },
+      "filas": 190
+    },
+    {
+      "name": "infraestructura_fiscal_entidades",
+      "title": "Infraestructura contable y fiscal por entidad federativa (OSM y DENUE)",
+      "path": "infraestructura_fiscal_entidades.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "licenses": [
+        {
+          "name": "ODbL-1.0",
+          "title": "Open Data Commons Open Database License 1.0",
+          "path": "https://opendatacommons.org/licenses/odbl/1-0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "© colaboradores de OpenStreetMap, vía Overpass API",
+          "path": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "title": "INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE)",
+          "path": "https://www.inegi.org.mx/app/descarga/"
+        },
+        {
+          "title": "geoBoundaries gbOpen MEX ADM1 (límites del INEGI)",
+          "path": "https://www.geoboundaries.org/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "clave_iso",
+            "type": "string",
+            "description": "Clave ISO 3166-2 de la entidad"
+          },
+          {
+            "name": "entidad",
+            "type": "string",
+            "description": "Nombre de la entidad"
+          },
+          {
+            "name": "area_km2",
+            "type": "number",
+            "description": "Área en km² (EPSG:6372)"
+          },
+          {
+            "name": "despacho_contable",
+            "type": "integer",
+            "description": "Despachos contables en OpenStreetMap"
+          },
+          {
+            "name": "asesor_fiscal",
+            "type": "integer",
+            "description": "Asesores fiscales en OpenStreetMap"
+          },
+          {
+            "name": "oficina_sat",
+            "type": "integer",
+            "description": "Oficinas del SAT en OpenStreetMap"
+          },
+          {
+            "name": "recaudacion_local",
+            "type": "integer",
+            "description": "Oficinas recaudadoras estatales o municipales en OpenStreetMap"
+          },
+          {
+            "name": "banco",
+            "type": "integer",
+            "description": "Sucursales bancarias en OpenStreetMap"
+          },
+          {
+            "name": "bancos_por_1000km2",
+            "type": "number",
+            "description": "Sucursales bancarias por 1,000 km²"
+          },
+          {
+            "name": "fecha_ingesta",
+            "type": "string",
+            "description": "Fecha y hora UTC (ISO 8601) de la captura de Bronce más reciente usada"
+          }
+        ],
+        "primaryKey": [
+          "clave_iso"
+        ]
+      },
+      "filas": 32
+    }
+  ]
+}

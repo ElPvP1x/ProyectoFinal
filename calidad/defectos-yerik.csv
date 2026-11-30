@@ -10,3 +10,10 @@ fecha,id,fase_origen,fase_detectado,tipo,descripcion,min_correccion
 2026-11-23,E2-09,Codificacion,Revision,Funcion,Columna entidad del DENUE chocaba con la de la union espacial,5
 2026-11-23,E2-10,Diseno,Pruebas,Datos,geoBoundaries asigna MX-MEX a la Ciudad de Mexico,10
 2026-11-23,E2-11,Codificacion,Revision,Presentacion,Entidades con 0 % de cobertura sin borde en el mapa,5
+2026-11-30,E3-01,Diseno,Pruebas,Interfaz,El INEGI cambio las columnas del DENUE a MAYUSCULAS y denue.leer se caia,20
+2026-11-30,E3-02,Diseno,Revision,Logica,verificar_bronce leia la ultima captura y un JSON cortado detenia el workflow,10
+2026-11-30,E3-03,Codificacion,Pruebas,Logica,El contrato de Oro marcaba como falla los meses con inflacion NaN (2010),5
+2026-11-30,E3-04,Planeacion,Revision,Configuracion,main remoto y local divergieron (captura 24-nov y Sistema Contable contra E2),10
+2026-11-30,E3-05,Diseno,Pruebas,Medicion,La primera repeticion del benchmark incluia la compilacion de .pyc,5
+2026-11-30,E3-06,Diseno,Revision,Medicion,La inyeccion de fallas no comparaba las UDIS y clasificaba mal una perdida de serie,10
+2026-11-30,E3-07,Codificacion,Compilacion,Sintaxis,Salto de linea dentro de un f-string al escribir una prueba desde la terminal,2

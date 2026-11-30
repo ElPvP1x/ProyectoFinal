@@ -13,6 +13,10 @@ import pandas as pd
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 
 
+class ErrorIntegridad(ValueError):
+    """El archivo de Bronce no está en el manifiesto o cambió después de capturarse."""
+
+
 def sha256(ruta: pathlib.Path) -> str:
     return hashlib.sha256(ruta.read_bytes()).hexdigest()
 
@@ -37,9 +41,9 @@ def ficha_archivo(raiz, ruta: pathlib.Path, verificar=True) -> dict:
     if verificar:
         esperado = manifiesto(raiz).get((fuente, serie, ruta.name))
         if esperado is None:
-            raise ValueError(f"{ruta.name} ({serie}) no esta en el manifiesto: no se puede probar su origen")
+            raise ErrorIntegridad(f"{ruta.name} ({serie}) no esta en el manifiesto: no se puede probar su origen")
         if esperado != h:
-            raise ValueError(f"{ruta.name} ({serie}) cambio despues de la captura: hash distinto al del manifiesto")
+            raise ErrorIntegridad(f"{ruta.name} ({serie}) cambio despues de la captura: hash distinto al del manifiesto")
     return {"fuente": fuente, "serie": serie,
             "archivo_bronce": ruta.relative_to(raiz).as_posix(),
             "sha256_bronce": h, "fecha_ingesta": fecha_ingesta(ruta.stem)}
@@ -54,17 +58,20 @@ def tabla_mensual(raiz=RAIZ) -> pd.DataFrame:
         d = pd.read_csv(ruta, parse_dates=["fecha"])
         if "archivo_bronce" not in d:
             continue
-        d["mes"] = d["fecha"].dt.to_period("M").astype(str)
+        d["mes"] = d["fecha"].dt.strftime("%Y-%m")
+        d["imputado"] = d["imputado"].astype(bool)
+        d["de_bronce"] = ~d["imputado"]
         g = d.groupby("mes")
+        # E3: sumas vectorizadas en lugar de groupby().apply(lambda ...), que llamaba a Python por cada mes
         t = pd.DataFrame({
             "serie": ruta.stem,
             "archivo_bronce": g["archivo_bronce"].first(),
             "sha256_bronce": g["sha256_bronce"].first(),
             "fecha_ingesta": g["fecha_ingesta"].first(),
-            "registros_bronce": g["imputado"].apply(lambda s: int((~s.astype(bool)).sum())),
-            "registros_imputados": g["imputado"].apply(lambda s: int(s.astype(bool).sum())),
-            "primera_fecha": g["fecha"].min().dt.date.astype(str),
-            "ultima_fecha": g["fecha"].max().dt.date.astype(str),
+            "registros_bronce": g["de_bronce"].sum().astype(int),
+            "registros_imputados": g["imputado"].sum().astype(int),
+            "primera_fecha": g["fecha"].min().dt.strftime("%Y-%m-%d"),
+            "ultima_fecha": g["fecha"].max().dt.strftime("%Y-%m-%d"),
         })
         filas.append(t.reset_index())
     cols = ["mes", "serie", "archivo_bronce", "sha256_bronce", "fecha_ingesta",

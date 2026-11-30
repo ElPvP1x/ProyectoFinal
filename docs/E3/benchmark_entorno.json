@@ -1,0 +1,9 @@
+{
+  "repeticiones": 5,
+  "estadistico": "mediana",
+  "linea_base": "e2",
+  "python": "3.12.12",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "procesador": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "parche_linea_base": "lectura de columnas del DENUE sin distinguir mayúsculas (ver PARCHE_ANTES)"
+}

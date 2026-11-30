@@ -19,6 +19,7 @@
   "denue": {
     "capturado": false
   },
+  "capturas_descartadas": [],
   "linaje": {
     "puntos": {
       "fuente": "osm_overpass",

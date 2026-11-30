@@ -12,7 +12,8 @@ correos y direcciones se descartan al leer Bronce, y el producto final está agr
 import json, pathlib, re
 import geopandas as gpd
 import pandas as pd
-import denue, linaje
+import capturas, denue, incremental, linaje
+from capturas import ErrorContrato
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 CRS_MX = "EPSG:6372"  # Mexico ITRF2008 / LCC: áreas en metros
@@ -44,7 +45,10 @@ def _ultima(raiz, fuente, serie, patron="*.json"):
 
 def leer_puntos(ruta: pathlib.Path, ficha: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Devuelve (validos, cuarentena). Sólo se leen campos no personales."""
-    elems = json.loads(ruta.read_text(encoding="utf-8"))["elements"]
+    d = json.loads(ruta.read_text(encoding="utf-8"))
+    if not isinstance(d.get("elements"), list) or not d["elements"]:
+        raise ErrorContrato("la respuesta de Overpass no trae elementos")
+    elems = d["elements"]
     filas = []
     for e in elems:
         lon, lat = (e.get("lon"), e.get("lat")) if e["type"] == "node" else \
@@ -63,8 +67,13 @@ def leer_puntos(ruta: pathlib.Path, ficha: dict) -> tuple[pd.DataFrame, pd.DataF
     return df[~mal].reset_index(drop=True), df[mal].assign(motivo=motivo[mal].str.rstrip("; ")).reset_index(drop=True)
 
 
-def leer_entidades(ruta: pathlib.Path) -> gpd.GeoDataFrame:
-    g = gpd.read_file(ruta)[["shapeName", "shapeISO", "geometry"]]
+def leer_entidades(ruta: pathlib.Path, ficha: dict | None = None) -> gpd.GeoDataFrame:
+    g = gpd.read_file(ruta)
+    faltan = {"shapeName", "shapeISO", "geometry"} - set(g.columns)
+    if faltan or len(g) != 32 or not g.geometry.is_valid.all():
+        raise ErrorContrato(f"geoBoundaries: se esperaban 32 entidades válidas con shapeName y shapeISO "
+                            f"(hay {len(g)}, faltan columnas {sorted(faltan)})")
+    g = g[["shapeName", "shapeISO", "geometry"]]
     g = g.rename(columns={"shapeName": "entidad", "shapeISO": "clave_iso"})
     g["entidad"] = g["entidad"].replace({"Distrito Federal": "Ciudad de México"})  # nombre oficial desde 2016
     g.loc[g["entidad"] == "Ciudad de México", "clave_iso"] = "MX-CMX"  # geoBoundaries le pone MX-MEX, igual que al Edomex
@@ -106,11 +115,28 @@ def resumir(puntos: gpd.GeoDataFrame, entidades: gpd.GeoDataFrame, lin_puntos: d
     return ent.sort_values("entidad").reset_index(drop=True)
 
 
+TOLERANCIA_MAPA_M = 500   # a la escala del mapa nacional, 500 m no se distinguen
+
+
+def para_dibujar(ent: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """E3: los polígonos de geoBoundaries tienen 88 mil vértices; dibujarlos era lo más lento de la etapa.
+    Para el mapa (no para la unión espacial, que sigue usando la geometría completa) se simplifican."""
+    e = ent.to_crs(CRS_MX)
+    e["geometry"] = e.geometry.simplify(TOLERANCIA_MAPA_M, preserve_topology=True)
+    return e
+
+
+def mapa_vigente(raiz, nombre: str, datos: pd.DataFrame, ruta: pathlib.Path) -> tuple[bool, str]:
+    """E3: si la tabla que alimenta el mapa y el código no cambiaron, la imagen ya está al día."""
+    h = incremental.huella([str(pd.util.hash_pandas_object(datos, index=False).sum())], ["geo.py", "denue.py"])
+    return incremental.vigente(raiz, nombre, h, [ruta]), h
+
+
 def mapa(ent: gpd.GeoDataFrame, puntos: gpd.GeoDataFrame, ruta: pathlib.Path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    e = ent.to_crs(CRS_MX)
+    e = para_dibujar(ent)
     p = puntos.to_crs(CRS_MX)
     fig, ax = plt.subplots(figsize=(11, 7.5))
     e.plot(column="bancos_por_1000km2", cmap="Blues", scheme="Quantiles", k=5, legend=True, ax=ax,
@@ -148,14 +174,33 @@ def _denue(raiz, entidades, ent, lin_e, dp, do, dq, con_mapa) -> dict:
     except FileNotFoundError as e:
         print("AVISO denue:", e)
         return {"capturado": False}
-    lin_d = linaje.ficha_archivo(raiz, r)
-    validos, cuarentena = denue.leer(r, lin_d)
-    pts = asignar_entidad(validos, entidades).rename(columns={"entidad": "entidad_geo"})
-    pts = pts.rename(columns={"entidad_denue": "entidad"}) if "entidad_denue" in pts else pts
-    pts.drop(columns="geometry").to_csv(dp / "geo_denue_contables.csv", index=False, encoding="utf-8")
-    cuarentena.to_csv(dq / "geo_denue_cuarentena.csv", index=False, encoding="utf-8")
-    municipios = denue.por_municipio(pts, lin_d, lin_e)
-    municipios.to_csv(do / "geo_municipios.csv", index=False, encoding="utf-8")
+    # E3: si el zip, los polígonos y el código son los mismos que en la corrida anterior,
+    # se reutilizan los puntos ya procesados en lugar de releer el zip y repetir la unión espacial.
+    salidas = [dp / "geo_denue_contables.csv", dq / "geo_denue_cuarentena.csv", do / "geo_municipios.csv"]
+    h = incremental.huella([linaje.sha256(r), lin_e["sha256_bronce"]], ["denue.py", "geo.py", "capturas.py"])
+    reutilizado = incremental.vigente(raiz, "denue", h, salidas)
+    if reutilizado:
+        pts = pd.read_csv(salidas[0], dtype={"cve_ent": str, "cve_mun": str, "codigo_act": str, "id": str})
+        cuarentena = pd.read_csv(salidas[1], dtype=str)
+        municipios = pd.read_csv(salidas[2], dtype={"cve_ent": str, "cve_mun": str, "cve_geo": str})
+        lin_d = pts.iloc[0][["archivo_bronce", "sha256_bronce", "fecha_ingesta"]].to_dict()
+        descartadas = []
+        validos = pts
+    else:
+        try:
+            lin_d, (validos, cuarentena), descartadas = capturas.elegir(
+                raiz, "inegi_denue", "denue_sector54", denue.leer, "*.zip")
+        except ErrorContrato as e:
+            print("AVISO denue:", e)
+            return {"capturado": False, "error": str(e)}
+        pts = asignar_entidad(validos, entidades).rename(columns={"entidad": "entidad_geo"})
+        pts = pts.rename(columns={"entidad_denue": "entidad"}) if "entidad_denue" in pts else pts
+        pts = pts.drop(columns="geometry")
+        pts.to_csv(salidas[0], index=False, encoding="utf-8")
+        cuarentena.to_csv(salidas[1], index=False, encoding="utf-8")
+        municipios = denue.por_municipio(pts, lin_d, lin_e)
+        municipios.to_csv(salidas[2], index=False, encoding="utf-8")
+        incremental.guardar(raiz, "denue", h)
     conteo = denue.por_entidad(pts[pts["entidad_geo"].notna()])
     for c in conteo.columns:
         ent[c] = ent["entidad"].map(conteo[c]).fillna(0).astype(int)
@@ -167,8 +212,13 @@ def _denue(raiz, entidades, ent, lin_e, dp, do, dq, con_mapa) -> dict:
     ent["fecha_ingesta"] = ent["fecha_ingesta"].where(ent["fecha_ingesta"] > lin_d["fecha_ingesta"], lin_d["fecha_ingesta"])
     ent.drop(columns="geometry").to_csv(do / "geo_entidades.csv", index=False, encoding="utf-8")
     if con_mapa:
-        denue.mapa(ent, raiz / "docs" / "E2" / "mapa_despachos_denue.png", lin_d["fecha_ingesta"])
-    return {"capturado": True, "registros": int(len(validos) + len(cuarentena)), "validos": int(len(validos)),
+        ruta = raiz / "docs" / "E2" / "mapa_despachos_denue.png"
+        cols = ["entidad", "denue_por_1000km2", "cobertura_osm_pct", "denue_contables", "despacho_contable", "asesor_fiscal"]
+        listo, h = mapa_vigente(raiz, "mapa_denue", ent[cols], ruta)
+        if not listo:
+            denue.mapa(ent, ruta, lin_d["fecha_ingesta"])
+            incremental.guardar(raiz, "mapa_denue", h)
+    return {"capturado": True, "reutilizado": reutilizado, "capturas_descartadas": descartadas, "registros": int(len(validos) + len(cuarentena)), "validos": int(len(validos)),
             "cuarentena": int(len(cuarentena)),
             "por_clase": pts["clase"].value_counts().to_dict(),
             "de_11_o_mas_personas": int(pts["de_11_o_mas"].sum()),
@@ -180,11 +230,9 @@ def _denue(raiz, entidades, ent, lin_e, dp, do, dq, con_mapa) -> dict:
 
 
 def ejecutar(raiz=RAIZ, con_mapa=True) -> dict:
-    r_pts = _ultima(raiz, "osm_overpass", "infraestructura_contable_mx")
-    r_ent = _ultima(raiz, "geoboundaries", "entidades_mx_adm1")
-    lin_p, lin_e = linaje.ficha_archivo(raiz, r_pts), linaje.ficha_archivo(raiz, r_ent)
-    validos, cuarentena = leer_puntos(r_pts, lin_p)
-    entidades = leer_entidades(r_ent)
+    # E3: se usa la captura más reciente que cumpla el contrato; si está dañada, la anterior
+    lin_p, (validos, cuarentena), desc_p = capturas.elegir(raiz, "osm_overpass", "infraestructura_contable_mx", leer_puntos)
+    lin_e, entidades, desc_e = capturas.elegir(raiz, "geoboundaries", "entidades_mx_adm1", leer_entidades)
     puntos = asignar_entidad(validos, entidades)
     ent = resumir(puntos[puntos["entidad"].notna()], entidades, lin_p, lin_e)
 
@@ -195,7 +243,14 @@ def ejecutar(raiz=RAIZ, con_mapa=True) -> dict:
     cuarentena.to_csv(dq / "geo_cuarentena.csv", index=False, encoding="utf-8")
     ent.drop(columns="geometry").to_csv(do / "geo_entidades.csv", index=False, encoding="utf-8")
     if con_mapa:
-        mapa(ent, puntos[puntos["entidad"].notna()], raiz / "docs" / "E2" / "mapa_infraestructura.png")
+        ruta = raiz / "docs" / "E2" / "mapa_infraestructura.png"
+        con_ent = puntos[puntos["entidad"].notna()]
+        datos = pd.concat([ent[["entidad", "bancos_por_1000km2", "fecha_ingesta"]],
+                           con_ent[["categoria", "lon", "lat"]]], ignore_index=True)
+        listo, h = mapa_vigente(raiz, "mapa_infraestructura", datos, ruta)
+        if not listo:
+            mapa(ent, con_ent, ruta)
+            incremental.guardar(raiz, "mapa_infraestructura", h)
     rep_denue = _denue(raiz, entidades, ent, lin_e, dp, do, dq, con_mapa)
     rep = {"elementos_bronce": int(len(validos) + len(cuarentena)), "validos": int(len(validos)),
            "cuarentena": int(len(cuarentena)),
@@ -204,6 +259,7 @@ def ejecutar(raiz=RAIZ, con_mapa=True) -> dict:
            "asignacion": puntos["asignacion"].value_counts().to_dict(),
            "entidades": int(len(ent)), "entidades_sin_despachos": int((ent["contables_y_fiscales"] == 0).sum()),
            "denue": rep_denue,
+           "capturas_descartadas": desc_p + desc_e,
            "linaje": {"puntos": lin_p, "entidades": lin_e, "denue": rep_denue.get("linaje")}}
     (do / "geo_reporte.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
     return rep

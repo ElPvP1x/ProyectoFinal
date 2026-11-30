@@ -9,12 +9,15 @@ El observatorio se construye alrededor del **Sistema Contable (Auditor de CFDI 4
 - **Capas Plata y Oro (E1):** limpieza, puerta de calidad con cuarentena e integración mensual. Se ejecutan solas después de cada captura.
 - **Fuente geoespacial (E2):** establecimientos de contabilidad del DENUE (INEGI) y bancos, oficinas del SAT y recaudadoras de OpenStreetMap, cruzados con las 32 entidades (geoBoundaries / INEGI) usando GeoPandas. Mapas en `docs/E2/`.
 - **Linaje (E2):** cada registro de Oro apunta a su archivo de Bronce, su hash y su fecha de ingesta (`datos/oro/linaje.csv`).
-- **Documentos:** `docs/E0/` (propuesta), `docs/E1/` (cuaderno y ficha), `docs/E2/` (ficha y mapa), `docs/etica-datos.md`, `docs/relatoria-E1.md` y `docs/relatoria-E2.md`.
+- **Optimización (E3):** respaldo automático cuando una captura llega dañada, contrato de Oro, procesamiento incremental y lectura del DENUE por bloques. La comparativa antes / después está en `docs/E3/ENTREGA.md` y se reproduce con `bench/`.
+- **Dataset publicado (E3):** carpeta `publicacion/` (CSV y Parquet, CC BY 4.0 y ODbL 1.0) con su ficha técnica en `docs/E3/datasheet.md`.
+- **Documentos:** `docs/E0/` (propuesta), `docs/E1/` (cuaderno y ficha), `docs/E2/` (ficha y mapas), `docs/E3/` (ficha, datasheet y benchmark), `docs/etica-datos.md` y las relatorías `docs/relatoria-E1.md` a `docs/relatoria-E3.md`.
 
 Ejecutar la captura: `BANXICO_TOKEN=... INEGI_TOKEN=... python src/extractor.py`
 Revisar que haya 36 o más periodos: `python src/verificar_bronce.py`
 Captura geoespacial, DENUE, OSM y geoBoundaries (sin token): `python src/extractor_geo.py`
 Bronce a Plata y Oro: `python src/pipeline.py` · Pruebas: `python -m pytest -q tests`
 Rastrear un mes de Oro hasta Bronce: `python src/linaje.py 2024-06`
+Comparativa antes / después: `python bench/benchmark.py --datos .` · Inyección de fallas: `python bench/inyeccion_fallas.py --datos .`
 
 Fuentes citadas: Banco de México (SIE), INEGI (BIE y DENUE), © colaboradores de OpenStreetMap (ODbL) y geoBoundaries (CC BY 3.0 IGO).

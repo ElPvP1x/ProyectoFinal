@@ -1,0 +1,25 @@
+escenario,version,resultado,codigo_salida,ultima_linea
+"denue_columnas_en_mayusculas (cambio real del INEGI, 20-nov-2026)",antes,caida,1,"ValueError: Usecols do not match columns, columns expected but not found: ['municipio', 'entidad', 'cve_ent', 'longitud', 'codigo_act', 'per_ocu', 'id', 'cve_mu"
+denue_sin_columna_latitud,antes,caida,1,"ValueError: Usecols do not match columns, columns expected but not found: ['latitud']"
+denue_zip_incompleto (descarga cortada),antes,caida,1,zipfile.BadZipFile: File is not a zip file
+banxico_json_cortado,antes,caida,1,json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 49993 (char 49992)
+banxico_serie_sin_datos,antes,caida,1,KeyError: 'tiie_prom'
+banxico_respuesta_de_error (token vencido),antes,silenciosa,0,"Geo: 5234 puntos validos, 0 en cuarentena; 32 entidades; {'banco': 5025, 'despacho_contable': 83, 'oficina_sat': 63, 'recaudacion_local': 58, 'asesor_fiscal': 5"
+overpass_sin_elementos (timeout del servidor),antes,silenciosa,0,"  self.bins = quantile(y, k=k)"
+geoboundaries_con_31_entidades,antes,silenciosa,0,"Geo: 5234 puntos validos, 0 en cuarentena; 31 entidades; {'banco': 5025, 'despacho_contable': 83, 'oficina_sat': 63, 'recaudacion_local': 58, 'asesor_fiscal': 5"
+inpc_mal_capturado_dentro_de_rango (jun-2024 x1.5),antes,silenciosa,0,"Geo: 5234 puntos validos, 0 en cuarentena; 32 entidades; {'banco': 5025, 'despacho_contable': 83, 'oficina_sat': 63, 'recaudacion_local': 58, 'asesor_fiscal': 5"
+banxico_valores_no_disponibles (N/E),antes,contenida,0,"Geo: 5234 puntos validos, 0 en cuarentena; 32 entidades; {'banco': 5025, 'despacho_contable': 83, 'oficina_sat': 63, 'recaudacion_local': 58, 'asesor_fiscal': 5"
+banxico_registros_duplicados,antes,contenida,0,"Geo: 5234 puntos validos, 0 en cuarentena; 32 entidades; {'banco': 5025, 'despacho_contable': 83, 'oficina_sat': 63, 'recaudacion_local': 58, 'asesor_fiscal': 5"
+bronce_alterado_despues_de_capturar,antes,detenida_con_motivo,1,ValueError: 20261124T012710Z.json (tipo_cambio_fix_usd_mxn_diario) cambio despues de la captura: hash distinto al del manifiesto
+"denue_columnas_en_mayusculas (cambio real del INEGI, 20-nov-2026)",despues,contenida,0,"Publicacion v1.0.0: {'observatorio_fiscal_mensual': 190, 'despachos_contables_municipios': 992, 'infraestructura_fiscal_entidades': 32}"
+denue_sin_columna_latitud,despues,contenida,0,AVISO inegi_denue/denue_sector54: se descarta 20261201T000000Z.zip (ErrorContrato: al CSV del DENUE le faltan columnas: ['latitud'])
+denue_zip_incompleto (descarga cortada),despues,contenida,0,AVISO inegi_denue/denue_sector54: se descarta 20261201T000000Z.zip (BadZipFile: File is not a zip file)
+banxico_json_cortado,despues,contenida,0,AVISO banxico_sie/tipo_cambio_fix_usd_mxn_diario: se descarta 20261201T000000Z.json (JSONDecodeError: Unterminated string starting at: line 1 column 49993 (char
+banxico_serie_sin_datos,despues,contenida,0,AVISO banxico_sie/tiie_28_dias_diaria: se descarta 20261201T000000Z.json (ErrorContrato: la captura no trae observaciones)
+banxico_respuesta_de_error (token vencido),despues,contenida,0,AVISO banxico_sie/valor_udis_diario: se descarta 20261201T000000Z.json (ErrorContrato: la captura no es de Banxico ni de INEGI)
+overpass_sin_elementos (timeout del servidor),despues,contenida,0,AVISO osm_overpass/infraestructura_contable_mx: se descarta 20261201T000000Z.json (ErrorContrato: la respuesta de Overpass no trae elementos)
+geoboundaries_con_31_entidades,despues,contenida,0,AVISO geoboundaries/entidades_mx_adm1: se descarta 20261201T000000Z.json (ErrorContrato: geoBoundaries: se esperaban 32 entidades válidas con shapeName y shapeI
+inpc_mal_capturado_dentro_de_rango (jun-2024 x1.5),despues,contenida,0,"  meses fuera del contrato de Oro: {'2024-06': 'inflacion_anual_implausible; salto_mensual_inpc_mayor_5pct', '2024-07': 'salto_mensual_inpc_mayor_5pct', '2025-0"
+banxico_valores_no_disponibles (N/E),despues,contenida,0,"Publicacion v1.0.0: {'observatorio_fiscal_mensual': 190, 'despachos_contables_municipios': 992, 'infraestructura_fiscal_entidades': 32}"
+banxico_registros_duplicados,despues,contenida,0,"Publicacion v1.0.0: {'observatorio_fiscal_mensual': 190, 'despachos_contables_municipios': 992, 'infraestructura_fiscal_entidades': 32}"
+bronce_alterado_despues_de_capturar,despues,detenida_con_motivo,2,DETENIDO por integridad de Bronce: 20261124T012710Z.json (tipo_cambio_fix_usd_mxn_diario) cambio despues de la captura: hash distinto al del manifiesto

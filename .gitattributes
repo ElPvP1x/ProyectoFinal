@@ -1,3 +1,8 @@
 # Las capturas de Bronce se guardan byte por byte: su SHA-256 esta en datos/bronce/manifiesto.csv
 datos/bronce/*/**/*.json -text
 datos/bronce/*/**/*.zip binary
+# E3: el dataset publicado se verifica con SHA256SUMS; Git no debe cambiar sus bytes
+publicacion/*.csv -text
+publicacion/*.json -text
+publicacion/*.parquet binary
+publicacion/SHA256SUMS -text
