@@ -267,6 +267,32 @@ para que la hoja quede corta y legible.
 * El combustible pagado en efectivo ya se rechaza sin importar el monto
   (`combustible_solo_medios_bancarios`); falta leer el número de permiso del complemento.
 
+## Cierre del mes en un solo paso (`cierre_mensual.py`)
+
+Encadena la descarga y el auditor para **todos los contribuyentes de la boveda**. En **/contribuyentes**:
+
+1. Abre la boveda con la frase maestra (una sola vez).
+2. En «Cierre del mes en un solo paso» elige el mes (por defecto, el anterior) y pulsa **Procesar el mes**.
+3. Deja el sistema abierto. Por cada contribuyente, el sistema:
+   * pide al SAT los **recibidos** (XML vigentes), la **Metadata de recibidos** (para ver cancelados) y los **emitidos**;
+   * consulta cada rato con esperas crecientes (1, 2, 5, 10 y luego cada 15 minutos; maximo 12 horas);
+   * descarga los paquetes en cuanto el SAT termina;
+   * procesa todo con el auditor y deja el Excel depurado en `cierres/<mes>/<RFC>_<mes>.xlsx` (fuera del repositorio).
+4. La pantalla se actualiza sola y muestra, por contribuyente, el deducible, los ingresos, el IVA acreditable, cuantas
+   facturas no suman y cuantas tienen alertas, con el boton para bajar su Excel. Al terminar avisa (y cierra la boveda si
+   se dejo marcada la casilla).
+
+**Seguridad.** La frase maestra no se guarda nunca. Durante el cierre la boveda se queda abierta solo en memoria
+(`Boveda.retener`), aunque pasen los minutos de inactividad; si la cierras a mano, el cierre se detiene. Cada uso de
+la e.firma queda en la bitacora, como siempre.
+
+**Si algo se interrumpe.** Las solicitudes quedan en `descargas/solicitudes.json`. Al volver a pulsar *Procesar el mes*
+con el mismo mes, se **reutilizan** las que siguen vigentes (el SAT rechaza las repetidas) y no se vuelve a bajar lo ya
+descargado. Si el SAT responde que no hay CFDI en el mes (codigo 5004), se marca «sin cfdi» y sigue con los demas.
+
+**Limites.** Probado con un SAT simulado (`pruebas/prueba_cierre_mensual.py`); falta probarlo contra el SAT real con una
+e.firma verdadera. Pide un mes a la vez y confirma en la documentacion del SAT los limites vigentes de solicitudes.
+
 ## Corrida en paralelo: validar el sistema contra el trabajo a mano (`comparar_manual.py`)
 
 Antes de confiar en el auditor con un cliente real, se procesa un **mes ya cerrado** y se compara factura por

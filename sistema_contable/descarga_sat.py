@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 from datetime import date, datetime, time as hora
 from typing import Any, Dict, List, Optional
 
@@ -72,6 +73,7 @@ class DescargaSAT:
         self.verify = verificar_tls
         self.timeout = timeout
         self.ruta_registro = os.path.join(carpeta, "solicitudes.json")
+        self._lock = threading.RLock()     # el cierre mensual escribe desde otro hilo
 
     @property
     def api(self):
@@ -165,9 +167,10 @@ class DescargaSAT:
                    "estado": "Aceptada", "codigo_estado": "1", "numero_cfdis": None,
                    "paquetes": [], "archivos": [], "creada": datetime.now().isoformat(timespec="seconds"),
                    "actualizada": datetime.now().isoformat(timespec="seconds"), "mensaje": resp.get("mensaje") or ""}
-        reg = self._leer()
-        reg[entrada["id"]] = entrada
-        self._guardar(reg)
+        with self._lock:
+            reg = self._leer()
+            reg[entrada["id"]] = entrada
+            self._guardar(reg)
         return entrada
 
     # ---- 2. verificar -----------------------------------------------------
@@ -187,9 +190,10 @@ class DescargaSAT:
                         "paquetes": list(resp.get("paquetes") or entrada["paquetes"]),
                         "mensaje": resp.get("mensaje") or entrada.get("mensaje", ""),
                         "actualizada": datetime.now().isoformat(timespec="seconds")})
-        reg = self._leer()
-        reg[id_solicitud] = entrada
-        self._guardar(reg)
+        with self._lock:
+            reg = self._leer()
+            reg[id_solicitud] = entrada
+            self._guardar(reg)
         return entrada
 
     # ---- 3. descargar -----------------------------------------------------
@@ -221,9 +225,10 @@ class DescargaSAT:
             archivos.append(ruta)
         entrada["archivos"] = archivos
         entrada["actualizada"] = datetime.now().isoformat(timespec="seconds")
-        reg = self._leer()
-        reg[id_solicitud] = entrada
-        self._guardar(reg)
+        with self._lock:
+            reg = self._leer()
+            reg[id_solicitud] = entrada
+            self._guardar(reg)
         return entrada
 
     def rutas_zip(self, ids: List[str]) -> List[str]:

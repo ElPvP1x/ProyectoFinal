@@ -81,6 +81,31 @@
       No la abras en dos equipos a la vez.</p>
   </section>
 
+  <!-- CIERRE DEL MES -->
+  <section id="secCierre">
+    <h2>⚡ Cierre del mes en un solo paso</h2>
+    <p class="nota">Con la bóveda abierta, el sistema pide al SAT los recibidos, emitidos y la metadata del mes de cada contribuyente,
+      espera a que estén listos, los descarga y los procesa con el auditor. <b>Deja esta ventana y el sistema abiertos</b>:
+      el SAT puede tardar de minutos a horas. Si se cierra a la mitad, vuelve a pulsar el botón y se retoma sin repetir solicitudes.</p>
+    <div id="formCierre" class="oculto">
+      <div class="fila">
+        <div><label>Mes</label><input type="month" id="cMes"></div>
+        <div><label>Qué descargar</label><select id="cTipos">
+          <option value="ambos">Recibidos y emitidos</option><option value="recibidos">Solo recibidos (gastos)</option>
+          <option value="emitidos">Solo emitidos (ingresos)</option></select></div>
+      </div>
+      <div class="acciones" style="gap:16px">
+        <label style="display:inline-flex;gap:6px;align-items:center;margin:0;color:var(--txt)"><input type="checkbox" id="cMeta" checked style="width:auto"> Metadata de recibidos (para ver cancelados)</label>
+        <label style="display:inline-flex;gap:6px;align-items:center;margin:0;color:var(--txt)"><input type="checkbox" id="cEstatus" style="width:auto"> Verificar cancelaciones en el SAT</label>
+        <label style="display:inline-flex;gap:6px;align-items:center;margin:0;color:var(--txt)"><input type="checkbox" id="cCerrar" checked style="width:auto"> Cerrar la bóveda al terminar</label>
+      </div>
+      <div class="acciones"><button class="primario" id="btnCierre">Procesar el mes de todos los contribuyentes</button></div>
+    </div>
+    <p id="cierreCerrada" class="nota oculto">Abre la bóveda para iniciar un cierre.</p>
+    <div class="acciones"><button class="peligro oculto" id="btnCancelarCierre">Cancelar el cierre</button></div>
+    <div id="estadoCierre" style="margin-top:10px"></div>
+  </section>
+
   <!-- 2. CONTRIBUYENTES -->
   <section id="secContrib" class="oculto">
     <h2>2 · Contribuyentes</h2>
@@ -150,6 +175,8 @@ async function estado(){
   $('#estadoBoveda').textContent = e.abierta ? '' : (e.existe ? 'La bóveda está cerrada.' : '');
   $('#secContrib').classList.toggle('oculto', !e.abierta);
   $('#secSat').classList.toggle('oculto', !e.abierta);
+  $('#formCierre').classList.toggle('oculto', !e.abierta);
+  $('#cierreCerrada').classList.toggle('oculto', e.abierta);
   if (e.abierta) { await lista(); await solicitudes(); }
 }
 $('#btnCrear').onclick = async () => {
@@ -268,7 +295,65 @@ $('#btnSolicitar').onclick = async () => {
 };
 $('#btnRefrescar').onclick = solicitudes;
 
+/* ---------- Cierre del mes ---------- */
+const FASE = {'por solicitar':'b-info', esperando:'b-warn', descargado:'b-ok', 'sin cfdi':'b-info', error:'b-no'};
+const pesos = n => (n ?? 0).toLocaleString('es-MX', {style:'currency', currency:'MXN'});
+let sondeo = null, avisado = false;
+(() => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1);   // por defecto, el mes pasado
+  $('#cMes').value = d.toISOString().slice(0, 7); })();
+async function cierre(){
+  const j = await api('/cierre/estado'); if (!j.ok) return;
+  const c = j.cierre, enCurso = j.en_curso;
+  $('#btnCierre').disabled = enCurso;
+  $('#btnCancelarCierre').classList.toggle('oculto', !enCurso);
+  if (!c.mes) { $('#estadoCierre').innerHTML = '<p class="nota">Todavía no se ha hecho ningún cierre.</p>'; return; }
+  const proxima = enCurso && c.proxima_verificacion ? ` · siguiente consulta al SAT: ${esc(c.proxima_verificacion.slice(11, 16))}` : '';
+  let h = `<p><b>Cierre de ${esc(c.mes)}</b> · <span class="badge ${enCurso ? 'b-warn' : c.fase === 'terminado' ? 'b-ok' : 'b-no'}">${esc(c.fase)}</span>${proxima}</p>`;
+  h += '<table><tr><th>RFC</th><th>Qué</th><th>Solicitud</th><th>SAT</th><th>CFDI</th><th>Avance</th><th>Detalle</th></tr>' +
+    (c.tareas || []).map(t => `<tr><td class="mono">${esc(t.rfc)}</td><td>${esc(t.tipo)} · ${t.formato === 'CFDI' ? 'XML' : 'Metadata'}</td>
+      <td class="mono">${esc(t.id || '')}</td><td>${esc(t.estado_sat || '')}</td><td>${t.numero_cfdis ?? ''}</td>
+      <td><span class="badge ${FASE[t.fase] || 'b-info'}">${esc(t.fase)}</span></td><td class="nota">${esc(t.mensaje || '')}</td></tr>`).join('') + '</table>';
+  const res = Object.entries(c.resultados || {});
+  if (res.length) {
+    h += '<h2 style="margin-top:16px">Resultado por contribuyente</h2><table><tr><th>RFC</th><th>CFDI</th><th>Deducible</th><th>Ingresos</th><th>IVA acreditable</th><th>No suman</th><th>Con alertas</th><th></th></tr>' +
+      res.map(([rfc, r]) => r.estado !== 'listo' ? `<tr><td class="mono">${esc(rfc)}</td><td colspan="7" class="nota">${esc(r.texto)}</td></tr>` :
+        `<tr><td class="mono">${esc(rfc)}</td><td>${r.cfdi}</td><td>${pesos(r.total_deducible)}</td><td>${pesos(r.ingresos)}</td>
+         <td>${pesos(r.iva_acreditable)}</td><td>${r.no_suman}</td><td>${r.alertas}</td>
+         <td><button class="primario" data-xls="${esc(rfc)}">Excel depurado</button></td></tr>`).join('') + '</table>';
+  }
+  h += '<details style="margin-top:10px"><summary class="nota">Bitácora del cierre</summary><table>' +
+    (c.eventos || []).slice().reverse().map(e => `<tr><td class="nota mono" style="white-space:nowrap">${esc(e.hora.slice(11))}</td><td>${esc(e.texto)}</td></tr>`).join('') + '</table></details>';
+  $('#estadoCierre').innerHTML = h;
+  document.querySelectorAll('[data-xls]').forEach(b => b.onclick = async () => {
+    const r = await fetch('/cierre/excel/' + encodeURIComponent(b.dataset.xls), {headers: H});
+    if (!r.ok) return msg('error', 'Ese Excel ya no está disponible.');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob());
+    a.download = `${b.dataset.xls}_${c.mes}.xlsx`; a.click(); URL.revokeObjectURL(a.href);
+  });
+  if (enCurso && !sondeo) { avisado = false; sondeo = setInterval(cierre, 10000); }
+  if (!enCurso && sondeo) {
+    clearInterval(sondeo); sondeo = null; await estado();
+    if (!avisado) { avisado = true; msg(c.fase === 'terminado' ? 'ok' : 'aviso', `Cierre de ${c.mes}: ${c.fase}.`);
+      if ('Notification' in window && Notification.permission === 'granted') new Notification('Sistema Contable', {body: `Cierre de ${c.mes}: ${c.fase}`}); }
+  }
+}
+$('#btnCierre').onclick = async () => {
+  const sel = $('#cTipos').value, tipos = sel === 'ambos' ? ['recibidos', 'emitidos'] : [sel];
+  if (!confirm(`Se pedirán al SAT los CFDI de ${$('#cMes').value} de todos los contribuyentes de la bóveda. ¿Continuar?`)) return;
+  if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+  const j = await post('/cierre/iniciar', {mes: $('#cMes').value, tipos, metadata: $('#cMeta').checked,
+                                          verificar_estatus: $('#cEstatus').checked, cerrar_boveda: $('#cCerrar').checked});
+  if (!j.ok) return msg('error', j.error);
+  msg('ok', 'Cierre iniciado. Puedes dejar esta ventana abierta; se actualiza sola.');
+  await cierre();
+};
+$('#btnCancelarCierre').onclick = async () => {
+  if (!confirm('¿Cancelar el cierre? Las solicitudes ya enviadas quedan registradas y se retoman la próxima vez.')) return;
+  await post('/cierre/cancelar'); msg('aviso', 'Cancelando…');
+};
+
 estado();
+cierre();
 </script>
 </body>
 </html>

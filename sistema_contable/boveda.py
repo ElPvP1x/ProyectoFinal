@@ -126,6 +126,7 @@ class Boveda:
         self._revision = 0
         self._ultimo = 0.0
         self._lock = threading.RLock()
+        self._retenciones = 0      # trabajos largos (cierre mensual) que la mantienen abierta
 
     # ---- estado -----------------------------------------------------------
     def existe(self) -> bool:
@@ -133,7 +134,7 @@ class Boveda:
 
     def abierta(self) -> bool:
         with self._lock:
-            if self._clave is not None and self.minutos > 0 \
+            if self._clave is not None and self.minutos > 0 and self._retenciones == 0 \
                     and time.time() - self._ultimo > self.minutos * 60:
                 self._cerrar()
             return self._clave is not None
@@ -148,7 +149,21 @@ class Boveda:
 
     def bloquear(self) -> None:
         with self._lock:
+            self._retenciones = 0
             self._cerrar()
+
+    def retener(self) -> None:
+        """Un trabajo largo (el cierre mensual) la mantiene abierta aunque pasen los minutos de inactividad.
+        Solo funciona si ya está abierta: la frase nunca se guarda. Cerrarla a mano la cierra igual."""
+        with self._lock:
+            self._requiere()
+            self._retenciones += 1
+            self._bitacora("boveda retenida por el cierre mensual")
+
+    def soltar(self) -> None:
+        with self._lock:
+            self._retenciones = max(0, self._retenciones - 1)
+            self._ultimo = time.time()
 
     # ---- cifrado ----------------------------------------------------------
     @staticmethod

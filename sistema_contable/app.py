@@ -20,6 +20,7 @@ from flask import Flask, jsonify, render_template, request, send_file
 from werkzeug.utils import secure_filename
 
 from boveda import Boveda, BovedaError
+from cierre_mensual import CierreMensual
 from descarga_sat import DescargaError, DescargaSAT
 from procesador_cfdi import (ETIQUETAS_ORIGEN, ORDEN_ORIGENES, cargar_config,
                              exportar_excel, procesar_archivos, sumar_por_moneda)
@@ -69,6 +70,10 @@ BOVEDA = Boveda(_ruta_boveda(), float(_cfg0.get("boveda_minutos_inactividad", 15
 _carpeta_desc = str(_cfg0.get("carpeta_descargas") or "descargas")
 DESCARGA = DescargaSAT(BOVEDA, _carpeta_desc if os.path.isabs(_carpeta_desc)
                        else os.path.join(BASE_DIR, _carpeta_desc))
+_carpeta_cierres = str(_cfg0.get("carpeta_cierres") or "cierres")
+CIERRE = CierreMensual(DESCARGA, BOVEDA, _carpeta_cierres if os.path.isabs(_carpeta_cierres)
+                       else os.path.join(BASE_DIR, _carpeta_cierres),
+                       cargar_config, procesar_archivos, exportar_excel)
 HOSTS_OK = {"127.0.0.1", "localhost", "[::1]"}
 
 
@@ -79,7 +84,7 @@ def _guardia():
       * Host local (evita 'DNS rebinding': una pagina ajena que apunta a 127.0.0.1).
       * Cabecera propia X-Sistema (un sitio ajeno no puede mandarla sin permiso CORS).
     """
-    if request.path.startswith(("/boveda/", "/sat/", "/resultado/")):
+    if request.path.startswith(("/boveda/", "/sat/", "/resultado/", "/cierre/")):
         host = (request.host or "").rsplit(":", 1)[0]
         if host not in HOSTS_OK:
             return jsonify({"ok": False, "error": "Host no permitido."}), 403
@@ -388,6 +393,42 @@ def sat_procesar():
     except Exception as exc:  # noqa: BLE001
         traceback.print_exc()
         return jsonify({"ok": False, "error": f"{type(exc).__name__}: {exc}"}), 500
+
+
+# ---- Cierre del mes en un solo paso (cierre_mensual.py) ---------------------
+@app.route("/cierre/iniciar", methods=["POST"])
+def cierre_iniciar():
+    d = request.get_json(silent=True) or {}
+    try:
+        e = CIERRE.iniciar(str(d.get("mes", "")), d.get("rfcs") or None,
+                           tuple(d.get("tipos") or ("recibidos", "emitidos")),
+                           metadata=bool(d.get("metadata", True)),
+                           verificar_estatus=bool(d.get("verificar_estatus", False)),
+                           cerrar_boveda=bool(d.get("cerrar_boveda", True)))
+        return jsonify({"ok": True, "cierre": e})
+    except ValueError as exc:
+        return _error(exc)
+
+
+@app.route("/cierre/estado")
+def cierre_estado():
+    return jsonify({"ok": True, "cierre": CIERRE.ver(), "en_curso": CIERRE.en_curso})
+
+
+@app.route("/cierre/cancelar", methods=["POST"])
+def cierre_cancelar():
+    CIERRE.cancelar()
+    return jsonify({"ok": True})
+
+
+@app.route("/cierre/excel/<rfc>")
+def cierre_excel(rfc: str):
+    """Excel depurado de un contribuyente del último cierre (solo rutas que el propio cierre generó)."""
+    r = CIERRE.ver().get("resultados", {}).get(rfc.upper(), {})
+    ruta = r.get("excel")
+    if not ruta or not os.path.isfile(ruta):
+        return jsonify({"ok": False, "error": "Ese Excel no está disponible."}), 404
+    return send_file(ruta, as_attachment=True, download_name=os.path.basename(ruta))
 
 
 @app.route("/descargar/<id_sesion>")

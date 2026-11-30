@@ -14,3 +14,4 @@ tipo_cambio_cache.json
 __pycache__/
 .venv/
 trabajo/
+cierres/
