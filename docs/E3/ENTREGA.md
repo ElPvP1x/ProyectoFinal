@@ -7,7 +7,7 @@
 | Tag | `e3` |
 | Línea base de la comparativa | tag `e2` |
 | Dataset publicado | carpeta [`publicacion/`](../../publicacion/) · GitHub Release `dataset-v1.0.0` |
-| Corrida de GitHub Actions | [pendiente: enlace a la corrida que genera la publicación] |
+| Corrida de GitHub Actions | [corrida 46457821712](https://github.com/ElPvP1x/ProyectoFinal/actions/runs/46457821712) (30-nov-2026): descargó el DENUE, generó `publicacion/` con las 3 tablas y pasó las 28 pruebas |
 
 ## Entregables
 

@@ -67,5 +67,4 @@ También están en `calidad/defectos-yerik.csv`.
 ## 7. Pendiente
 
 - Cristopher: registrar sus tiempos y defectos de E3 en `calidad/tiempo-cristopher.csv` y `calidad/defectos-cristopher.csv`.
-- Anotar en `docs/E3/ENTREGA.md` el enlace a la corrida de Actions que genere la publicación con el DENUE.
 - Mejora: correr el benchmark en Actions (Linux) y densidad por habitante con el Censo 2020.

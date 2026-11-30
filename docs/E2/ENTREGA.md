@@ -7,7 +7,7 @@
 | Tag | `e2` |
 | Sector | Contabilidad y cumplimiento fiscal (Sistema Contable, Auditor de CFDI 4.0) |
 | Fuente especializada elegida | **Geoespacial**, con dos fuentes cruzadas con GeoPandas: el **DENUE del INEGI** (establecimientos de contabilidad) y **OpenStreetMap** (bancos, oficinas del SAT y recaudadoras), sobre los polígonos de entidades de geoBoundaries / INEGI |
-| Corrida de GitHub Actions | [pendiente: enlace a la corrida que descargó el DENUE] |
+| Corrida de GitHub Actions | [corrida 46457821712](https://github.com/ElPvP1x/ProyectoFinal/actions/runs/46457821712) (30-nov-2026): descargó el DENUE, generó los mapas y pasó las 28 pruebas |
 
 ## Entregables
 

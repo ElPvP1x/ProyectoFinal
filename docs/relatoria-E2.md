@@ -71,5 +71,4 @@ También están en `calidad/defectos-yerik.csv`.
 ## 7. Pendiente
 
 - Cristopher: registrar sus tiempos y defectos de E2 en `calidad/tiempo-cristopher.csv` y `calidad/defectos-cristopher.csv`.
-- Anotar en `docs/E2/ENTREGA.md` el enlace a la corrida de Actions que descargue el DENUE.
 - Mejora: población por entidad y municipio (Censo 2020) para densidad per cápita.
