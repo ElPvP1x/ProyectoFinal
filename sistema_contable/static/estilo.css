@@ -27,19 +27,6 @@
   --bien: var(--bien-c); --bien-f: var(--bien-f-c); --mal: var(--mal-c); --mal-f: var(--mal-f-c);
   --neu: var(--neu-c); --neu-f: var(--neu-f-c); --info: var(--info-c); --info-f: var(--info-f-c);
 
-  @supports (color: light-dark(white, black)) {
-    --cinta: light-dark(var(--cinta-c), var(--cinta-o)); --cinta2: light-dark(var(--cinta2-c), var(--cinta2-o));
-    --lienzo: light-dark(var(--lienzo-c), var(--lienzo-o)); --fondo: light-dark(var(--fondo-c), var(--fondo-o));
-    --enc: light-dark(var(--enc-c), var(--enc-o)); --enc-sel: light-dark(var(--enc-sel-c), var(--enc-sel-o));
-    --rejilla: light-dark(var(--rejilla-c), var(--rejilla-o)); --campo: light-dark(var(--campo-c), var(--campo-o));
-    --txt: light-dark(var(--txt-c), var(--txt-o)); --txt2: light-dark(var(--txt2-c), var(--txt2-o));
-    --sel: light-dark(var(--sel-c), var(--sel-o)); --sel-suave: light-dark(var(--sel-suave-c), var(--sel-suave-o));
-    --bien: light-dark(var(--bien-c), var(--bien-o)); --bien-f: light-dark(var(--bien-f-c), var(--bien-f-o));
-    --mal: light-dark(var(--mal-c), var(--mal-o)); --mal-f: light-dark(var(--mal-f-c), var(--mal-f-o));
-    --neu: light-dark(var(--neu-c), var(--neu-o)); --neu-f: light-dark(var(--neu-f-c), var(--neu-f-o));
-    --info: light-dark(var(--info-c), var(--info-o)); --info-f: light-dark(var(--info-f-c), var(--info-f-o));
-  }
-
   --letra: "Aptos", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --letra-titulo: "Aptos Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
