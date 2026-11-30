@@ -199,7 +199,7 @@ function msg(tipo, texto){
 }
 async function api(url, opciones = {}){
   const r = await fetch(url, {headers: H, ...opciones});
-  const j = await r.json().catch(() => ({ok:false, error:'Respuesta no válida del servidor'}));
+  const j = await r.json().catch(() => ({ok:false, error:`Respuesta no válida del servidor (HTTP ${r.status} en ${url}). Reinicia el servidor con la versión más reciente del código.`}));
   if (r.status === 401 && /cerrada/i.test(j.error || '')) { await estado(); }
   return j;
 }

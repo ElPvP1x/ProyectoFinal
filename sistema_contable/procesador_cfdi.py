@@ -1879,7 +1879,10 @@ def _dar_formato(ruta: str, desgloses: Optional[Dict[str, List[Dict[str, Any]]]]
                 for r in range(2, hoja.max_row + 1):
                     c = hoja.cell(row=r, column=col)
                     if isinstance(c.value, (int, float)):
-                        c.number_format = '$#,##0.00'
+                        etiqueta = str(hoja.cell(row=r, column=1).value or "")
+                        es_conteo = hoja.title == "Resumen General" and (
+                            etiqueta.startswith("Comprobantes") or "CFDI con ALERTAS" in etiqueta)
+                        c.number_format = '#,##0' if es_conteo else '$#,##0.00'
             elif titulo == "Tipo de Cambio":
                 for r in range(2, hoja.max_row + 1):
                     hoja.cell(row=r, column=col).number_format = '0.0000'
@@ -1909,6 +1912,9 @@ def _dar_formato(ruta: str, desgloses: Optional[Dict[str, List[Dict[str, Any]]]]
     hoja.column_dimensions["A"].width = 52
     hoja.column_dimensions["B"].width = 24
     for r in range(2, hoja.max_row + 1):
+        c1 = hoja.cell(row=r, column=1)
+        if isinstance(c1.value, str) and c1.value.startswith("="):
+            c1.data_type = "s"      # una etiqueta que empieza con "=" no es una formula (Excel mostraba #NOMBRE?)
         etiqueta = str(hoja.cell(row=r, column=1).value or "")
         if etiqueta.startswith("==="):
             for c in (1, 2):
@@ -2218,6 +2224,23 @@ def _tope_global_personales(df: pd.DataFrame, cfg: Dict[str, Any]) -> Dict[str, 
                      "anuales en config_reglas.json para aplicar tambien el 15 %.") if tope_ing is None else ""}
 
 
+class ArchivoYaDepurado(ValueError):
+    """Se intento procesar el Excel que este mismo sistema genero (contaria todo varias veces)."""
+
+
+def _es_reporte_propio(ruta: str) -> bool:
+    if os.path.splitext(ruta)[1].lower() not in (".xlsx", ".xlsm") or not OPENPYXL_OK:
+        return False
+    try:
+        wb = load_workbook(ruta, read_only=True)
+        try:
+            return {"Resumen General", "Detalle Completo"} <= set(wb.sheetnames)
+        finally:
+            wb.close()
+    except Exception:  # noqa: BLE001 - un archivo ilegible ya lo reportara el lector normal
+        return False
+
+
 def procesar_archivos(rutas: List[str], config: Optional[Dict[str, Any]] = None,
                       origenes: Optional[Dict[str, str]] = None
                       ) -> Tuple[pd.DataFrame, Dict[str, Any], List[Dict[str, Any]]]:
@@ -2248,6 +2271,12 @@ def procesar_archivos(rutas: List[str], config: Optional[Dict[str, Any]] = None,
             marcos_xml.append((df_crudo, diag))
             diagnosticos.append(diag)
             continue
+
+        if _es_reporte_propio(ruta):
+            raise ArchivoYaDepurado(
+                f"«{nombre}» ya es un reporte depurado de este sistema (tiene las hojas «Resumen General» y "
+                f"«Detalle Completo»). Si se procesara otra vez, cada factura se contaría varias veces y los "
+                f"totales saldrían inflados. Sube los ZIP o XML originales del SAT, o el Excel que salió del SAT.")
 
         hojas = leer_hojas_excel(ruta, cfg)
         if not hojas:

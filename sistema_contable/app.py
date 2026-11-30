@@ -22,7 +22,7 @@ from werkzeug.utils import secure_filename
 from boveda import Boveda, BovedaError
 from cierre_mensual import CierreMensual
 from descarga_sat import DescargaError, DescargaSAT
-from procesador_cfdi import (ETIQUETAS_ORIGEN, ORDEN_ORIGENES, cargar_config,
+from procesador_cfdi import (ArchivoYaDepurado, ETIQUETAS_ORIGEN, ORDEN_ORIGENES, cargar_config,
                              exportar_excel, procesar_archivos, sumar_por_moneda)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -234,6 +234,9 @@ def procesar():
             rutas.append(destino)
         return _responder(rutas, id_sesion, carpeta, _config_de_la_peticion())
 
+    except ArchivoYaDepurado as exc:
+        shutil.rmtree(carpeta, ignore_errors=True)
+        return _error(exc)
     except Exception as exc:  # noqa: BLE001
         traceback.print_exc()
         return jsonify({"ok": False, "error": f"{type(exc).__name__}: {exc}"}), 500

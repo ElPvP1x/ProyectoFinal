@@ -35,6 +35,14 @@ from descarga_sat import DescargaError
 TERMINALES_SAT = {"Rechazada", "Error", "Vencida"}
 ESPERAS_SEG = (60, 120, 300, 600, 900)        # 1, 2, 5, 10 y luego cada 15 minutos
 MAX_HORAS = 12
+INTENTOS_RED = 3                               # una caída de internet/DNS no debe perder la solicitud
+ESPERA_RED_SEG = 20
+_MARCAS_RED = ("NameResolutionError", "getaddrinfo", "Max retries exceeded", "Connection aborted",
+               "ConnectionReset", "timed out", "Timeout", "ConnectionError", "Temporary failure")
+
+
+def _es_falla_de_red(texto: str) -> bool:
+    return any(m.lower() in texto.lower() for m in _MARCAS_RED)
 
 
 def rango_del_mes(mes: str, hoy: Optional[date] = None) -> tuple[date, date]:
@@ -199,15 +207,25 @@ class CierreMensual:
                          archivos=len(p.get("archivos") or []))
                 self._evento(f"{_nombre(t)}: se reutiliza la solicitud {p['id']} ({p['estado']}).")
             else:
-                try:
-                    p = self.descarga.solicitar(t["rfc"], desde, hasta, t["tipo"], t["formato"],
-                                                "Vigente" if (t["tipo"], t["formato"]) == ("recibidos", "CFDI") else None)
-                    t.update(id=p["id"], estado_sat=p["estado"], fase="esperando")
-                    self._evento(f"{_nombre(t)}: solicitud {p['id']} aceptada.")
-                except DescargaError as exc:
-                    sin = "5004" in str(exc)
-                    t.update(fase="sin cfdi" if sin else "error", mensaje=str(exc))
-                    self._evento(f"{_nombre(t)}: {'el SAT no tiene CFDI en ese mes' if sin else exc}")
+                for intento in range(1, INTENTOS_RED + 1):
+                    try:
+                        p = self.descarga.solicitar(t["rfc"], desde, hasta, t["tipo"], t["formato"],
+                                                    "Vigente" if (t["tipo"], t["formato"]) == ("recibidos", "CFDI") else None)
+                        t.update(id=p["id"], estado_sat=p["estado"], fase="esperando", mensaje="")
+                        self._evento(f"{_nombre(t)}: solicitud {p['id']} aceptada.")
+                        break
+                    except DescargaError as exc:
+                        sin = "5004" in str(exc)
+                        if _es_falla_de_red(str(exc)) and intento < INTENTOS_RED and not self._cancelar.is_set():
+                            self._evento(f"{_nombre(t)}: falló la conexión con el SAT (intento {intento} de "
+                                         f"{INTENTOS_RED}); se reintenta en unos segundos.")
+                            self._esperar(ESPERA_RED_SEG * intento)
+                            continue
+                        if _es_falla_de_red(str(exc)):
+                            exc = f"{exc} — Fue un problema de conexión, no del SAT: vuelve a pulsar «Procesar el mes»."
+                        t.update(fase="sin cfdi" if sin else "error", mensaje=str(exc))
+                        self._evento(f"{_nombre(t)}: {'el SAT no tiene CFDI en ese mes' if sin else exc}")
+                        break
             self._guardar_tarea()
         with self._lock:
             self.estado["fase"] = "esperando al SAT"
