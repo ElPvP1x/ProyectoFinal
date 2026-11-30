@@ -1,0 +1,3 @@
+fecha,cliente,mes_procesado,facturas,forma,minutos,quien,notas
+2026-12-01,(RFC o nombre corto),2026-08,0,a mano,0,,"Desde abrir la descarga hasta tener el Excel depurado"
+2026-12-01,(RFC o nombre corto),2026-08,0,con el sistema,0,,"Incluye solicitar, descargar, procesar y revisar las alertas"

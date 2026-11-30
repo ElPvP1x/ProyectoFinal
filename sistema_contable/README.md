@@ -266,3 +266,42 @@ para que la hoja quede corta y legible.
   `hotel` ya no está en la lista negra desde nov-2026.
 * El combustible pagado en efectivo ya se rechaza sin importar el monto
   (`combustible_solo_medios_bancarios`); falta leer el número de permiso del complemento.
+
+## Corrida en paralelo: validar el sistema contra el trabajo a mano (`comparar_manual.py`)
+
+Antes de confiar en el auditor con un cliente real, se procesa un **mes ya cerrado** y se compara factura por
+factura (por UUID) contra el Excel que la contadora hizo a mano.
+
+```bat
+python comparar_manual.py --manual "trabajo\Agosto a mano.xlsx" --sistema "trabajo\Agosto depurado.xlsx"
+python comparar_manual.py --manual "trabajo\Agosto a mano.xlsx" --entradas descargas\AAA010101AAA\recibidos
+```
+
+**Cómo sabe qué contó ella** (se detecta solo; se fuerza con `--modo`):
+
+* `columna`: su Excel tiene una columna «Deducible», «Suma», «Se deduce», «Aplica»... (SI/NO, X, 1/0) o un
+  «Importe deducible» por factura. Si trae «IVA acreditable», también se compara.
+* `presencia`: no hay esa columna; lo que dejó en su Excel es lo que contó y lo que borró, lo que descartó.
+
+**El resultado** (`trabajo/comparacion_<fecha>.xlsx`, fuera del repositorio):
+
+| Hoja | Qué tiene |
+|---|---|
+| Resumen | cuántas coinciden, cuántas difieren y por qué, totales deducibles e IVA de cada lado |
+| Diferencias | cada factura que no coincide, con el motivo y las alertas del sistema y una columna **Decisión** |
+| Solo en el sistema / Solo a mano | facturas que solo están de un lado (por ejemplo, una que el SAT no entregó) |
+| Coinciden | lo que salió igual |
+
+Tipos de diferencia: *el sistema la cuenta y ella no*, *ella la cuenta y el sistema no*, *importe distinto*
+(más de `--tolerancia`, $1 por defecto), *solo a mano* y *solo en el sistema*.
+
+**Qué hacer con cada diferencia** (columna Decisión): *Error del sistema* → se corrige el código o
+`config_reglas.json`; *Regla nueva* → se anota en `plantillas/reglas_contadora.csv` y se agrega al sistema;
+*Error a mano*, *Correcto así* o *Revisar*. Los tiempos de cada mes (a mano contra con el sistema) se anotan en
+`plantillas/tiempos.csv`. Copia las plantillas a `trabajo/` antes de llenarlas: llevan datos de clientes.
+
+**Orden recomendado:** un mes cerrado de un cliente → comparar → corregir y anotar reglas → repetir hasta que
+las diferencias sean solo de criterio → medir el tiempo → probar la descarga masiva con una e.firma real de un
+cliente chico y un mes → ampliar poco a poco.
+
+Prueba: `python pruebas/prueba_comparar_manual.py` (CFDI y Excel a mano sintéticos).

@@ -1,0 +1,2 @@
+fecha,cliente,regla,ejemplo_uuid,de_donde_sale,como_la_aplica,esta_en_el_sistema,cambio_hecho
+2026-12-01,(RFC o nombre corto),"Ej.: los peajes sin factura se deducen con el comprobante de la caseta",,"Su criterio / LISR art. ...","Qué revisa y qué decide",no,
