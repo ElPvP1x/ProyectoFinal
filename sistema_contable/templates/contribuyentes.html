@@ -3,149 +3,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contribuyentes · e.firma y descarga del SAT</title>
+<meta name="color-scheme" content="light">
+<title>Clientes y SAT · Sistema Contable</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
 <style>
-  :root{
-    --bg:#0f1419; --panel:#161d26; --panel2:#1d2630; --line:#2a3542;
-    --txt:#e6edf3; --muted:#8b9bb0; --acc:#3b82f6; --ok:#22c55e; --no:#ef4444; --warn:#f59e0b;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 "Segoe UI",system-ui,sans-serif}
-  header{padding:22px 28px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#16202c,#0f1419)}
-  header h1{margin:0;font-size:20px}
-  header p{margin:4px 0 0;color:var(--muted);font-size:13px}
-  header a{color:var(--acc);text-decoration:none;font-size:13px}
-  main{max-width:1200px;margin:0 auto;padding:22px 20px 60px}
-  section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
-  h2{margin:0 0 12px;font-size:15px}
-  label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
-  input,select,textarea{width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);
-        border-radius:8px;padding:9px 11px;font:inherit}
-  input[type=file]{padding:7px}
-  .fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-  button{border:0;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer}
-  .primario{background:var(--acc);color:#fff} .primario:disabled{background:#33404f;color:#7b8794;cursor:not-allowed}
-  .peligro{background:#3a1d1f;color:#fca5a5;border:1px solid #5b2a2d}
-  .fantasma{background:transparent;color:var(--muted);border:1px solid var(--line)}
-  .acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th{text-align:left;color:var(--muted);font-size:11px;letter-spacing:.6px;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line)}
-  td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
-  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700}
-  .b-ok{background:#12301f;color:#4ade80} .b-no{background:#3a1d1f;color:#fca5a5} .b-warn{background:#3a2d12;color:#fbbf24} .b-info{background:#14263d;color:#7dd3fc}
-  .msg{margin:10px 0;padding:10px 12px;border-radius:8px;font-size:13px}
-  .msg.error{background:#3a1d1f;color:#fca5a5;border:1px solid #5b2a2d}
-  .msg.ok{background:#12301f;color:#86efac;border:1px solid #1e4a2e}
-  .msg.aviso{background:#3a2d12;color:#fcd34d;border:1px solid #5b4a1e}
-  .nota{color:var(--muted);font-size:12px}
-  .oculto{display:none}
-  code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:12px}
-  .mono{font-family:Consolas,monospace}
+  .boveda-estado { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .fila-abrir { display: flex; gap: 10px; align-items: flex-end; max-width: 560px; }
+  .fila-abrir .campo { flex: 1; }
+  .ruta { margin: 16px 0 0; font-size: 12.5px; color: var(--txt2); word-break: break-all; }
+  .resumen-cierre { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0 12px; }
+  .resumen-cierre h3 { font-size: 16px; }
+  .clave-visible { font-family: var(--mono); font-size: 16px; padding: 10px 12px; background: var(--enc); border: 1px solid var(--rejilla); word-break: break-all; }
+  .hoja { padding-bottom: 20px; transition: border-color .25s, box-shadow .25s; }
+  .hoja > :not(header, summary) { margin-inline: 20px; }
+  .hoja > header + * { margin-top: 20px; }
+  .hoja.activa { border-color: var(--sel); box-shadow: inset 3px 0 0 var(--sel); }
+  #secSat > summary { padding: 16px 20px; font-size: 18px; font-family: var(--letra-titulo); }
+  .acc-fila { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
 </style>
 </head>
 <body>
-<header>
-  <h1>🔐 Contribuyentes · e.firma y descarga masiva del SAT</h1>
-  <p><a href="/">← Volver al auditor de CFDI</a> · Las e.firma se guardan <b>cifradas</b> con tu frase maestra. Nada sale de tu equipo sin cifrar.</p>
+<header class="cinta">
+  <div class="cinta-in">
+    <a class="marca" href="/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="3" fill="#fff" opacity=".18"/><path d="M6 6h10M6 11h10M6 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>Sistema Contable</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="/">Auditar facturas</a>
+      <a href="/contribuyentes" aria-current="page">Clientes y SAT</a>
+    </nav>
+  </div>
 </header>
-<main>
-  <div id="mensajes"></div>
+<div class="formula" aria-live="polite">
+  <div class="formula-in"><div class="caja-nombre" id="fxNombre">Clientes</div><div class="fx" aria-hidden="true">fx</div>
+    <div class="contenido" id="fxTexto">Cargando…</div></div>
+</div>
 
-  <!-- 1. BOVEDA -->
-  <section id="secBoveda">
-    <h2>1 · Bóveda de e.firma</h2>
-    <div id="estadoBoveda" class="nota">Cargando…</div>
+<main class="pagina angosta">
+  <h1 class="titulo">Clientes y descarga del SAT</h1>
+  <p class="bajada">Guarda la e.firma de cada cliente en la bóveda cifrada y deja que el sistema descargue y audite sus facturas del mes.</p>
+
+  <!-- 1. BÓVEDA -->
+  <section class="hoja" id="secBoveda" aria-labelledby="tBoveda">
+    <header>
+      <div>
+        <h2 id="tBoveda"><span class="fila-n">1</span>Bóveda de e.firma</h2>
+        <p class="desc">Las e.firma se guardan cifradas con tu frase maestra. La frase no se guarda en ningún lado.</p>
+      </div>
+      <span id="estadoBoveda" class="estado">Cargando…</span>
+    </header>
+
     <div id="formCrear" class="oculto">
-      <div class="msg aviso">Aún no existe la bóveda. Crea una <b>frase maestra larga</b> (mínimo 12 caracteres; mejor 4 palabras sin relación).
-        <b>No se puede recuperar</b>: si la pierdes, las e.firma guardadas no se pueden abrir. Anótala en un lugar físico seguro.</div>
-      <div class="fila">
-        <div><label>Frase maestra</label><input type="password" id="fraseNueva" autocomplete="new-password"></div>
-        <div><label>Repite la frase</label><input type="password" id="fraseNueva2" autocomplete="new-password"></div>
+      <div class="nota neutral"><div>Crea una <b>frase maestra larga</b> (mínimo 12 caracteres; mejor 4 palabras sin relación). <b>No se puede recuperar</b>:
+          si se pierde, nadie puede abrir las e.firma guardadas. Anótala en papel y guárdala en un lugar seguro.</div></div>
+      <div class="campos">
+        <div class="campo"><label for="fraseNueva">Frase maestra</label><input type="password" id="fraseNueva" autocomplete="new-password" minlength="12"></div>
+        <div class="campo"><label for="fraseNueva2">Repite la frase</label><input type="password" id="fraseNueva2" autocomplete="new-password"></div>
       </div>
-      <div class="acciones"><button class="primario" id="btnCrear">Crear bóveda</button></div>
+      <div class="acciones"><button class="btn primario" id="btnCrear">Crear bóveda</button></div>
     </div>
-    <div id="formAbrir" class="oculto">
-      <div class="fila"><div><label>Frase maestra</label><input type="password" id="fraseAbrir" autocomplete="current-password"></div></div>
-      <div class="acciones"><button class="primario" id="btnAbrir">Abrir bóveda</button></div>
-    </div>
+
+    <form id="formAbrir" class="oculto" onsubmit="return false">
+      <div class="fila-abrir">
+        <div class="campo"><label for="fraseAbrir">Frase maestra</label><input type="password" id="fraseAbrir" autocomplete="current-password"></div>
+        <button class="btn primario" id="btnAbrir" type="submit">Abrir</button>
+      </div>
+    </form>
+
     <div id="boveAbierta" class="oculto">
-      <span class="badge b-ok">Abierta</span>
-      <span class="nota"> Se cierra sola tras unos minutos sin usarla.</span>
-      <div class="acciones"><button class="fantasma" id="btnCerrar">Cerrar bóveda</button>
-        <button class="fantasma" id="btnBitacora">Ver bitácora de accesos</button></div>
-      <div id="bitacora" class="oculto" style="margin-top:10px"></div>
+      <div class="boveda-estado">
+        <span class="texto2 chico">Se cierra sola tras unos minutos sin usarse.</span>
+        <button class="btn chico" id="btnCerrar">Cerrar bóveda</button>
+        <button class="btn enlace chico" id="btnBitacora" aria-expanded="false" aria-controls="bitacora">Ver accesos</button>
+      </div>
+      <div id="bitacora" class="oculto rejilla" style="margin-top:14px;max-height:320px"></div>
     </div>
-    <p class="nota" style="margin-top:12px">Ubicación del archivo cifrado: <code id="rutaBoveda"></code><br>
-      Para usarla desde otra computadora, apunta <code>ruta_boveda</code> (en <code>config_reglas.json</code>) a una carpeta sincronizada
-      (OneDrive, Google Drive, Dropbox) o a un USB. Como el archivo sale ya cifrado, la nube solo guarda datos ilegibles.
-      No la abras en dos equipos a la vez.</p>
+    <p class="ruta">Archivo cifrado: <code id="rutaBoveda"></code></p>
   </section>
 
-  <!-- CIERRE DEL MES -->
-  <section id="secCierre">
-    <h2>⚡ Cierre del mes en un solo paso</h2>
-    <p class="nota">Con la bóveda abierta, el sistema pide al SAT los recibidos, emitidos y la metadata del mes de cada contribuyente,
-      espera a que estén listos, los descarga y los procesa con el auditor. <b>Deja esta ventana y el sistema abiertos</b>:
-      el SAT puede tardar de minutos a horas. Si se cierra a la mitad, vuelve a pulsar el botón y se retoma sin repetir solicitudes.</p>
-    <div id="formCierre" class="oculto">
-      <div class="fila">
-        <div><label>Mes</label><input type="month" id="cMes"></div>
-        <div><label>Qué descargar</label><select id="cTipos">
-          <option value="ambos">Recibidos y emitidos</option><option value="recibidos">Solo recibidos (gastos)</option>
-          <option value="emitidos">Solo emitidos (ingresos)</option></select></div>
+  <!-- 2. CLIENTES -->
+  <section class="hoja oculto" id="secContrib" aria-labelledby="tClientes">
+    <header>
+      <div>
+        <h2 id="tClientes"><span class="fila-n">2</span>Clientes</h2>
+        <p class="desc">Usa la e.firma de un cliente solo con su autorización por escrito.</p>
       </div>
-      <div class="acciones" style="gap:16px">
-        <label style="display:inline-flex;gap:6px;align-items:center;margin:0;color:var(--txt)"><input type="checkbox" id="cMeta" checked style="width:auto"> Metadata de recibidos (para ver cancelados)</label>
-        <label style="display:inline-flex;gap:6px;align-items:center;margin:0;color:var(--txt)"><input type="checkbox" id="cEstatus" style="width:auto"> Verificar cancelaciones en el SAT</label>
-        <label style="display:inline-flex;gap:6px;align-items:center;margin:0;color:var(--txt)"><input type="checkbox" id="cCerrar" checked style="width:auto"> Cerrar la bóveda al terminar</label>
-      </div>
-      <div class="acciones"><button class="primario" id="btnCierre">Procesar el mes de todos los contribuyentes</button></div>
-    </div>
-    <p id="cierreCerrada" class="nota oculto">Abre la bóveda para iniciar un cierre.</p>
-    <div class="acciones"><button class="peligro oculto" id="btnCancelarCierre">Cancelar el cierre</button></div>
-    <div id="estadoCierre" style="margin-top:10px"></div>
-  </section>
-
-  <!-- 2. CONTRIBUYENTES -->
-  <section id="secContrib" class="oculto">
-    <h2>2 · Contribuyentes</h2>
+      <button class="btn primario" id="btnNuevo">Agregar e.firma</button>
+    </header>
     <div id="tablaContrib"></div>
-    <h2 style="margin-top:20px">Agregar o reemplazar una e.firma</h2>
-    <div class="msg aviso">La e.firma equivale a la firma del contribuyente. Úsala solo con su <b>autorización por escrito</b>.
-      Se valida que el .key abra con la contraseña y que corresponda al .cer.</div>
-    <div class="fila">
-      <div><label>Certificado (.cer)</label><input type="file" id="fCer" accept=".cer"></div>
-      <div><label>Llave privada (.key)</label><input type="file" id="fKey" accept=".key"></div>
-      <div><label>Contraseña de la llave</label><input type="password" id="fPass" autocomplete="off"></div>
-    </div>
-    <div class="fila">
-      <div><label>Nombre o razón social (opcional)</label><input id="fNombre"></div>
-      <div><label>Notas (opcional)</label><input id="fNotas" placeholder="Ej. autorización firmada el 12/11/2026"></div>
-    </div>
-    <div class="acciones"><button class="primario" id="btnAgregar">Guardar en la bóveda</button></div>
   </section>
 
-  <!-- 3. DESCARGA -->
-  <section id="secSat" class="oculto">
-    <h2>3 · Descarga masiva del SAT</h2>
-    <div class="fila">
-      <div><label>Contribuyente</label><select id="sRfc"></select></div>
-      <div><label>Tipo</label><select id="sTipo"><option value="recibidos">Recibidos (gastos)</option><option value="emitidos">Emitidos (ingresos)</option></select></div>
-      <div><label>Formato</label><select id="sFormato"><option value="CFDI">XML (CFDI completos)</option><option value="Metadata">Metadata (incluye cancelados)</option></select></div>
-      <div><label>Desde</label><input type="date" id="sDesde"></div>
-      <div><label>Hasta</label><input type="date" id="sHasta"></div>
+  <!-- 3. CIERRE DEL MES -->
+  <section class="hoja" id="secCierre" aria-labelledby="tCierre">
+    <header>
+      <div>
+        <h2 id="tCierre"><span class="fila-n">3</span>Cierre del mes</h2>
+        <p class="desc">El sistema pide al SAT las facturas del mes de todos los clientes, espera a que estén listas, las descarga y las audita.
+          Puede tardar de minutos a horas: deja el sistema abierto.</p>
+      </div>
+    </header>
+    <div id="formCierre" class="oculto">
+      <div class="campos">
+        <div class="campo"><label for="cMes">Mes</label><input type="month" id="cMes"></div>
+        <div class="campo"><label for="cTipos">Qué descargar</label><select id="cTipos">
+          <option value="ambos">Recibidas y emitidas</option><option value="recibidos">Solo recibidas (gastos)</option>
+          <option value="emitidos">Solo emitidas (ingresos)</option></select></div>
+      </div>
+      <div class="opciones">
+        <label class="casilla"><input type="checkbox" id="cMeta" checked> Incluir canceladas (metadata)</label>
+        <label class="casilla"><input type="checkbox" id="cEstatus"> Revisar cancelaciones en el SAT</label>
+        <label class="casilla"><input type="checkbox" id="cCerrar" checked> Cerrar la bóveda al terminar</label>
+      </div>
+      <div class="acciones"><button class="btn primario" id="btnCierre">Procesar el mes</button></div>
     </div>
-    <div class="acciones"><button class="primario" id="btnSolicitar">Solicitar al SAT</button>
-      <button class="fantasma" id="btnRefrescar">Actualizar lista</button></div>
-    <p class="nota">El SAT prepara la descarga en segundo plano (de minutos a horas). Pide <b>periodos mensuales</b> y no repitas
-      la misma solicitud: el SAT la rechaza. Cuando salga <i>Terminada</i>, pulsa <b>Descargar</b>.</p>
-    <div id="tablaSat" style="margin-top:10px"></div>
-    <div class="acciones">
-      <label style="display:inline-flex;gap:6px;align-items:center;margin:0;color:var(--txt)">
-        <input type="checkbox" id="chkEstatus" style="width:auto"> Verificar cancelaciones en el SAT al procesar</label>
-    </div>
+    <div id="cierreCerrada" class="nota oculto"><div>Abre la bóveda (paso 1) para iniciar un cierre.</div></div>
+    <div class="acciones oculto" id="filaCancelar"><button class="btn peligro" id="btnCancelarCierre">Cancelar el cierre</button></div>
+    <div id="estadoCierre" aria-live="polite"></div>
   </section>
+
+  <!-- 4. DESCARGA MANUAL -->
+  <details class="hoja oculto" id="secSat">
+    <summary>Descarga manual (una solicitud a la vez)</summary>
+    <p class="desc">Para pedir un periodo o un cliente en particular. Pide <b>meses completos</b> y no repitas una solicitud: el SAT la rechaza.</p>
+    <div class="campos" style="margin-top:16px">
+      <div class="campo"><label for="sRfc">Cliente</label><select id="sRfc"></select></div>
+      <div class="campo"><label for="sTipo">Tipo</label><select id="sTipo"><option value="recibidos">Recibidas (gastos)</option><option value="emitidos">Emitidas (ingresos)</option></select></div>
+      <div class="campo"><label for="sFormato">Formato</label><select id="sFormato"><option value="CFDI">XML completos</option><option value="Metadata">Metadata (incluye canceladas)</option></select></div>
+      <div class="campo"><label for="sDesde">Desde</label><input type="date" id="sDesde"></div>
+      <div class="campo"><label for="sHasta">Hasta</label><input type="date" id="sHasta"></div>
+    </div>
+    <div class="acciones"><button class="btn primario" id="btnSolicitar">Solicitar al SAT</button>
+      <button class="btn" id="btnRefrescar">Actualizar lista</button></div>
+    <h3 class="subtitulo">Solicitudes</h3>
+    <div id="tablaSat"></div>
+    <div class="opciones"><label class="casilla"><input type="checkbox" id="chkEstatus"> Revisar cancelaciones en el SAT al auditar</label></div>
+  </details>
 </main>
+
+<div class="notificaciones" id="mensajes" role="region" aria-label="Notificaciones" aria-live="polite"></div>
+
+<!-- Diálogos -->
+<dialog id="dlgConfirmar" aria-labelledby="dcTitulo">
+  <form method="dialog">
+    <div class="d-cuerpo"><h1 id="dcTitulo"></h1><p id="dcTexto" class="texto2"></p></div>
+    <div class="d-pie"><button class="btn" value="no" autofocus>Cancelar</button><button class="btn primario" value="si" id="dcAceptar">Aceptar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgFrase" aria-labelledby="dfTitulo">
+  <form method="dialog">
+    <div class="d-cuerpo"><h1 id="dfTitulo">Confirma tu frase maestra</h1>
+      <p class="texto2">Para ver una contraseña hay que volver a escribir la frase.</p>
+      <div class="campo"><label for="dfFrase">Frase maestra</label><input type="password" id="dfFrase" autocomplete="current-password" autofocus></div></div>
+    <div class="d-pie"><button class="btn" value="no">Cancelar</button><button class="btn primario" value="si">Continuar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgVer" aria-labelledby="dvTitulo">
+  <form method="dialog">
+    <div class="d-cuerpo"><h1 id="dvTitulo">Contraseña de la e.firma</h1>
+      <p class="texto2" id="dvRfc"></p><div class="clave-visible" id="dvClave"></div></div>
+    <div class="d-pie"><button class="btn" type="button" id="dvCopiar">Copiar</button><button class="btn primario" value="ok" autofocus>Cerrar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgAgregar" aria-labelledby="daTitulo">
+  <form method="dialog" id="formAgregar">
+    <div class="d-cuerpo"><h1 id="daTitulo">Agregar o reemplazar una e.firma</h1>
+      <p class="texto2">El sistema revisa que el certificado esté vigente, que la contraseña abra la llave y que la llave corresponda al certificado.</p>
+      <div class="campos" style="grid-template-columns:1fr">
+        <div class="campo"><label for="fCer">Certificado (.cer)</label><input type="file" id="fCer" accept=".cer"></div>
+        <div class="campo"><label for="fKey">Llave privada (.key)</label><input type="file" id="fKey" accept=".key"></div>
+        <div class="campo"><label for="fPass">Contraseña de la llave</label><input type="password" id="fPass" autocomplete="off"></div>
+        <div class="campo"><label for="fNombre">Nombre o razón social <span class="texto2">(opcional)</span></label><input id="fNombre"></div>
+        <div class="campo"><label for="fNotas">Notas <span class="texto2">(opcional)</span></label><input id="fNotas" placeholder="Ej. autorización firmada el 12/11/2026"></div>
+      </div></div>
+    <div class="d-pie"><button class="btn" value="no">Cancelar</button><button class="btn primario" type="button" id="btnAgregar">Guardar en la bóveda</button></div>
+  </form>
+</dialog>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -153,17 +186,46 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const H = {'X-Sistema': '1'};
 const HJ = {'X-Sistema': '1', 'Content-Type': 'application/json'};
 
+/* ---------- Notificaciones: las de error se quedan hasta cerrarlas ---------- */
 function msg(tipo, texto){
-  const d = document.createElement('div'); d.className = 'msg ' + tipo; d.textContent = texto;
-  $('#mensajes').prepend(d); setTimeout(() => d.remove(), tipo === 'error' ? 12000 : 6000);
+  const clase = {error:'mal', aviso:'neutral'}[tipo] || '';
+  const d = document.createElement('div');
+  d.className = 'noti ' + clase;
+  d.innerHTML = `<p>${esc(texto)}</p><button type="button" aria-label="Cerrar notificación">×</button>`;
+  const quitar = () => { d.classList.add('saliendo'); d.addEventListener('animationend', () => d.remove(), {once: true}); };
+  d.querySelector('button').onclick = quitar;
+  $('#mensajes').append(d);
+  if (tipo !== 'error') setTimeout(() => { if (!d.contains(document.activeElement)) quitar(); }, 7000);
 }
 async function api(url, opciones = {}){
   const r = await fetch(url, {headers: H, ...opciones});
-  const j = await r.json().catch(() => ({ok:false, error:'Respuesta no valida del servidor'}));
+  const j = await r.json().catch(() => ({ok:false, error:'Respuesta no válida del servidor'}));
   if (r.status === 401 && /cerrada/i.test(j.error || '')) { await estado(); }
   return j;
 }
+const fx = (nombre, texto) => { $('#fxNombre').textContent = nombre; $('#fxTexto').textContent = texto; };
 const post = (url, cuerpo) => api(url, {method:'POST', headers: HJ, body: JSON.stringify(cuerpo || {})});
+
+/* ---------- Diálogos nativos ---------- */
+function abrirDialogo(d){
+  return new Promise(res => {
+    d.returnValue = '';
+    d.addEventListener('close', () => { const v = d.returnValue; d.returnValue = ''; res(v); }, {once: true});
+    d.showModal();
+  });
+}
+async function confirmar(titulo, texto, aceptar = 'Aceptar', peligro = false){
+  $('#dcTitulo').textContent = titulo; $('#dcTexto').textContent = texto;
+  const b = $('#dcAceptar'); b.textContent = aceptar;
+  b.className = 'btn ' + (peligro ? 'peligro' : 'primario');
+  return (await abrirDialogo($('#dlgConfirmar'))) === 'si';
+}
+async function pedirFrase(){
+  $('#dfFrase').value = '';
+  const v = await abrirDialogo($('#dlgFrase'));
+  const frase = $('#dfFrase').value; $('#dfFrase').value = '';
+  return v === 'si' && frase ? frase : null;
+}
 
 /* ---------- Bóveda ---------- */
 async function estado(){
@@ -172,11 +234,17 @@ async function estado(){
   $('#formCrear').classList.toggle('oculto', e.existe);
   $('#formAbrir').classList.toggle('oculto', !e.existe || e.abierta);
   $('#boveAbierta').classList.toggle('oculto', !e.abierta);
-  $('#estadoBoveda').textContent = e.abierta ? '' : (e.existe ? 'La bóveda está cerrada.' : '');
+  const etq = $('#estadoBoveda');
+  etq.className = 'estado ' + (e.abierta ? 'bien' : e.existe ? '' : 'neutral');
+  etq.textContent = e.abierta ? 'Abierta' : e.existe ? 'Cerrada' : 'Sin crear';
   $('#secContrib').classList.toggle('oculto', !e.abierta);
   $('#secSat').classList.toggle('oculto', !e.abierta);
   $('#formCierre').classList.toggle('oculto', !e.abierta);
   $('#cierreCerrada').classList.toggle('oculto', e.abierta);
+  $('#secBoveda').classList.toggle('activa', !e.abierta);
+  $('#secCierre').classList.toggle('activa', e.abierta);
+  fx(e.abierta ? 'Cierre del mes' : 'Bóveda', e.abierta ? 'Bóveda abierta. Elige el mes y pulsa «Procesar el mes».'
+     : e.existe ? 'Escribe tu frase maestra para abrir la bóveda.' : 'Crea la bóveda con una frase maestra larga.');
   if (e.abierta) { await lista(); await solicitudes(); }
 }
 $('#btnCrear').onclick = async () => {
@@ -185,8 +253,8 @@ $('#btnCrear').onclick = async () => {
   const j = await post('/boveda/crear', {frase: a});
   if (!j.ok) return msg('error', j.error);
   $('#fraseNueva').value = $('#fraseNueva2').value = '';
-  const k = await post('/boveda/abrir', {frase: a}); // abre de inmediato
-  msg('ok', 'Bóveda creada.'); await estado();
+  await post('/boveda/abrir', {frase: a});
+  msg('ok', 'Bóveda creada y abierta.'); await estado();
 };
 $('#btnAbrir').onclick = async () => {
   const j = await post('/boveda/abrir', {frase: $('#fraseAbrir').value});
@@ -194,75 +262,86 @@ $('#btnAbrir').onclick = async () => {
   if (!j.ok) return msg('error', j.error);
   await estado();
 };
-$('#fraseAbrir').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnAbrir').click(); });
-$('#btnCerrar').onclick = async () => { await post('/boveda/cerrar'); await estado(); };
+$('#btnCerrar').onclick = async () => { await post('/boveda/cerrar'); msg('ok', 'Bóveda cerrada.'); await estado(); };
 $('#btnBitacora').onclick = async () => {
+  const caja = $('#bitacora'), boton = $('#btnBitacora');
+  if (!caja.classList.contains('oculto')) { caja.classList.add('oculto'); boton.setAttribute('aria-expanded', 'false'); boton.textContent = 'Ver accesos'; return; }
   const j = await api('/boveda/bitacora'); if (!j.ok) return msg('error', j.error);
-  $('#bitacora').classList.toggle('oculto');
-  $('#bitacora').innerHTML = '<table><tr><th>Cuándo</th><th>Acción</th><th>RFC</th></tr>' +
-    j.bitacora.map(b => `<tr><td>${esc(b.cuando)}</td><td>${esc(b.accion)}</td><td class="mono">${esc(b.rfc)}</td></tr>`).join('') + '</table>';
+  caja.innerHTML = '<table><thead><tr><th>Cuándo</th><th>Acción</th><th>RFC</th></tr></thead><tbody>' +
+    j.bitacora.map(b => `<tr><td class="mono chico">${esc(b.cuando.replace('T', ' '))}</td><td class="chico">${esc(b.accion)}</td><td class="mono chico">${esc(b.rfc)}</td></tr>`).join('') + '</tbody></table>';
+  caja.classList.remove('oculto'); boton.setAttribute('aria-expanded', 'true'); boton.textContent = 'Ocultar accesos';
 };
 
-/* ---------- Contribuyentes ---------- */
+/* ---------- Clientes ---------- */
 let CONTRIB = [];
 async function lista(){
   const j = await api('/boveda/lista'); if (!j.ok) return;
   CONTRIB = j.contribuyentes;
-  if (!CONTRIB.length) { $('#tablaContrib').innerHTML = '<p class="nota">Todavía no hay e.firma guardadas.</p>'; }
-  else {
-    $('#tablaContrib').innerHTML = '<table><tr><th>RFC</th><th>Nombre</th><th>Serie</th><th>Vigencia</th><th>Notas</th><th></th></tr>' +
+  if (!CONTRIB.length) {
+    $('#tablaContrib').innerHTML = '<div class="vacio">Todavía no hay e.firma guardadas. Pulsa <b>Agregar e.firma</b> para empezar.</div>';
+  } else {
+    $('#tablaContrib').innerHTML = '<div class="rejilla"><table><thead><tr><th>RFC</th><th>Nombre</th><th>Vigencia</th><th>Notas</th><th><span class="oculto">Acciones</span></th></tr></thead><tbody>' +
       CONTRIB.map(c => {
         const d = c.dias_restantes;
-        const b = d === null ? '' : d < 0 ? `<span class="badge b-no">Vencida</span>` :
-                  d <= 60 ? `<span class="badge b-warn">Vence en ${d} d</span>` : `<span class="badge b-ok">${d} días</span>`;
-        return `<tr><td class="mono">${esc(c.rfc)}</td><td>${esc(c.nombre)}</td><td class="mono">${esc(c.serie)}</td>
-          <td>${esc(c.vence)} ${b}</td><td>${esc(c.notas)}</td>
-          <td style="white-space:nowrap"><button class="fantasma" data-rev="${esc(c.rfc)}">Ver contraseña</button>
-          <button class="peligro" data-del="${esc(c.rfc)}">Eliminar</button></td></tr>`;
-      }).join('') + '</table>';
+        const b = d === null ? '' : d < 0 ? '<span class="estado mal">Vencida</span>' :
+                  d <= 60 ? `<span class="estado neutral">Vence en ${d} días</span>` : '<span class="estado bien">Vigente</span>';
+        return `<tr><td class="mono">${esc(c.rfc)}</td><td style="min-width:180px">${esc(c.nombre)}</td>
+          <td>${b}<div class="texto2 chico">hasta ${esc(c.vence)}</div></td><td class="chico">${esc(c.notas)}</td>
+          <td><div class="acc-fila"><button class="btn enlace chico" data-rev="${esc(c.rfc)}">Ver contraseña</button>
+          <button class="btn peligro chico" data-del="${esc(c.rfc)}">Eliminar</button></div></td></tr>`;
+      }).join('') + '</tbody></table></div>';
   }
   $('#sRfc').innerHTML = CONTRIB.map(c => `<option value="${esc(c.rfc)}">${esc(c.rfc)} · ${esc(c.nombre)}</option>`).join('');
   document.querySelectorAll('[data-rev]').forEach(b => b.onclick = async () => {
-    const frase = prompt('Para ver la contraseña, vuelve a escribir tu frase maestra:'); if (!frase) return;
+    const frase = await pedirFrase(); if (!frase) return;
     const j = await post('/boveda/revelar', {rfc: b.dataset.rev, frase});
     if (!j.ok) return msg('error', j.error);
-    prompt('Contraseña de la e.firma de ' + b.dataset.rev + ' (cópiala y cierra):', j.password);
+    $('#dvRfc').textContent = 'RFC ' + b.dataset.rev; $('#dvClave').textContent = j.password;
+    await abrirDialogo($('#dlgVer'));
+    $('#dvClave').textContent = '';
   });
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
-    if (!confirm('¿Eliminar la e.firma de ' + b.dataset.del + ' de la bóveda? No se puede deshacer.')) return;
+    const ok = await confirmar('¿Eliminar esta e.firma?', `Se quitará la e.firma de ${b.dataset.del} de la bóveda. No se puede deshacer.`, 'Eliminar', true);
+    if (!ok) return;
     const j = await post('/boveda/eliminar', {rfc: b.dataset.del});
     if (!j.ok) return msg('error', j.error);
-    msg('ok', 'Eliminada.'); await lista();
+    msg('ok', 'E.firma eliminada.'); await lista();
   });
 }
+$('#dvCopiar').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#dvClave').textContent); msg('ok', 'Contraseña copiada.'); }
+  catch { msg('error', 'No se pudo copiar; selecciónala y cópiala a mano.'); }
+};
+$('#btnNuevo').onclick = () => { $('#formAgregar').reset(); $('#dlgAgregar').showModal(); };
 $('#btnAgregar').onclick = async () => {
   const cer = $('#fCer').files[0], key = $('#fKey').files[0];
-  if (!cer || !key) return msg('error', 'Elige el .cer y el .key.');
+  if (!cer || !key) return msg('error', 'Elige el archivo .cer y el .key.');
   const fd = new FormData();
   fd.append('cer', cer); fd.append('key', key);
   fd.append('password', $('#fPass').value); fd.append('nombre', $('#fNombre').value); fd.append('notas', $('#fNotas').value);
+  const b = $('#btnAgregar'); b.disabled = true;
   const r = await fetch('/boveda/agregar', {method:'POST', headers: H, body: fd});
-  const j = await r.json();
+  const j = await r.json(); b.disabled = false;
   if (!j.ok) return msg('error', j.error);
-  ['#fCer','#fKey','#fPass','#fNombre','#fNotas'].forEach(s => $(s).value = '');
-  msg('ok', 'Guardada la e.firma de ' + j.contribuyente.rfc + ' (vence ' + j.contribuyente.vence + ').');
+  $('#formAgregar').reset(); $('#dlgAgregar').close();
+  msg('ok', `E.firma de ${j.contribuyente.rfc} guardada (vence ${j.contribuyente.vence}).`);
   await lista();
 };
 
-/* ---------- Descarga SAT ---------- */
-const CLASE = {Aceptada:'b-info', 'En proceso':'b-warn', Terminada:'b-ok', Error:'b-no', Rechazada:'b-no', Vencida:'b-no'};
+/* ---------- Descarga manual ---------- */
+const ETQ_SAT = {Aceptada:'info', 'En proceso':'neutral', Terminada:'bien', Error:'mal', Rechazada:'mal', Vencida:'mal'};
 async function solicitudes(){
   const j = await api('/sat/solicitudes'); if (!j.ok) return;
-  if (!j.solicitudes.length) { $('#tablaSat').innerHTML = '<p class="nota">Aún no hay solicitudes.</p>'; return; }
-  $('#tablaSat').innerHTML = '<table><tr><th></th><th>RFC</th><th>Tipo</th><th>Periodo</th><th>Estado</th><th>CFDI</th><th>Archivos</th><th></th></tr>' +
+  if (!j.solicitudes.length) { $('#tablaSat').innerHTML = '<div class="vacio">Aún no hay solicitudes.</div>'; return; }
+  $('#tablaSat').innerHTML = '<div class="rejilla"><table><thead><tr><th><span class="oculto">Elegir</span></th><th>RFC</th><th>Tipo</th><th>Periodo</th><th>Estado</th><th class="num">CFDI</th><th class="num">Archivos</th><th><span class="oculto">Acciones</span></th></tr></thead><tbody>' +
     j.solicitudes.map(s => `<tr>
-      <td><input type="checkbox" class="chkSol" value="${esc(s.id)}" data-rfc="${esc(s.rfc)}" ${s.archivos.length ? '' : 'disabled'} style="width:auto"></td>
-      <td class="mono">${esc(s.rfc)}</td><td>${esc(s.tipo)} · ${esc(s.formato)}</td><td>${esc(s.desde)} → ${esc(s.hasta)}</td>
-      <td><span class="badge ${CLASE[s.estado] || 'b-info'}">${esc(s.estado)}</span></td>
-      <td>${s.numero_cfdis ?? ''}</td><td>${s.archivos.length}</td>
-      <td style="white-space:nowrap"><button class="fantasma" data-ver="${esc(s.id)}">Verificar</button>
-        <button class="primario" data-bajar="${esc(s.id)}" ${s.codigo_estado === '3' ? '' : 'disabled'}>Descargar</button></td></tr>`).join('') +
-    '</table><div class="acciones"><button class="primario" id="btnProcesar">Procesar lo seleccionado con el auditor</button></div>';
+      <td><input type="checkbox" class="chkSol" value="${esc(s.id)}" data-rfc="${esc(s.rfc)}" ${s.archivos.length ? '' : 'disabled'} aria-label="Elegir ${esc(s.id)}"></td>
+      <td class="mono">${esc(s.rfc)}</td><td>${s.tipo === 'recibidos' ? 'Recibidas' : 'Emitidas'} · ${s.formato === 'CFDI' ? 'XML' : 'Metadata'}</td><td class="chico">${esc(s.desde)} – ${esc(s.hasta)}</td>
+      <td><span class="estado ${ETQ_SAT[s.estado] || ''}">${esc(s.estado)}</span></td>
+      <td class="num">${s.numero_cfdis ?? '—'}</td><td class="num">${s.archivos.length}</td>
+      <td class="num"><button class="btn chico" data-ver="${esc(s.id)}">Verificar</button>
+        <button class="btn primario chico" data-bajar="${esc(s.id)}" ${s.codigo_estado === '3' ? '' : 'disabled'}>Descargar</button></td></tr>`).join('') +
+    '</tbody></table></div><div class="acciones"><button class="btn primario" id="btnProcesar">Auditar lo seleccionado</button></div>';
   document.querySelectorAll('[data-ver]').forEach(b => b.onclick = async () => {
     b.disabled = true; const j = await post('/sat/verificar', {id: b.dataset.ver});
     if (!j.ok) msg('error', j.error); else msg('ok', 'Solicitud ' + j.solicitud.estado + (j.solicitud.numero_cfdis != null ? ' · ' + j.solicitud.numero_cfdis + ' CFDI' : ''));
@@ -278,10 +357,10 @@ async function solicitudes(){
     const marcadas = [...document.querySelectorAll('.chkSol:checked')];
     if (!marcadas.length) return msg('error', 'Marca al menos una solicitud descargada.');
     const rfcs = [...new Set(marcadas.map(m => m.dataset.rfc))];
-    if (rfcs.length > 1) return msg('error', 'Procesa un contribuyente a la vez.');
-    const b = $('#btnProcesar'); b.disabled = true; b.textContent = 'Procesando…';
+    if (rfcs.length > 1) return msg('error', 'Audita un cliente a la vez.');
+    const b = $('#btnProcesar'); b.disabled = true; b.innerHTML = '<span class="cargando" aria-hidden="true"></span>Auditando…';
     const j = await post('/sat/procesar', {ids: marcadas.map(m => m.value), rfc: rfcs[0], verificar_estatus_sat: $('#chkEstatus').checked});
-    b.disabled = false; b.textContent = 'Procesar lo seleccionado con el auditor';
+    b.disabled = false; b.textContent = 'Auditar lo seleccionado';
     if (!j.ok) return msg('error', j.error);
     location.href = '/?resultado=' + encodeURIComponent(j.id_sesion);
   };
@@ -290,13 +369,17 @@ $('#btnSolicitar').onclick = async () => {
   const j = await post('/sat/solicitar', {rfc: $('#sRfc').value, tipo: $('#sTipo').value, formato: $('#sFormato').value,
                                           desde: $('#sDesde').value, hasta: $('#sHasta').value});
   if (!j.ok) return msg('error', j.error);
-  msg('ok', 'Solicitud enviada al SAT (id ' + j.solicitud.id + '). Verifícala en unos minutos.');
+  msg('ok', 'Solicitud enviada al SAT (' + j.solicitud.id + '). Verifícala en unos minutos.');
   await solicitudes();
 };
 $('#btnRefrescar').onclick = solicitudes;
 
 /* ---------- Cierre del mes ---------- */
-const FASE = {'por solicitar':'b-info', esperando:'b-warn', descargado:'b-ok', 'sin cfdi':'b-info', error:'b-no'};
+const FASE = {'por solicitar':['', 'Por solicitar'], esperando:['neutral', 'Esperando al SAT'], descargado:['bien', 'Descargado'],
+              'sin cfdi':['info', 'Sin facturas'], error:['mal', 'Error']};
+const FASE_CIERRE = {terminado:['bien', 'Terminado'], cancelado:['neutral', 'Cancelado'], error:['mal', 'Con error'],
+                     interrumpido:['neutral', 'Interrumpido'], solicitando:['neutral', 'Solicitando'], 'esperando al SAT':['neutral', 'Esperando al SAT'],
+                     procesando:['neutral', 'Auditando']};
 const pesos = n => (n ?? 0).toLocaleString('es-MX', {style:'currency', currency:'MXN'});
 let sondeo = null, avisado = false;
 (() => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1);   // por defecto, el mes pasado
@@ -305,24 +388,26 @@ async function cierre(){
   const j = await api('/cierre/estado'); if (!j.ok) return;
   const c = j.cierre, enCurso = j.en_curso;
   $('#btnCierre').disabled = enCurso;
-  $('#btnCancelarCierre').classList.toggle('oculto', !enCurso);
-  if (!c.mes) { $('#estadoCierre').innerHTML = '<p class="nota">Todavía no se ha hecho ningún cierre.</p>'; return; }
-  const proxima = enCurso && c.proxima_verificacion ? ` · siguiente consulta al SAT: ${esc(c.proxima_verificacion.slice(11, 16))}` : '';
-  let h = `<p><b>Cierre de ${esc(c.mes)}</b> · <span class="badge ${enCurso ? 'b-warn' : c.fase === 'terminado' ? 'b-ok' : 'b-no'}">${esc(c.fase)}</span>${proxima}</p>`;
-  h += '<table><tr><th>RFC</th><th>Qué</th><th>Solicitud</th><th>SAT</th><th>CFDI</th><th>Avance</th><th>Detalle</th></tr>' +
-    (c.tareas || []).map(t => `<tr><td class="mono">${esc(t.rfc)}</td><td>${esc(t.tipo)} · ${t.formato === 'CFDI' ? 'XML' : 'Metadata'}</td>
-      <td class="mono">${esc(t.id || '')}</td><td>${esc(t.estado_sat || '')}</td><td>${t.numero_cfdis ?? ''}</td>
-      <td><span class="badge ${FASE[t.fase] || 'b-info'}">${esc(t.fase)}</span></td><td class="nota">${esc(t.mensaje || '')}</td></tr>`).join('') + '</table>';
+  $('#filaCancelar').classList.toggle('oculto', !enCurso);
+  if (!c.mes) { $('#estadoCierre').innerHTML = ''; return; }
+  const [cl, txt] = FASE_CIERRE[c.fase] || ['', c.fase];
+  const proxima = enCurso && c.proxima_verificacion ? `<span class="texto2 chico">Siguiente consulta al SAT: ${esc(c.proxima_verificacion.slice(11, 16))}</span>` : '';
+  let h = `<div class="resumen-cierre"><h3>Cierre de ${esc(c.mes)}</h3><span class="estado ${cl}">${esc(txt)}</span>${proxima}</div>`;
   const res = Object.entries(c.resultados || {});
   if (res.length) {
-    h += '<h2 style="margin-top:16px">Resultado por contribuyente</h2><table><tr><th>RFC</th><th>CFDI</th><th>Deducible</th><th>Ingresos</th><th>IVA acreditable</th><th>No suman</th><th>Con alertas</th><th></th></tr>' +
-      res.map(([rfc, r]) => r.estado !== 'listo' ? `<tr><td class="mono">${esc(rfc)}</td><td colspan="7" class="nota">${esc(r.texto)}</td></tr>` :
-        `<tr><td class="mono">${esc(rfc)}</td><td>${r.cfdi}</td><td>${pesos(r.total_deducible)}</td><td>${pesos(r.ingresos)}</td>
-         <td>${pesos(r.iva_acreditable)}</td><td>${r.no_suman}</td><td>${r.alertas}</td>
-         <td><button class="primario" data-xls="${esc(rfc)}">Excel depurado</button></td></tr>`).join('') + '</table>';
+    h += '<div class="rejilla"><table><thead><tr><th>Cliente</th><th class="num">CFDI</th><th class="num">Deducible</th><th class="num">Ingresos</th><th class="num">IVA acreditable</th><th class="num">No suman</th><th class="num">Con alertas</th><th><span class="oculto">Excel</span></th></tr></thead><tbody>' +
+      res.map(([rfc, r]) => r.estado !== 'listo' ? `<tr><td class="mono">${esc(rfc)}</td><td colspan="7" class="texto2">${esc(r.texto)}</td></tr>` :
+        `<tr><td class="mono">${esc(rfc)}</td><td class="num">${r.cfdi}</td><td class="num"><b>${pesos(r.total_deducible)}</b></td><td class="num">${pesos(r.ingresos)}</td>
+         <td class="num">${pesos(r.iva_acreditable)}</td><td class="num">${r.no_suman}</td><td class="num">${r.alertas}</td>
+         <td class="num"><button class="btn primario chico" data-xls="${esc(rfc)}">Descargar Excel</button></td></tr>`).join('') + '</tbody></table></div>';
   }
-  h += '<details style="margin-top:10px"><summary class="nota">Bitácora del cierre</summary><table>' +
-    (c.eventos || []).slice().reverse().map(e => `<tr><td class="nota mono" style="white-space:nowrap">${esc(e.hora.slice(11))}</td><td>${esc(e.texto)}</td></tr>`).join('') + '</table></details>';
+  h += '<details style="margin-top:16px"><summary>Detalle de las solicitudes</summary><div class="rejilla" style="margin-top:10px"><table><thead><tr><th>Cliente</th><th>Qué</th><th>Solicitud</th><th class="num">CFDI</th><th>Avance</th><th>Detalle</th></tr></thead><tbody>' +
+    (c.tareas || []).map(t => { const [fc, ft] = FASE[t.fase] || ['', t.fase];
+      return `<tr><td class="mono">${esc(t.rfc)}</td><td>${t.tipo === 'recibidos' ? 'Recibidas' : 'Emitidas'} · ${t.formato === 'CFDI' ? 'XML' : 'Metadata'}</td>
+      <td class="mono chico">${esc(t.id || '—')}</td><td class="num">${t.numero_cfdis ?? '—'}</td>
+      <td><span class="estado ${fc}">${esc(ft)}</span></td><td class="texto2 chico">${esc(t.mensaje || '')}</td></tr>`; }).join('') + '</tbody></table></div></details>';
+  h += '<details style="margin-top:12px"><summary>Bitácora del cierre</summary><div class="rejilla" style="margin-top:10px;max-height:300px"><table><tbody>' +
+    (c.eventos || []).slice().reverse().map(e => `<tr><td class="mono chico texto2" style="white-space:nowrap">${esc(e.hora.slice(11))}</td><td class="chico">${esc(e.texto)}</td></tr>`).join('') + '</tbody></table></div></details>';
   $('#estadoCierre').innerHTML = h;
   document.querySelectorAll('[data-xls]').forEach(b => b.onclick = async () => {
     const r = await fetch('/cierre/excel/' + encodeURIComponent(b.dataset.xls), {headers: H});
@@ -333,22 +418,26 @@ async function cierre(){
   if (enCurso && !sondeo) { avisado = false; sondeo = setInterval(cierre, 10000); }
   if (!enCurso && sondeo) {
     clearInterval(sondeo); sondeo = null; await estado();
-    if (!avisado) { avisado = true; msg(c.fase === 'terminado' ? 'ok' : 'aviso', `Cierre de ${c.mes}: ${c.fase}.`);
-      if ('Notification' in window && Notification.permission === 'granted') new Notification('Sistema Contable', {body: `Cierre de ${c.mes}: ${c.fase}`}); }
+    if (!avisado) { avisado = true; msg(c.fase === 'terminado' ? 'ok' : 'aviso', `Cierre de ${c.mes}: ${txt.toLowerCase()}.`);
+      if ('Notification' in window && Notification.permission === 'granted') new Notification('Sistema Contable', {body: `Cierre de ${c.mes}: ${txt}`}); }
   }
 }
 $('#btnCierre').onclick = async () => {
   const sel = $('#cTipos').value, tipos = sel === 'ambos' ? ['recibidos', 'emitidos'] : [sel];
-  if (!confirm(`Se pedirán al SAT los CFDI de ${$('#cMes').value} de todos los contribuyentes de la bóveda. ¿Continuar?`)) return;
+  const n = CONTRIB.length;
+  const ok = await confirmar(`¿Procesar ${$('#cMes').value}?`,
+    `Se pedirán al SAT las facturas de ${n} cliente${n === 1 ? '' : 's'}. Deja el sistema abierto hasta que termine.`, 'Procesar el mes');
+  if (!ok) return;
   if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
   const j = await post('/cierre/iniciar', {mes: $('#cMes').value, tipos, metadata: $('#cMeta').checked,
                                           verificar_estatus: $('#cEstatus').checked, cerrar_boveda: $('#cCerrar').checked});
   if (!j.ok) return msg('error', j.error);
-  msg('ok', 'Cierre iniciado. Puedes dejar esta ventana abierta; se actualiza sola.');
+  msg('ok', 'Cierre iniciado. La pantalla se actualiza sola.');
   await cierre();
 };
 $('#btnCancelarCierre').onclick = async () => {
-  if (!confirm('¿Cancelar el cierre? Las solicitudes ya enviadas quedan registradas y se retoman la próxima vez.')) return;
+  const ok = await confirmar('¿Cancelar el cierre?', 'Las solicitudes ya enviadas quedan registradas y se retoman la próxima vez.', 'Cancelar el cierre', true);
+  if (!ok) return;
   await post('/cierre/cancelar'); msg('aviso', 'Cancelando…');
 };
 
