@@ -434,6 +434,25 @@ def cierre_excel(rfc: str):
     return send_file(ruta, as_attachment=True, download_name=os.path.basename(ruta))
 
 
+@app.route("/cierre/zip")
+def cierre_zip():
+    """Todos los Excel depurados del último cierre en un solo ZIP (solo los que el propio cierre generó)."""
+    import io
+    import zipfile
+    estado = CIERRE.ver()
+    archivos = [(rfc, r["excel"]) for rfc, r in sorted((estado.get("resultados") or {}).items())
+                if r.get("estado") == "listo" and r.get("excel") and os.path.isfile(r["excel"])]
+    if not archivos:
+        return jsonify({"ok": False, "error": "No hay Excel disponibles del último cierre."}), 404
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for _, ruta in archivos:
+            z.write(ruta, arcname=os.path.basename(ruta))
+    buf.seek(0)
+    return send_file(buf, mimetype="application/zip", as_attachment=True,
+                     download_name=f"Excel_depurados_{estado.get('mes', 'cierre')}.zip")
+
+
 @app.route("/descargar/<id_sesion>")
 def descargar(id_sesion: str):
     dato = RESULTADOS.get(id_sesion)

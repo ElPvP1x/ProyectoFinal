@@ -109,6 +109,12 @@ espera("/cierre/estado: terminado", st["cierre"]["fase"] == "terminado", st["cie
 x = cli.get(f"/cierre/excel/{CLIENTE}", headers=H)
 espera("/cierre/excel entrega el Excel", x.status_code == 200 and x.data[:2] == b"PK")
 espera("/cierre/excel de un RFC ajeno: 404", cli.get("/cierre/excel/ZZZ010101ZZZ", headers=H).status_code == 404)
+import io, zipfile
+z = cli.get("/cierre/zip", headers=H)
+nombres = zipfile.ZipFile(io.BytesIO(z.data)).namelist() if z.status_code == 200 else []
+espera("/cierre/zip junta los Excel en un ZIP", z.status_code == 200 and len(nombres) == 1
+       and nombres[0].endswith(".xlsx"), str(nombres))
+espera("/cierre/zip exige la cabecera de seguridad", cli.get("/cierre/zip").status_code == 403)
 
 shutil.rmtree(carpeta, ignore_errors=True)
 print("\nFALLAS:", fallas if fallas else "ninguna")

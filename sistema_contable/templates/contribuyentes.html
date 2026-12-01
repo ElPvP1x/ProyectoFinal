@@ -13,12 +13,12 @@
   .ruta { margin: 16px 0 0; font-size: 12.5px; color: var(--txt2); word-break: break-all; }
   .resumen-cierre { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0 12px; }
   .resumen-cierre h3 { font-size: 16px; }
-  .clave-visible { font-family: var(--mono); font-size: 16px; padding: 10px 12px; background: var(--enc); border: 1px solid var(--rejilla); word-break: break-all; }
-  .hoja { padding-bottom: 20px; transition: border-color .25s, box-shadow .25s; }
-  .hoja > :not(header, summary) { margin-inline: 20px; }
-  .hoja > header + * { margin-top: 20px; }
-  .hoja.activa { border-color: var(--sel); box-shadow: inset 3px 0 0 var(--sel); }
-  #secSat > summary { padding: 16px 20px; font-size: 18px; font-family: var(--letra-titulo); }
+  .clave-visible { font-family: var(--mono); font-size: 16px; padding: 10px 12px; background: var(--enc); border: 1px solid var(--rejilla); border-radius: var(--r); word-break: break-all; }
+  .hoja { padding-bottom: 24px; transition: border-color .25s, box-shadow .25s; }
+  .hoja > :not(header, summary) { margin-inline: 24px; }
+  .hoja > header + * { margin-top: 4px; }
+  .hoja.activa { border-color: var(--sel); box-shadow: 0 0 0 3px var(--sel-suave); }
+  #secSat > summary { padding: 20px 24px; font-size: 18px; font-weight: 650; letter-spacing: -.015em; font-family: var(--letra-titulo); }
   .acc-fila { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
 </style>
 </head>
@@ -394,6 +394,11 @@ async function cierre(){
   const proxima = enCurso && c.proxima_verificacion ? `<span class="texto2 chico">Siguiente consulta al SAT: ${esc(c.proxima_verificacion.slice(11, 16))}</span>` : '';
   let h = `<div class="resumen-cierre"><h3>Cierre de ${esc(c.mes)}</h3><span class="estado ${cl}">${esc(txt)}</span>${proxima}</div>`;
   const res = Object.entries(c.resultados || {});
+  const listos = res.filter(([, r]) => r.estado === 'listo').length;
+  if (listos >= 5) {   // con varios clientes, bajar todos los Excel de una vez en un ZIP
+    h += `<div class="resumen-cierre" style="margin-top:12px"><button class="btn primario" id="btnZipCierre">Descargar los ${listos} Excel (ZIP)</button>
+          <span class="texto2 chico">Un solo archivo con el Excel depurado de cada cliente.</span></div>`;
+  }
   if (res.length) {
     h += '<div class="rejilla"><table><thead><tr><th>Cliente</th><th class="num">CFDI</th><th class="num">Deducible</th><th class="num">Ingresos</th><th class="num">IVA acreditable</th><th class="num">No suman</th><th class="num">Con alertas</th><th><span class="oculto">Excel</span></th></tr></thead><tbody>' +
       res.map(([rfc, r]) => r.estado !== 'listo' ? `<tr><td class="mono">${esc(rfc)}</td><td colspan="7" class="texto2">${esc(r.texto)}</td></tr>` :
@@ -415,6 +420,13 @@ async function cierre(){
     const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob());
     a.download = `${b.dataset.xls}_${c.mes}.xlsx`; a.click(); URL.revokeObjectURL(a.href);
   });
+  const zip = $('#btnZipCierre');
+  if (zip) zip.onclick = async () => {
+    const r = await fetch('/cierre/zip', {headers: H});
+    if (!r.ok) return msg('error', 'Los Excel ya no están disponibles.');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob());
+    a.download = `Excel_depurados_${c.mes}.zip`; a.click(); URL.revokeObjectURL(a.href);
+  };
   if (enCurso && !sondeo) { avisado = false; sondeo = setInterval(cierre, 10000); }
   if (!enCurso && sondeo) {
     clearInterval(sondeo); sondeo = null; await estado();

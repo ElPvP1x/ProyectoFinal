@@ -1,7 +1,8 @@
-/* Sistema Contable · lenguaje visual de hoja de cálculo
-   Cinta verde, barra de fórmulas, celdas con cuadrícula, pestañas de hoja y barra de estado.
-   Estados con los formatos condicionales de Excel: Bueno (verde), Malo (rojo), Neutral (amarillo).
-   Siempre en modo claro. */
+/* Sistema Contable · libro mayor
+   Hojas blancas y mates sobre un fondo gris claro, cifras al frente, líneas finas entre filas.
+   El verde de la cinta solo marca marca, acción y selección. Estados con los formatos de Excel:
+   Bueno (verde), Malo (rojo), Neutral (amarillo). Siempre en modo claro.
+   La paleta no cambia: son las mismas variables de siempre. */
 
 :root {
   --cinta-c: #185c37;   --cinta-o: #12422a;     /* cinta de Office */
@@ -32,142 +33,147 @@
   --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
   --suave: cubic-bezier(.2, .8, .2, 1);
 
+  /* forma: esquinas medianas y sombras apenas visibles */
+  --r-chico: 6px; --r: 8px; --r-hoja: 12px;
+  --sombra: 0 1px 2px rgb(0 0 0 / .05), 0 1px 1px rgb(0 0 0 / .03);
+  --sombra-alta: 0 12px 32px rgb(0 0 0 / .14), 0 2px 6px rgb(0 0 0 / .06);
+
   color-scheme: light;   /* siempre claro: es lo más legible para trabajar con cifras */
   accent-color: var(--sel);
   scrollbar-color: var(--campo) var(--enc);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--fondo); color: var(--txt); font: 15px/1.5 var(--letra); font-variant-numeric: tabular-nums; }
-::selection { background: var(--sel-suave); }
-a { color: var(--sel); }
-h1, h2, h3 { margin: 0; line-height: 1.2; font-family: var(--letra-titulo); }
-code { font-family: var(--mono); font-size: .86em; background: var(--enc); padding: .05em .35em; border-radius: 3px; }
+body { margin: 0; background: var(--fondo); color: var(--txt); font: 15px/1.5 var(--letra); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--enc-sel); }
+a { color: var(--sel); text-underline-offset: 3px; }
+h1, h2, h3 { margin: 0; line-height: 1.2; font-family: var(--letra-titulo); text-wrap: balance; }
+code { font-family: var(--mono); font-size: .86em; background: var(--enc); padding: .1em .4em; border-radius: var(--r-chico); }
 .mono { font-family: var(--mono); font-size: .9em; }
 .oculto { display: none !important; }
 .texto2 { color: var(--txt2); }
 .chico { font-size: 13px; }
-:focus-visible { outline: 2px solid var(--sel); outline-offset: 1px; }
+:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; border-radius: var(--r-chico); }
 
-/* ---------- Cinta (barra superior verde) ---------- */
+/* ---------- Cinta: marca y navegación ---------- */
 .cinta { background: var(--cinta); color: #fff; }
-.cinta-in { max-width: 1320px; margin: 0 auto; padding: 0 24px; display: flex; align-items: stretch; gap: 32px; min-height: 52px; }
-.marca { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.cinta-in { max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 28px; min-height: 56px; }
+.marca { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 650; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; }
 .marca svg { flex: none; }
-.nav { display: flex; align-items: flex-end; gap: 2px; }
+.nav { display: flex; align-items: center; gap: 4px; }
 .nav a {
-  position: relative; padding: 9px 16px 11px; color: rgb(255 255 255 / .82); text-decoration: none; font-size: 14px;
-  border-radius: 6px 6px 0 0; transition: background .15s, color .15s;
+  padding: 7px 14px; color: rgb(255 255 255 / .86); text-decoration: none; font-size: 14px; border-radius: var(--r);
+  transition: background .15s, color .15s;
 }
-.nav a:hover { color: #fff; background: rgb(255 255 255 / .08); }
-.nav a[aria-current="page"] { background: var(--fondo); color: var(--txt); font-weight: 600; }
+.nav a:hover { color: #fff; background: rgb(255 255 255 / .12); }
+.nav a[aria-current="page"] { background: var(--lienzo); color: var(--cinta); font-weight: 650; }
 
-/* ---------- Barra de fórmulas (encabezado de cada página) ---------- */
-.formula {
-  background: var(--lienzo); border-bottom: 1px solid var(--rejilla);
-}
-.formula-in { max-width: 1320px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: auto auto 1fr; align-items: center; min-height: 44px; }
+/* ---------- Línea de contexto (dónde estás y qué sigue) ---------- */
+.formula { background: transparent; }
+.formula-in { max-width: 1240px; margin: 0 auto; padding: 18px 24px 0; display: flex; align-items: center; gap: 10px; }
 .formula .caja-nombre {
-  min-width: 132px; padding: 0 12px; height: 28px; display: flex; align-items: center; border: 1px solid var(--rejilla);
-  font-size: 13px; color: var(--txt2); background: var(--lienzo);
+  flex: none; padding: 2px 10px; display: inline-flex; align-items: center; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; color: var(--sel); background: var(--sel-suave);
 }
-.formula .fx { padding: 0 14px; color: var(--txt2); font-style: italic; font-family: Cambria, Georgia, serif; font-size: 15px; border-right: 1px solid var(--rejilla); margin-right: 14px; height: 28px; display: flex; align-items: center; }
-.formula .contenido { font-size: 14px; color: var(--txt); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.formula .fx { display: none; }
+.formula .contenido { font-size: 13.5px; color: var(--txt2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- Página ---------- */
-.pagina { max-width: 1320px; margin: 0 auto; padding: 36px 24px 96px; }
-.pagina.angosta { max-width: 1040px; }
-.titulo { font-size: 34px; font-weight: 600; letter-spacing: -.025em; }
-.bajada { margin: 8px 0 32px; color: var(--txt2); max-width: 64ch; font-size: 16px; }
+.pagina { max-width: 1240px; margin: 0 auto; padding: 24px 24px 96px; }
+.pagina.angosta { max-width: 960px; }
+.titulo { font-size: 32px; font-weight: 650; letter-spacing: -.03em; line-height: 1.1; }
+.bajada { margin: 10px 0 28px; color: var(--txt2); max-width: 64ch; font-size: 16px; text-wrap: pretty; }
 
-/* Una "hoja": lienzo blanco con cuadrícula fina y encabezado de rango */
-.hoja { background: var(--lienzo); border: 1px solid var(--rejilla); margin-bottom: 28px; }
-.hoja > header { display: flex; align-items: center; gap: 16px; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--rejilla); }
-.hoja h2 { font-size: 18px; font-weight: 600; letter-spacing: -.01em; display: flex; align-items: center; gap: 12px; }
-.hoja .desc { margin: 4px 0 0; color: var(--txt2); font-size: 14px; max-width: 70ch; }
-.hoja .cuerpo { padding: 20px; }
-/* número de paso con forma de encabezado de fila */
+/* Una hoja: panel blanco y mate */
+.hoja { background: var(--lienzo); border: 1px solid var(--rejilla); border-radius: var(--r-hoja); box-shadow: var(--sombra); margin-bottom: 20px; }
+.hoja > header { display: flex; align-items: flex-start; gap: 16px; justify-content: space-between; padding: 20px 24px; }
+.hoja h2 { font-size: 18px; font-weight: 650; letter-spacing: -.015em; display: flex; align-items: center; gap: 12px; }
+.hoja .desc { margin: 6px 0 0; color: var(--txt2); font-size: 14px; max-width: 70ch; text-wrap: pretty; }
+.hoja .cuerpo { padding: 0 24px 24px; }
+/* número de paso */
 .fila-n {
-  display: inline-grid; place-items: center; min-width: 30px; height: 26px; padding: 0 6px; font-family: var(--letra);
-  font-size: 13px; font-weight: 600; color: var(--txt2); background: var(--enc); border: 1px solid var(--rejilla);
+  display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; font-family: var(--letra);
+  font-size: 13px; font-weight: 650; color: var(--txt2); background: var(--enc); transition: background .2s, color .2s;
 }
-.hoja.activa .fila-n { background: var(--enc-sel); color: var(--sel); border-color: var(--sel); }
-.subtitulo { font-size: 15px; font-weight: 600; margin: 32px 0 12px; }
+.hoja.activa .fila-n { background: var(--sel); color: #fff; }
+.subtitulo { font-size: 15px; font-weight: 650; letter-spacing: -.01em; margin: 32px 0 12px; }
 
 /* ---------- Controles ---------- */
 .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .campo label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
 input:not([type=checkbox], [type=radio], [type=file]), select {
-  width: 100%; min-height: 38px; padding: 7px 10px; font: inherit; color: var(--txt); background: var(--lienzo);
-  border: 1px solid var(--campo); border-radius: 2px; transition: border-color .15s, box-shadow .15s;
+  width: 100%; min-height: 40px; padding: 8px 12px; font: inherit; color: var(--txt); background: var(--lienzo);
+  border: 1px solid var(--campo); border-radius: var(--r); transition: border-color .15s, box-shadow .15s;
 }
-input:not([type=checkbox], [type=radio], [type=file]):focus, select:focus { outline: none; border-color: var(--sel); box-shadow: inset 0 0 0 1px var(--sel); }
+input:not([type=checkbox], [type=radio], [type=file]):focus, select:focus { outline: none; border-color: var(--sel); box-shadow: 0 0 0 3px var(--sel-suave); }
 input::placeholder { color: var(--txt2); }
 input:user-invalid { border-color: var(--mal); }
 input[type=file] { font: inherit; font-size: 14px; color: var(--txt2); max-width: 100%; }
-input[type=file]::file-selector-button { font: inherit; margin-right: 10px; padding: 6px 12px; border: 1px solid var(--campo); border-radius: 2px; background: var(--enc); color: var(--txt); cursor: pointer; }
+input[type=file]::file-selector-button { font: inherit; margin-right: 10px; padding: 6px 12px; border: 1px solid var(--campo); border-radius: var(--r-chico); background: var(--enc); color: var(--txt); cursor: pointer; }
 .casilla { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
 .casilla input { width: 16px; height: 16px; margin: 0; }
 .opciones { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; }
 
 /* ---------- Botones ---------- */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 6px 16px;
-  border-radius: 3px; border: 1px solid var(--campo); background: var(--lienzo); color: var(--txt); font: inherit; font-size: 14px;
-  cursor: pointer; text-decoration: none; white-space: nowrap; transition: background .15s, transform .1s, border-color .15s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 6px 18px;
+  border-radius: var(--r); border: 1px solid var(--campo); background: var(--lienzo); color: var(--txt); font: inherit; font-size: 14px; font-weight: 500;
+  cursor: pointer; text-decoration: none; white-space: nowrap; transition: background .15s, transform .1s, border-color .15s, box-shadow .15s;
 }
 .btn:hover { background: var(--enc); }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-.btn.primario { background: var(--cinta2); border-color: var(--cinta2); color: #fff; font-weight: 600; }
-.btn.primario:hover { background: var(--cinta); }
+.btn.primario { background: var(--cinta2); border-color: var(--cinta2); color: #fff; font-weight: 650; }
+.btn.primario:hover { background: var(--cinta); border-color: var(--cinta); }
 .btn.peligro { color: var(--mal); border-color: color-mix(in oklab, var(--mal) 50%, var(--rejilla)); background: transparent; }
 .btn.peligro:hover { background: var(--mal-f); }
-.btn.enlace { border-color: transparent; background: transparent; color: var(--sel); padding-inline: 8px; }
+.btn.enlace { border-color: transparent; background: transparent; color: var(--sel); padding-inline: 10px; }
 .btn.enlace:hover { background: var(--sel-suave); }
-.btn.chico { min-height: 30px; padding: 3px 10px; font-size: 13px; }
+.btn.chico { min-height: 32px; padding: 3px 12px; font-size: 13px; }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
 .cargando { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-top-color: transparent; animation: giro .7s linear infinite; }
 @keyframes giro { to { transform: rotate(360deg); } }
 
 /* ---------- Estados con formato condicional de Excel ---------- */
-.estado { display: inline-block; padding: 1px 8px; font-size: 13px; font-weight: 600; white-space: nowrap; border-radius: 2px; background: var(--enc); color: var(--txt2); }
+.estado { display: inline-block; padding: 2px 10px; font-size: 12.5px; font-weight: 650; letter-spacing: .01em; white-space: nowrap; border-radius: 999px; background: var(--enc); color: var(--txt2); }
 .estado.bien { background: var(--bien-f); color: var(--bien); }
 .estado.mal { background: var(--mal-f); color: var(--mal); }
 .estado.neutral { background: var(--neu-f); color: var(--neu); }
 .estado.info { background: var(--info-f); color: var(--info); }
 
-.nota { display: grid; grid-template-columns: 4px 1fr; gap: 14px; padding: 12px 16px 12px 0; margin: 14px 0; background: var(--lienzo); border: 1px solid var(--rejilla); font-size: 14px; }
-.nota::before { content: ""; background: var(--campo); }
-.nota.neutral { background: var(--neu-f); border-color: transparent; } .nota.neutral::before { background: var(--neu); }
-.nota.mal { background: var(--mal-f); border-color: transparent; color: var(--mal); } .nota.mal::before { background: var(--mal); }
-.nota.bien { background: var(--bien-f); border-color: transparent; } .nota.bien::before { background: var(--bien); }
+/* Avisos dentro de la página: caja completa con su tinte, sin barra lateral */
+.nota { display: block; padding: 12px 16px; margin: 14px 0; background: var(--enc); border: 1px solid var(--rejilla); border-radius: var(--r); font-size: 14px; text-wrap: pretty; }
+.nota.neutral { background: var(--neu-f); border-color: transparent; color: var(--neu); }
+.nota.mal { background: var(--mal-f); border-color: transparent; color: var(--mal); }
+.nota.bien { background: var(--bien-f); border-color: transparent; color: var(--bien); }
 .nota ul { margin: 6px 0 0; padding-left: 18px; } .nota li + li { margin-top: 4px; }
 
-/* ---------- Avisos que entran por abajo, como la barra de estado ---------- */
+/* ---------- Avisos que entran por abajo ---------- */
 .notificaciones { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; z-index: 60; display: flex; flex-direction: column; gap: 8px; width: min(520px, calc(100vw - 32px)); }
 .noti {
-  display: flex; gap: 12px; align-items: center; padding: 10px 10px 10px 16px; background: var(--lienzo); color: var(--txt); font-size: 14px;
-  border: 1px solid var(--rejilla); border-left: 4px solid var(--sel); border-radius: 3px; box-shadow: 0 8px 24px rgb(0 0 0 / .12);
+  display: flex; gap: 12px; align-items: center; padding: 12px 10px 12px 16px; background: var(--lienzo); color: var(--txt); font-size: 14px;
+  border: 1px solid var(--rejilla); border-radius: 10px; box-shadow: var(--sombra-alta);
   animation: subir .32s var(--suave);
 }
-.noti.mal { border-left-color: var(--mal); background: var(--mal-f); } .noti.neutral { border-left-color: var(--neu); background: var(--neu-f); }
+.noti::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--sel); }
+.noti.mal::before { background: var(--mal); } .noti.neutral::before { background: var(--neu); }
+.noti.mal { background: var(--mal-f); color: var(--mal); border-color: transparent; }
+.noti.neutral { background: var(--neu-f); color: var(--neu); border-color: transparent; }
 .noti p { margin: 0; flex: 1; }
-.noti button { border: 0; background: transparent; color: var(--txt2); font-size: 18px; line-height: 1; cursor: pointer; padding: 4px 8px; border-radius: 3px; }
-.noti button:hover { background: var(--enc); color: var(--txt); }
+.noti button { border: 0; background: transparent; color: inherit; opacity: .7; font-size: 18px; line-height: 1; cursor: pointer; padding: 4px 8px; border-radius: var(--r-chico); }
+.noti button:hover { opacity: 1; background: rgb(0 0 0 / .06); }
 .noti.saliendo { animation: bajar .22s ease-in forwards; }
 @keyframes subir { from { opacity: 0; transform: translateY(14px); } }
 @keyframes bajar { to { opacity: 0; transform: translateY(14px); } }
 
-/* ---------- Tablas como hoja de cálculo ---------- */
-.rejilla { overflow: auto; background: var(--lienzo); border: 1px solid var(--rejilla); }
+/* ---------- Tablas: solo líneas entre filas, cifras alineadas ---------- */
+.rejilla { overflow: auto; background: var(--lienzo); border: 1px solid var(--rejilla); border-radius: var(--r); }
 table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; }
 th {
-  position: sticky; top: 0; z-index: 2; background: var(--enc); color: var(--txt2); font-weight: 600; font-size: 13px; text-align: left;
-  padding: 7px 12px; white-space: nowrap; border-bottom: 1px solid var(--campo); border-right: 1px solid var(--rejilla);
+  position: sticky; top: 0; z-index: 2; background: var(--enc); color: var(--txt2); font-weight: 600; font-size: 12.5px; letter-spacing: .01em; text-align: left;
+  padding: 9px 14px; white-space: nowrap; border-bottom: 1px solid var(--rejilla);
 }
-td { padding: 8px 12px; border-bottom: 1px solid var(--rejilla); border-right: 1px solid var(--rejilla); vertical-align: middle; }
-th:last-child, td:last-child { border-right: 0; }
+td { padding: 10px 14px; border-bottom: 1px solid var(--rejilla); vertical-align: middle; }
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr { transition: background .12s; }
 tbody tr:hover { background: var(--sel-suave); }
@@ -179,8 +185,8 @@ tbody tr:hover td.rn { background: var(--enc-sel); color: var(--sel); }
 
 /* ---------- Diálogos ---------- */
 dialog {
-  border: 1px solid var(--rejilla); border-top: 4px solid var(--cinta2); border-radius: 4px; padding: 0; width: min(520px, calc(100vw - 32px));
-  background: var(--lienzo); color: var(--txt); box-shadow: 0 30px 70px rgb(0 0 0 / .3);
+  border: 1px solid var(--rejilla); border-radius: 14px; padding: 0; width: min(520px, calc(100vw - 32px)); overflow: hidden;
+  background: var(--lienzo); color: var(--txt); box-shadow: var(--sombra-alta);
   opacity: 0; transform: translateY(10px) scale(.98);
   transition: opacity .2s var(--suave), transform .2s var(--suave), overlay .2s allow-discrete, display .2s allow-discrete;
 }
@@ -188,10 +194,10 @@ dialog[open] { opacity: 1; transform: none; }
 @starting-style { dialog[open] { opacity: 0; transform: translateY(10px) scale(.98); } }
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { background: rgb(0 0 0 / 0); overflow: hidden; overscroll-behavior: contain; transition: background .2s, overlay .2s allow-discrete, display .2s allow-discrete; }
-dialog[open]::backdrop { background: rgb(0 0 0 / .45); }
+dialog[open]::backdrop { background: rgb(0 0 0 / .4); }
 @starting-style { dialog[open]::backdrop { background: rgb(0 0 0 / 0); } }
-dialog .d-cuerpo { padding: 22px 24px; }
-dialog h1 { font-size: 19px; font-weight: 600; margin-bottom: 8px; }
+dialog .d-cuerpo { padding: 24px 24px 20px; }
+dialog h1 { font-size: 19px; font-weight: 650; letter-spacing: -.015em; margin-bottom: 8px; }
 dialog .d-pie { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--rejilla); background: var(--enc); }
 
 details > summary { cursor: pointer; font-weight: 600; }
@@ -207,6 +213,7 @@ details > summary { cursor: pointer; font-weight: 600; }
   .cinta-in { gap: 12px; }
   .marca span { display: none; }
   .nav a { padding-inline: 10px; font-size: 13px; }
-  .formula .caja-nombre { min-width: 0; }
+  .hoja > header { padding: 16px; }
+  .hoja .cuerpo { padding: 0 16px 20px; }
   .titulo { font-size: 27px; }
 }
