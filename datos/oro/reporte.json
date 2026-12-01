@@ -1,5 +1,5 @@
 {
-  "meses_integrados": 203,
+  "meses_integrados": 204,
   "meses_completos": 190,
   "meses_parciales": [
     "2010-01",
@@ -14,7 +14,8 @@
     "2010-10",
     "2010-11",
     "2010-12",
-    "2026-11"
+    "2026-11",
+    "2026-12"
   ],
   "meses_fuera_de_contrato": {},
   "variables_candidatas": [
@@ -91,7 +92,7 @@
   },
   "linaje": {
     "archivo": "datos/oro/linaje.csv",
-    "filas": 811,
+    "filas": 813,
     "meses_sin_linaje": 0
   },
   "cortes_fix_terciles": [
