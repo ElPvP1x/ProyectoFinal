@@ -381,6 +381,7 @@ const FASE_CIERRE = {terminado:['bien', 'Terminado'], cancelado:['neutral', 'Can
                      interrumpido:['neutral', 'Interrumpido'], solicitando:['neutral', 'Solicitando'], 'esperando al SAT':['neutral', 'Esperando al SAT'],
                      procesando:['neutral', 'Auditando']};
 const pesos = n => (n ?? 0).toLocaleString('es-MX', {style:'currency', currency:'MXN'});
+const abiertos = new Set();
 let sondeo = null, avisado = false;
 (() => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1);   // por defecto, el mes pasado
   $('#cMes').value = d.toISOString().slice(0, 7); })();
@@ -404,21 +405,34 @@ async function cierre(){
       res.map(([rfc, r]) => r.estado !== 'listo' ? `<tr><td class="mono">${esc(rfc)}</td><td colspan="7" class="texto2">${esc(r.texto)}</td></tr>` :
         `<tr><td class="mono">${esc(rfc)}</td><td class="num">${r.cfdi}</td><td class="num"><b>${pesos(r.total_deducible)}</b></td><td class="num">${pesos(r.ingresos)}</td>
          <td class="num">${pesos(r.iva_acreditable)}</td><td class="num">${r.no_suman}</td><td class="num">${r.alertas}</td>
-         <td class="num"><button class="btn primario chico" data-xls="${esc(rfc)}">Descargar Excel</button></td></tr>`).join('') + '</tbody></table></div>';
+         <td class="num"><button class="btn primario chico" data-xls="${esc(rfc)}">Descargar Excel</button>
+         <button class="btn chico" data-orig="${esc(rfc)}" title="Los ZIP tal como los entregó el SAT, sin depurar: para volver a auditarlos en el auditor">ZIP originales del SAT</button></td></tr>`).join('') + '</tbody></table></div>';
   }
-  h += '<details style="margin-top:16px"><summary>Detalle de las solicitudes</summary><div class="rejilla" style="margin-top:10px"><table><thead><tr><th>Cliente</th><th>Qué</th><th>Solicitud</th><th class="num">CFDI</th><th>Avance</th><th>Detalle</th></tr></thead><tbody>' +
+  h += '<details data-k="solicitudes" style="margin-top:16px"><summary>Detalle de las solicitudes</summary><div class="rejilla" style="margin-top:10px"><table><thead><tr><th>Cliente</th><th>Qué</th><th>Solicitud</th><th class="num">CFDI</th><th>Avance</th><th>Detalle</th></tr></thead><tbody>' +
     (c.tareas || []).map(t => { const [fc, ft] = FASE[t.fase] || ['', t.fase];
       return `<tr><td class="mono">${esc(t.rfc)}</td><td>${t.tipo === 'recibidos' ? 'Recibidas' : 'Emitidas'} · ${t.formato === 'CFDI' ? 'XML' : 'Metadata'}</td>
       <td class="mono chico">${esc(t.id || '—')}</td><td class="num">${t.numero_cfdis ?? '—'}</td>
       <td><span class="estado ${fc}">${esc(ft)}</span></td><td class="texto2 chico">${esc(t.mensaje || '')}</td></tr>`; }).join('') + '</tbody></table></div></details>';
-  h += '<details style="margin-top:12px"><summary>Bitácora del cierre</summary><div class="rejilla" style="margin-top:10px;max-height:300px"><table><tbody>' +
+  h += '<details data-k="bitacora" style="margin-top:12px"><summary>Bitácora del cierre</summary><div class="rejilla" style="margin-top:10px;max-height:300px"><table><tbody>' +
     (c.eventos || []).slice().reverse().map(e => `<tr><td class="mono chico texto2" style="white-space:nowrap">${esc(e.hora.slice(11))}</td><td class="chico">${esc(e.texto)}</td></tr>`).join('') + '</tbody></table></div></details>';
+  // el panel se repinta cada 10 s: recordar qué secciones tiene abiertas la persona para no cerrárselas
+  $('#estadoCierre').querySelectorAll('details[data-k]').forEach(d => { if (d.open) abiertos.add(d.dataset.k); else if (d.dataset.tocado) abiertos.delete(d.dataset.k); });
   $('#estadoCierre').innerHTML = h;
+  $('#estadoCierre').querySelectorAll('details[data-k]').forEach(d => {
+    d.open = abiertos.has(d.dataset.k);
+    d.addEventListener('toggle', () => { d.dataset.tocado = '1'; if (d.open) abiertos.add(d.dataset.k); else abiertos.delete(d.dataset.k); });
+  });
   document.querySelectorAll('[data-xls]').forEach(b => b.onclick = async () => {
     const r = await fetch('/cierre/excel/' + encodeURIComponent(b.dataset.xls), {headers: H});
     if (!r.ok) return msg('error', 'Ese Excel ya no está disponible.');
     const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob());
     a.download = `${b.dataset.xls}_${c.mes}.xlsx`; a.click(); URL.revokeObjectURL(a.href);
+  });
+  document.querySelectorAll('[data-orig]').forEach(b => b.onclick = async () => {
+    const r = await fetch('/cierre/originales/' + encodeURIComponent(b.dataset.orig), {headers: H});
+    if (!r.ok) return msg('error', 'No hay paquetes originales de ese cliente.');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob());
+    a.download = `SAT_originales_${b.dataset.orig}_${c.mes}.zip`; a.click(); URL.revokeObjectURL(a.href);
   });
   const zip = $('#btnZipCierre');
   if (zip) zip.onclick = async () => {

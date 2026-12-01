@@ -224,6 +224,8 @@ ALIAS_COLUMNAS: Dict[str, List[str]] = {
     "Base Exento": ["iva exento base", "base exento", "base exenta",
                     "actos exentos", "valor actos exentos", "base exentos",
                     "compras y gastos exentos"],
+    "Base No Objeto": ["base no objeto", "no objeto", "actos no objeto", "no objeto de iva",
+                       "no objeto de impuesto", "valor actos no objeto"],
     "IVA Tasa 8": ["iva 8 importe", "iva 8", "importe iva 8"],
     "Tipo Cambio CFDI": ["tipo cambio", "tipo de cambio", "tipo cambio p",
                          "tipo de cambio del cfdi"],
@@ -816,7 +818,7 @@ COLUMNAS_MINIMAS = ["UUID", "RFC Emisor", "Nombre Emisor", "RFC Receptor", "Nomb
                     "Fecha Emision", "Tipo Comprobante", "Uso CFDI", "Forma Pago",
                     "Metodo Pago", "Descripcion", "Moneda", "Subtotal", "Descuento",
                     "IVA", "IVA Tasa 8", "IEPS", "Total Trasladados",
-                    "Base 16", "Base 8", "Base 0", "Base Exento",
+                    "Base 16", "Base 8", "Base 0", "Base Exento", "Base No Objeto",
                     "Base Sin Clasificar", "IVA Retenido",
                     "ISR Retenido", "IEPS Retenido", "Retenciones",
                     "Percepciones", "Deducciones", "Otros Pagos",
@@ -825,7 +827,7 @@ COLUMNAS_MINIMAS = ["UUID", "RFC Emisor", "Nombre Emisor", "RFC Receptor", "Nomb
 # Todas las columnas de dinero que el sistema analiza, convierte a MXN y totaliza.
 COLUMNAS_IMPORTE = ["Subtotal", "Descuento", "IVA", "IVA Tasa 8", "IEPS",
                     "Total Trasladados", "Base 16", "Base 8", "Base 0",
-                    "Base Exento", "Base Sin Clasificar",
+                    "Base Exento", "Base No Objeto", "Base Sin Clasificar",
                     "IVA Retenido", "ISR Retenido", "IEPS Retenido", "Retenciones",
                     "Percepciones", "Deducciones", "Otros Pagos",
                     "Total", "Monto Pagado"]
@@ -995,7 +997,7 @@ def preparar_dataframe(df: pd.DataFrame, config: Dict[str, Any]) -> pd.DataFrame
     # Si el portal no las trajo, se deducen de lo que si vino. Lo que no se
     # pueda clasificar queda a la vista en "Base Sin Clasificar": no se
     # reparte a ciegas entre tasa 0 y exento, porque no es lo mismo.
-    bases = df["Base 16"] + df["Base 8"] + df["Base 0"] + df["Base Exento"]
+    bases = df["Base 16"] + df["Base 8"] + df["Base 0"] + df["Base Exento"] + df["Base No Objeto"]
     # La nomina no tiene base de IVA: su gasto son las percepciones.
     falta_base = (bases == 0) & (df["Subtotal"] > 0) & (df["Tipo Comprobante"] != "N")
     con_iva = falta_base & (df["IVA"] > 0)
@@ -1256,6 +1258,13 @@ def aplicar_reglas(df: pd.DataFrame, config: Dict[str, Any]) -> pd.DataFrame:
     df["Motivo de Rechazo"] = motivo
     df["Clasificacion"] = clasif
     df["Regla Aplicada"] = regla
+    for p in egresos_vs_ingresos(df):       # nota de credito mayor que lo facturado por el mismo proveedor
+        if not p["mayor"]:
+            continue
+        marca = df["Origen"].isin(["RECIBIDAS", "EGRESOS"]) & (df["RFC Emisor"] == p["rfc"])             & (df["Tipo Comprobante"] == "E")
+        txt = (f"Los egresos de este proveedor (${p['egresos']:,.2f}) son mayores que sus ingresos "
+               f"(${p['ingresos']:,.2f}): revisar notas de credito")
+        df.loc[marca, "Alertas"] = df.loc[marca, "Alertas"].map(lambda a: f"{a}; {txt}" if a else txt)
     return df
 
 
@@ -1407,6 +1416,7 @@ def calcular_bloque(sub: pd.DataFrame, origen: str) -> Dict[str, Any]:
         "base_8": _suma(suma, "Base 8"),
         "base_0": _suma(suma, "Base 0"),
         "base_exento": _suma(suma, "Base Exento"),
+        "base_no_objeto": _suma(suma, "Base No Objeto"),
         "base_sin_clasificar": _suma(suma, "Base Sin Clasificar"),
         "iva_8": _suma(suma, "IVA Tasa 8"),
         "deducciones_personales": {
@@ -1448,6 +1458,31 @@ def calcular_bloque(sub: pd.DataFrame, origen: str) -> Dict[str, Any]:
             "excede_tope_monto": _suma(efectivo[~efectivo["_Aceptado"]], "Importe Base"),
         }
     return bloque
+
+
+def egresos_vs_ingresos(df: pd.DataFrame) -> List[Dict[str, Any]]:
+    """
+    Por proveedor (RFC Emisor) de lo recibido: suma de sus facturas de Ingreso contra la de sus Egresos
+    (notas de credito). Si los egresos superan a los ingresos, el proveedor le debe al contribuyente mas
+    de lo que le facturo: se avisa para revisar. Solo entran proveedores que tienen al menos un egreso;
+    los cancelados no cuentan.
+    """
+    if df.empty or "Tipo Comprobante" not in df.columns:
+        return []
+    r = df[df["Origen"].isin(["RECIBIDAS", "EGRESOS"]) & df["Tipo Comprobante"].isin(["I", "E"])]
+    if "Clasificacion" in r.columns:
+        r = r[r["Clasificacion"] != "Cancelado"]
+    salida: List[Dict[str, Any]] = []
+    for rfc, g in r.groupby("RFC Emisor"):
+        e, i = g[g["Tipo Comprobante"] == "E"], g[g["Tipo Comprobante"] == "I"]
+        if e.empty or not str(rfc).strip():
+            continue
+        ing, egr = round(float(i["Total"].sum()), 2), round(float(e["Total"].sum()), 2)
+        nombre = str(g["Nombre Emisor"].dropna().iloc[0]) if g["Nombre Emisor"].notna().any() else ""
+        salida.append({"rfc": str(rfc), "nombre": nombre, "ingresos": ing, "n_ingresos": int(len(i)),
+                       "egresos": egr, "n_egresos": int(len(e)), "diferencia": round(ing - egr, 2),
+                       "mayor": egr > ing})
+    return sorted(salida, key=lambda x: (not x["mayor"], -x["egresos"]))
 
 
 def calcular_totales(df: pd.DataFrame) -> Dict[str, Any]:
@@ -1504,11 +1539,12 @@ def calcular_totales(df: pd.DataFrame) -> Dict[str, Any]:
     nomina = por_origen.get("NOMINAS", {})
     desglose_tasas = {
         "base_16": _tasas("base_16"),
-        "iva_16": _tasas("iva"),
+        "iva_16": round(_tasas("iva") - _tasas("iva_8"), 2),
         "base_8": _tasas("base_8"),
         "iva_8": _tasas("iva_8"),
         "base_0": _tasas("base_0"),
         "base_exento": _tasas("base_exento"),
+        "base_no_objeto": _tasas("base_no_objeto"),
         "base_sin_clasificar": _tasas("base_sin_clasificar"),
         "nomina_percepciones": round(nomina.get("percepciones", 0.0), 2),
         "nomina_deducciones": round(nomina.get("deducciones", 0.0), 2),
@@ -1518,7 +1554,22 @@ def calcular_totales(df: pd.DataFrame) -> Dict[str, Any]:
     desglose_tasas["base_total"] = round(
         desglose_tasas["base_16"] + desglose_tasas["base_8"]
         + desglose_tasas["base_0"] + desglose_tasas["base_exento"]
-        + desglose_tasas["base_sin_clasificar"], 2)
+        + desglose_tasas["base_no_objeto"] + desglose_tasas["base_sin_clasificar"], 2)
+    # El mismo corte, separado por tipo de archivo: facturas recibidas, egresos y pagos (REP)
+    def _corte(o: str) -> Dict[str, Any]:
+        b = por_origen[o]
+        c = {"etiqueta": ETIQUETAS_ORIGEN.get(o, o),
+             "base_16": round(b.get("base_16", 0.0), 2),
+             "iva_16": round(b.get("iva", 0.0) - b.get("iva_8", 0.0), 2),
+             "base_8": round(b.get("base_8", 0.0), 2), "iva_8": round(b.get("iva_8", 0.0), 2),
+             "base_0": round(b.get("base_0", 0.0), 2),
+             "base_exento": round(b.get("base_exento", 0.0), 2),
+             "base_no_objeto": round(b.get("base_no_objeto", 0.0), 2),
+             "base_sin_clasificar": round(b.get("base_sin_clasificar", 0.0), 2)}
+        c["base_total"] = round(c["base_16"] + c["base_8"] + c["base_0"] + c["base_exento"]
+                                + c["base_no_objeto"] + c["base_sin_clasificar"], 2)
+        return c
+    desglose_tasas["por_tipo"] = [_corte(o) for o in gasto_iva]
     iva_trasladado = por_origen.get("EMITIDAS", {}).get("iva", 0.0)
 
     fechas = df["Fecha Emision"].dropna()
@@ -1570,6 +1621,8 @@ def calcular_totales(df: pd.DataFrame) -> Dict[str, Any]:
         "total_deducciones": round(por_origen.get("NOMINAS", {}).get("deducciones", 0.0), 2),
         # --- Desglose por tasa de IVA ---------------------------------
         "desglose_tasas": desglose_tasas,
+        # --- Egresos (notas de credito) contra ingresos, por proveedor -
+        "egresos_vs_ingresos": egresos_vs_ingresos(df),
         # --- Bloques por archivo --------------------------------------
         "bloques": bloques,
         # --- Conteos y contexto ---------------------------------------
@@ -1686,23 +1739,45 @@ def _filas_resumen(totales: Dict[str, Any]) -> List[Tuple[Any, Any]]:
 
     t = totales.get("desglose_tasas") or {}
     if t:
-        f += [("", ""),
-              (f"=== DESGLOSE POR TASA ({' + '.join(t.get('origenes', []))}) ===", "")]
-        f.append(("Base tasa 16%", t.get("base_16", 0)))
-        f.append(("   IVA trasladado 16%", t.get("iva_16", 0)))
-        if t.get("base_8"):
-            f.append(("Base tasa 8%", t.get("base_8", 0)))
-            f.append(("   IVA trasladado 8%", t.get("iva_8", 0)))
-        f.append(("Base tasa 0%", t.get("base_0", 0)))
-        f.append(("Base exenta", t.get("base_exento", 0)))
-        if t.get("base_sin_clasificar"):
-            f.append(("Base sin clasificar (revisar)", t.get("base_sin_clasificar", 0)))
-        f.append(("= Base total sin IVA", t.get("base_total", 0)))
+        def _filas_tasa(c: Dict[str, Any]) -> None:
+            f.append(("Base tasa 16%", c.get("base_16", 0)))
+            f.append(("   IVA trasladado 16%", c.get("iva_16", 0)))
+            if c.get("base_8"):
+                f.append(("Base tasa 8%", c.get("base_8", 0)))
+                f.append(("   IVA trasladado 8%", c.get("iva_8", 0)))
+            f.append(("Base tasa 0%", c.get("base_0", 0)))
+            f.append(("Base exenta", c.get("base_exento", 0)))
+            f.append(("Actos no objeto de IVA", c.get("base_no_objeto", 0)))
+            if c.get("base_sin_clasificar"):
+                f.append(("Base sin clasificar (revisar)", c.get("base_sin_clasificar", 0)))
+            f.append(("= Base total sin IVA", c.get("base_total", 0)))
+
+        f += [("", ""), ("=== DESGLOSE POR TASA ===", "")]
+        cortes = t.get("por_tipo") or []
+        for c in cortes:
+            f.append(("", ""))
+            f.append((f"--- {c['etiqueta']} ---", ""))
+            _filas_tasa(c)
+        if len(cortes) > 1:
+            f.append(("", ""))
+            f.append((f"--- Total ({' + '.join(t.get('origenes', []))}) ---", ""))
+            _filas_tasa(t)
         f.append(("", ""))
         f.append(("Nomina - total de percepciones", t.get("nomina_percepciones", 0)))
         f.append(("   Nomina - deducciones", t.get("nomina_deducciones", 0)))
         f.append(("   Nomina - neto depositado", t.get("nomina_neto", 0)))
 
+    ev = totales.get("egresos_vs_ingresos") or []
+    if ev:
+        mayores = [p for p in ev if p["mayor"]]
+        f += [("", ""), ("=== EGRESOS CONTRA INGRESOS POR PROVEEDOR ===", ""),
+              ("Proveedores con egresos MAYORES a sus ingresos" if mayores
+               else "Ningun proveedor tiene egresos mayores a sus ingresos", len(mayores))]
+        for p in ev:
+            f.append((f"{p['nombre'] or p['rfc']} ({p['rfc']})" + ("  <<< EGRESOS MAYORES" if p["mayor"] else ""), ""))
+            f.append((f"   Ingresos ({p['n_ingresos']} CFDI)", p["ingresos"]))
+            f.append((f"   Egresos ({p['n_egresos']} CFDI)", p["egresos"]))
+            f.append(("   Diferencia (ingresos - egresos)", p["diferencia"]))
     f += [
         ("", ""),
         ("--- Excluido de la sumatoria ---", ""),

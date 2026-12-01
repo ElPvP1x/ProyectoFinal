@@ -149,6 +149,9 @@
     <h3 class="subtitulo" id="tituloTasas">Desglose por tasa de IVA</h3>
     <div class="rango" id="tasas"></div>
 
+    <h3 class="subtitulo oculto" id="tituloEgr">Egresos contra ingresos por proveedor</h3>
+    <div id="egrIng"></div>
+
     <h3 class="subtitulo" id="tituloBloques">Por archivo</h3>
     <div class="bloques" id="bloques"></div>
 
@@ -341,6 +344,7 @@ function render(animar){
 
   pintarPerfil(t.perfil);
   pintarTasas(t.desglose_tasas);
+  pintarEgresos(t.egresos_vs_ingresos || []);
   pintarBloques(t.bloques || []);
   pintarAvisos(t);
   pintarPestanas();
@@ -401,19 +405,43 @@ function pintarPerfil(p){
     </div></section>`;
 }
 
+function pintarEgresos(lista){
+  const hay = lista.length > 0;
+  $('#tituloEgr').classList.toggle('oculto', !hay);
+  if (!hay) { $('#egrIng').innerHTML = ''; return; }
+  const mayores = lista.filter(p => p.mayor).length;
+  const aviso = mayores
+    ? `<div class="nota mal"><b>${mayores} proveedor${mayores === 1 ? '' : 'es'} con egresos mayores a sus ingresos.</b> Sus notas de crédito suman más que lo que facturaron: revísalas.</div>`
+    : '<div class="nota">Ningún proveedor tiene egresos mayores a sus ingresos.</div>';
+  $('#egrIng').innerHTML = aviso + '<div class="rejilla"><table><thead><tr><th scope="col">Proveedor</th><th class="num" scope="col">Ingresos</th><th class="num" scope="col">Egresos</th><th class="num" scope="col">Diferencia</th><th scope="col">Resultado</th></tr></thead><tbody>' +
+    lista.map(p => `<tr><td>${esc(p.nombre || p.rfc)} <span class="texto2 mono">${esc(p.rfc)}</span></td>
+      <td class="num">${mx(p.ingresos)} <span class="texto2">×${p.n_ingresos}</span></td><td class="num">${mx(p.egresos)} <span class="texto2">×${p.n_egresos}</span></td>
+      <td class="num">${mx(p.diferencia)}</td>
+      <td>${p.mayor ? '<span class="estado mal">Egresos mayores</span>' : '<span class="estado bien">Normal</span>'}</td></tr>`).join('') + '</tbody></table></div>';
+}
+
 function pintarTasas(d){
   if (!d){ $('#tasas').innerHTML = ''; $('#tituloTasas').classList.add('oculto'); return; }
   $('#tituloTasas').classList.remove('oculto');
-  const de = (d.origenes||[]).join(' y ') || 'gastos';
-  $('#tituloTasas').textContent = `Desglose por tasa de IVA de ${de.toLowerCase()}`;
-  let html = celdaKpi('', 'Tasa 16 %', mx(d.base_16), `IVA ${mx(d.iva_16)}`, 'Base gravada al 16 %', d.base_16);
-  if (d.base_8) html += celdaKpi('', 'Tasa 8 %', mx(d.base_8), `IVA ${mx(d.iva_8)}`, 'Base gravada al 8 % (frontera)', d.base_8);
-  html += celdaKpi('', 'Tasa 0 %', mx(d.base_0), 'Sin IVA trasladado', 'Base a tasa 0 %', d.base_0);
-  html += celdaKpi('', 'Exentos', mx(d.base_exento), 'No causan IVA', 'Actos exentos', d.base_exento);
-  if (d.base_sin_clasificar > 0.5)
-    html += celdaKpi('', 'Sin clasificar', mx(d.base_sin_clasificar), '<span class="estado neutral">Revisar</span>', 'El archivo no dice si es tasa 0 o exento', d.base_sin_clasificar);
-  html += celdaKpi('deducible', 'Base total', mx(d.base_total), 'Sin IVA', '= 16 % + 8 % + 0 % + exentos', d.base_total);
-  html += celdaKpi('', 'Nómina, percepciones', mx(d.nomina_percepciones), `Neto ${mx(d.nomina_neto)}`,
+  $('#tituloTasas').textContent = 'Desglose por tasa de IVA';
+  const celdas = (c, sufijo) => {
+    let h = celdaKpi('', 'Tasa 16 %', mx(c.base_16), `IVA ${mx(c.iva_16)}`, 'Base gravada al 16 %' + sufijo, c.base_16);
+    if (c.base_8) h += celdaKpi('', 'Tasa 8 %', mx(c.base_8), `IVA ${mx(c.iva_8)}`, 'Base gravada al 8 % (frontera)' + sufijo, c.base_8);
+    h += celdaKpi('', 'Tasa 0 %', mx(c.base_0), 'Sin IVA trasladado', 'Base a tasa 0 %' + sufijo, c.base_0);
+    h += celdaKpi('', 'Exentos', mx(c.base_exento), 'No causan IVA', 'Actos exentos' + sufijo, c.base_exento);
+    h += celdaKpi('', 'No objeto de IVA', mx(c.base_no_objeto), 'Fuera del IVA', 'Actos no objeto de IVA' + sufijo, c.base_no_objeto);
+    if (c.base_sin_clasificar > 0.5)
+      h += celdaKpi('', 'Sin clasificar', mx(c.base_sin_clasificar), '<span class="estado neutral">Revisar</span>', 'El XML no trae IVA, o el archivo no dice si es tasa 0 o exento' + sufijo, c.base_sin_clasificar);
+    h += celdaKpi('deducible', 'Base total', mx(c.base_total), 'Sin IVA', '= 16 % + 8 % + 0 % + exentos + no objeto' + sufijo, c.base_total);
+    return h;
+  };
+  const titulo = t => `<h3 class="texto2" style="grid-column:1/-1;margin:14px 0 0;font-size:14px">${esc(t)}</h3>`;
+  const cortes = d.por_tipo || [];
+  let html = '';
+  cortes.forEach(c => { html += titulo(c.etiqueta) + celdas(c, ` (${c.etiqueta.toLowerCase()})`); });
+  if (cortes.length > 1) html += titulo(`Total: ${(d.origenes||[]).join(' + ')}`) + celdas(d, '');
+  else if (!cortes.length) html += celdas(d, '');
+  html += titulo('Nómina') + celdaKpi('', 'Nómina, percepciones', mx(d.nomina_percepciones), `Neto ${mx(d.nomina_neto)}`,
                    `Deducciones ${mx(d.nomina_deducciones)}; neto depositado ${mx(d.nomina_neto)}`, d.nomina_percepciones);
   $('#tasas').innerHTML = html;
 }

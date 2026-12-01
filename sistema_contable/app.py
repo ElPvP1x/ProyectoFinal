@@ -434,6 +434,28 @@ def cierre_excel(rfc: str):
     return send_file(ruta, as_attachment=True, download_name=os.path.basename(ruta))
 
 
+@app.route("/cierre/originales/<rfc>")
+def cierre_originales(rfc: str):
+    """Los ZIP tal como los entrego el SAT en el ultimo cierre (sin depurar), para volver a auditarlos a mano."""
+    import io
+    import zipfile
+    estado = CIERRE.ver()
+    ids = [t["id"] for t in estado.get("tareas", []) if t.get("rfc") == rfc.upper() and t.get("fase") == "descargado" and t.get("id")]
+    try:
+        rutas = DESCARGA.rutas_zip(ids) if ids else []
+    except Exception:  # noqa: BLE001
+        rutas = []
+    if not rutas:
+        return jsonify({"ok": False, "error": "No hay paquetes originales de ese cliente."}), 404
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
+        for ruta in rutas:
+            z.write(ruta, arcname=os.path.basename(ruta))
+    buf.seek(0)
+    return send_file(buf, mimetype="application/zip", as_attachment=True,
+                     download_name=f"SAT_originales_{rfc.upper()}_{estado.get('mes', '')}.zip")
+
+
 @app.route("/cierre/zip")
 def cierre_zip():
     """Todos los Excel depurados del último cierre en un solo ZIP (solo los que el propio cierre generó)."""

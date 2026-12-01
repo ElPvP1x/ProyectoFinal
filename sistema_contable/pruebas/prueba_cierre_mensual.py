@@ -115,6 +115,10 @@ nombres = zipfile.ZipFile(io.BytesIO(z.data)).namelist() if z.status_code == 200
 espera("/cierre/zip junta los Excel en un ZIP", z.status_code == 200 and len(nombres) == 1
        and nombres[0].endswith(".xlsx"), str(nombres))
 espera("/cierre/zip exige la cabecera de seguridad", cli.get("/cierre/zip").status_code == 403)
+o = cli.get(f"/cierre/originales/{CLIENTE}", headers=H)
+no = zipfile.ZipFile(io.BytesIO(o.data)).namelist() if o.status_code == 200 else []
+espera("/cierre/originales entrega los ZIP del SAT sin depurar", o.status_code == 200 and len(no) >= 1, str(no))
+espera("/cierre/originales exige la cabecera de seguridad", cli.get(f"/cierre/originales/{CLIENTE}").status_code == 403)
 
 shutil.rmtree(carpeta, ignore_errors=True)
 print("\nFALLAS:", fallas if fallas else "ninguna")

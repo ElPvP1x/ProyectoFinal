@@ -168,7 +168,10 @@ def leer_cfdi(contenido: bytes, nombre: str = "") -> Optional[Dict[str, Any]]:
     # --- Conceptos: descripcion y claves del catalogo SAT -----------------
     conceptos = _buscar_todos(raiz, "Concepto")
     descripciones, claves = [], []
+    no_objeto = 0.0                            # ObjetoImp 01: «No objeto de impuesto» (fuera del IVA)
     for c in conceptos:
+        if _attr(c, "ObjetoImp") == "01":
+            no_objeto += _num(_attr(c, "Importe")) - _num(_attr(c, "Descuento"))
         desc = _attr(c, "Descripcion")
         if desc:
             descripciones.append(desc)
@@ -177,6 +180,7 @@ def leer_cfdi(contenido: bytes, nombre: str = "") -> Optional[Dict[str, Any]]:
             claves.append(clave)
     reg["Descripcion"] = " | ".join(descripciones[:8])
     reg["Claves ProdServ"] = ",".join(claves)
+    reg["Base No Objeto"] = round(max(no_objeto, 0.0), 2)
     reg["Conceptos"] = len(conceptos)
 
     # --- Impuestos del comprobante ---------------------------------------
@@ -189,10 +193,36 @@ def leer_cfdi(contenido: bytes, nombre: str = "") -> Optional[Dict[str, Any]]:
     return reg
 
 
+def _repartir_base(datos: Dict[str, float], traslado, importe: float,
+                   sufijo: str = "") -> None:
+    """Base gravable de un traslado de IVA por tasa, tal como la declara el XML (CFDI 4.0: atributo Base;
+    en un complemento de pago: BaseP). Tasa 16 %, 8 %, 0 % y exento quedan separados; otra tasa va a
+    «sin clasificar». `sufijo` es "P" para los TrasladoP del complemento de pago."""
+    texto_base = _attr(traslado, "Base" + sufijo)
+    if texto_base == "":
+        return                                   # CFDI 3.3 sin Base: el procesador lo deduce despues
+    base = _num(texto_base)
+    factor = _attr(traslado, "TipoFactor" + sufijo).strip().lower()
+    tasa = _num(_attr(traslado, "TasaOCuota" + sufijo))
+    if factor == "exento":
+        datos["Base Exento"] += base
+    elif factor == "tasa" and abs(tasa - 0.16) < 1e-6:
+        datos["Base 16"] += base
+    elif factor == "tasa" and abs(tasa - 0.08) < 1e-6:
+        datos["Base 8"] += base
+        datos["IVA Tasa 8"] += importe
+    elif factor == "tasa" and abs(tasa) < 1e-9:
+        datos["Base 0"] += base
+    else:
+        datos["Base Sin Clasificar"] += base
+
+
 def _impuestos(raiz) -> Dict[str, float]:
     """IVA / IEPS trasladados y IVA / ISR retenidos, del nodo Impuestos global."""
     datos = {"IVA": 0.0, "IEPS": 0.0, "IVA Retenido": 0.0,
-             "ISR Retenido": 0.0, "Retenciones": 0.0}
+             "ISR Retenido": 0.0, "Retenciones": 0.0,
+             "IVA Tasa 8": 0.0, "Base 16": 0.0, "Base 8": 0.0, "Base 0": 0.0,
+             "Base Exento": 0.0, "Base Sin Clasificar": 0.0}
 
     nodo = None
     for candidato in _hijos(raiz, "Impuestos"):
@@ -210,6 +240,7 @@ def _impuestos(raiz) -> Dict[str, float]:
             importe = _num(_attr(t, "Importe"))
             if impuesto == IMPUESTO_IVA:
                 datos["IVA"] += importe
+                _repartir_base(datos, t, importe)
             elif impuesto == IMPUESTO_IEPS:
                 datos["IEPS"] += importe
 
@@ -255,6 +286,7 @@ def _complemento_pagos(raiz, reg: Dict[str, Any]) -> Dict[str, Any]:
     detalle: List[Dict[str, Any]] = []
     formas: List[str] = []
 
+    no_objeto_p = 0.0
     for pago in pagos:
         monto += _num(_attr(pago, "Monto"))
         forma = _attr(pago, "FormaDePagoP")
@@ -262,6 +294,9 @@ def _complemento_pagos(raiz, reg: Dict[str, Any]) -> Dict[str, Any]:
             formas.append(forma)
         for doc in _buscar_todos(pago, "DoctoRelacionado"):
             uuid = _attr(doc, "IdDocumento").upper()
+            if _attr(doc, "ObjetoImpDR") == "01":      # documento pagado que no es objeto de IVA
+                equiv = _num(_attr(doc, "EquivalenciaDR")) or 1.0
+                no_objeto_p += _num(_attr(doc, "ImpPagado")) / equiv
             if uuid:
                 relacionados.append(uuid)
             detalle.append({
@@ -274,7 +309,19 @@ def _complemento_pagos(raiz, reg: Dict[str, Any]) -> Dict[str, Any]:
                 "saldo_insoluto": _num(_attr(doc, "ImpSaldoInsoluto")),
             })
 
+    # IVA del pago por tasa (TrasladoP, en pesos): es el corte que pide la declaracion
+    por_tasa = {"IVA": 0.0, "IVA Tasa 8": 0.0, "Base 16": 0.0, "Base 8": 0.0, "Base 0": 0.0,
+                "Base Exento": 0.0, "Base Sin Clasificar": 0.0}
+    for t in _buscar_todos(raiz, "TrasladoP"):
+        if _attr(t, "ImpuestoP") != IMPUESTO_IVA:
+            continue
+        importe = _num(_attr(t, "ImporteP"))
+        por_tasa["IVA"] += importe
+        _repartir_base(por_tasa, t, importe, "P")
+
     salida: Dict[str, Any] = {
+        **{k: round(v, 2) for k, v in por_tasa.items()},
+        "Base No Objeto": round(no_objeto_p, 2),
         "Monto Pagado": round(monto, 2),
         "UUID Relacionados": ",".join(relacionados),
         "Documentos Pagados": len(detalle),
