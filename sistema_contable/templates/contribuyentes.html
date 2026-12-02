@@ -409,12 +409,14 @@ async function cierre(){
     h += `<div class="resumen-cierre" style="margin-top:12px"><button class="btn primario" id="btnZipCierre">Descargar los ${listos} Excel (ZIP)</button>
           <span class="texto2 chico">Un solo archivo con el Excel depurado de cada cliente.</span></div>`;
   }
+  if (res.some(([, r]) => r.canceladas_pendientes))
+    h += '<p class="texto2 chico" style="margin-top:10px">El Excel ya se puede usar, pero todavía no incluye las facturas canceladas (el SAT aún no entrega el Metadata). Cuando llegue, el Excel se actualiza solo y aquí aparecerá «Terminado»: <b>descárgalo hasta entonces si necesitas las canceladas</b>; te avisaremos.</p>';
   if (res.length) {
     h += '<div class="rejilla"><table><thead><tr><th>Cliente</th><th class="num">CFDI</th><th class="num">Deducible</th><th class="num">Ingresos</th><th class="num">IVA acreditable</th><th class="num">No suman</th><th class="num">Con alertas</th><th><span class="oculto">Excel</span></th></tr></thead><tbody>' +
       res.map(([rfc, r]) => r.estado !== 'listo' ? `<tr><td class="mono">${esc(rfc)}</td><td colspan="7" class="texto2">${esc(r.texto)}</td></tr>` :
         `<tr><td class="mono">${esc(rfc)}</td><td class="num">${r.cfdi}</td><td class="num"><b>${pesos(r.total_deducible)}</b></td><td class="num">${pesos(r.ingresos)}</td>
          <td class="num">${pesos(r.iva_acreditable)}</td><td class="num">${r.no_suman}</td><td class="num">${r.alertas}</td>
-         <td class="num"><button class="btn primario chico" data-xls="${esc(rfc)}">Descargar Excel</button>
+         <td class="num">${r.canceladas_pendientes ? '<span class="estado neutral" title="El Metadata del SAT (facturas canceladas) aún no llega. Este Excel se actualiza solo cuando llegue.">Sin canceladas aún</span> ' : ''}<button class="btn primario chico" data-xls="${esc(rfc)}">Descargar Excel</button>
          <button class="btn chico" data-orig="${esc(rfc)}" title="Los ZIP tal como los entregó el SAT, sin depurar: para volver a auditarlos en el auditor">ZIP originales del SAT</button></td></tr>`).join('') + '</tbody></table></div>';
   }
   h += '<details data-k="solicitudes" style="margin-top:16px"><summary>Detalle de las solicitudes</summary><div class="rejilla" style="margin-top:10px"><table><thead><tr><th>Cliente</th><th>Qué</th><th>Solicitud</th><th class="num">CFDI</th><th>Avance</th><th>Detalle</th></tr></thead><tbody>' +

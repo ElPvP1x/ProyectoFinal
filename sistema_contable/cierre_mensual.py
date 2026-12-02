@@ -324,8 +324,9 @@ class CierreMensual:
                 continue
             ruta = os.path.join(carpeta_mes, f"{rfc}_{e['mes']}.xlsx")
             self.exportar(df, tot, ruta)
+            falta_meta = any(t["rfc"] == rfc and t["formato"] == "Metadata" and t["fase"] == "esperando" for t in e["tareas"])
             e["resultados"][rfc] = {
-                "estado": "listo", "excel": ruta, "cfdi": int(len(df)),
+                "estado": "listo", "excel": ruta, "canceladas_pendientes": falta_meta, "cfdi": int(len(df)),
                 "total_deducible": round(float(tot.get("total_deducible", 0) or 0), 2),
                 "ingresos": round(float(tot.get("total_ingresos", 0) or 0), 2),
                 "iva_acreditable": round(float(tot.get("iva_acreditable", 0) or 0), 2),
