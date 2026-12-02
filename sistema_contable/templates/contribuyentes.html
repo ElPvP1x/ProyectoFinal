@@ -380,7 +380,7 @@ $('#btnRefrescar').onclick = solicitudes;
 const FASE = {'por solicitar':['', 'Por solicitar'], esperando:['neutral', 'Esperando al SAT'], descargado:['bien', 'Descargado'],
               'sin cfdi':['info', 'Sin facturas'], error:['mal', 'Error']};
 const FASE_CIERRE = {terminado:['bien', 'Terminado'], cancelado:['neutral', 'Cancelado'], error:['mal', 'Con error'],
-                     interrumpido:['neutral', 'Interrumpido'], solicitando:['neutral', 'Solicitando'], 'esperando al SAT':['neutral', 'Esperando al SAT'],
+                     interrumpido:['neutral', 'Interrumpido'], solicitando:['neutral', 'Solicitando'], 'esperando al SAT':['neutral', 'Esperando al SAT'], 'esperando canceladas':['neutral', 'Esperando canceladas'],
                      procesando:['neutral', 'Auditando']};
 const pesos = n => (n ?? 0).toLocaleString('es-MX', {style:'currency', currency:'MXN'});
 const abiertos = new Set();

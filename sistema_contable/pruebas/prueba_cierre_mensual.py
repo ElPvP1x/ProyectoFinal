@@ -84,6 +84,29 @@ e3 = cierre.ver()
 espera("si el SAT rechaza, se marca error con el codigo", all(t["fase"] == "error" and "5002" in t["mensaje"] for t in e3["tareas"]))
 espera("y no hay Excel de ese mes", e3["resultados"][CLIENTE]["estado"] == "sin archivos")
 
+# ---- el Metadata lento no bloquea el Excel: sale con los XML y se actualiza cuando llega ----
+v.desbloquear(FRASE)
+visto = {"excel_con_metadata_pendiente": False, "veces": 0}
+verificar_real = d.verificar
+def verificar_lento(id_):
+    p = verificar_real(id_)
+    formato = next((x["formato"] for x in d.listar() if x["id"] == id_), "")
+    if formato == "Metadata":
+        visto["veces"] += 1
+        if visto["veces"] < 3:
+            if os.path.isfile(os.path.join(carpeta, "cierres", "2026-05", f"{CLIENTE}_2026-05.xlsx")):
+                visto["excel_con_metadata_pendiente"] = True
+            return {**p, "estado": "Aceptada", "paquetes": []}
+    return p
+d.verificar = verificar_lento
+cierre.iniciar("2026-05", en_hilo=False, metadata=True)
+d.verificar = verificar_real
+e4 = cierre.ver()
+espera("el Excel ya existia mientras el Metadata seguia pendiente", visto["excel_con_metadata_pendiente"], str(visto))
+espera("al llegar el Metadata el cierre termina con todo descargado", e4["fase"] == "terminado" and all(t["fase"] == "descargado" for t in e4["tareas"]),
+       str([t["fase"] for t in e4["tareas"]]))
+espera("y hay Excel listo", e4["resultados"][CLIENTE]["estado"] == "listo")
+
 # ---- sin boveda abierta no arranca ----
 try:
     cierre.iniciar("2026-06", en_hilo=False); espera("con la boveda cerrada no arranca", False)

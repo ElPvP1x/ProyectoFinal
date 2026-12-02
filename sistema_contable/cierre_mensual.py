@@ -163,11 +163,21 @@ class CierreMensual:
             self._evento(f"Cierre de {e['mes']} para {len(e['rfcs'])} contribuyente(s): "
                          f"{len(e['tareas'])} solicitudes al SAT.")
             self._solicitar_todo()
-            self._esperar_y_descargar()
+            self._esperar_y_descargar(solo_xml=True)      # el Metadata (el más lento) no hace esperar al Excel
             if self._cancelar.is_set():
                 self._terminar("cancelado", "Cierre cancelado. Las solicitudes quedan registradas para retomarlo.")
                 return
             self._procesar_todo()
+            meta = [t for t in e["tareas"] if t["fase"] == "esperando" and t["formato"] == "Metadata"]
+            if meta:
+                with self._lock:
+                    e["fase"] = "esperando canceladas"
+                self._evento("Excel entregado con los XML. Falta el Metadata del SAT (facturas canceladas): "
+                             "cuando llegue, el Excel se actualiza solo. Puedes descargar el Excel mientras tanto.")
+                self._esperar_y_descargar()
+                if any(t["fase"] == "descargado" for t in meta):
+                    self._procesar_todo()
+                    self._evento("Excel actualizado con las facturas canceladas del Metadata.")
             pend = [t for t in e["tareas"] if t["fase"] == "esperando"]
             self._terminar("terminado", "Cierre terminado." + (f" {len(pend)} solicitud(es) siguen en el SAT: "
                                                                 "vuelve a pulsar «Procesar el mes» más tarde." if pend else ""))
@@ -230,11 +240,15 @@ class CierreMensual:
         with self._lock:
             self.estado["fase"] = "esperando al SAT"
 
-    def _esperar_y_descargar(self) -> None:
+    def _esperar_y_descargar(self, solo_xml: bool = False) -> None:
+        """Consulta al SAT hasta que terminen las solicitudes. Con solo_xml se detiene en cuanto los XML están
+        (el Metadata se sigue consultando, pero ya no se espera por él)."""
         e, inicio, ronda = self.estado, time.monotonic(), 0
         while True:
             pend = [t for t in e["tareas"] if t["fase"] == "esperando"]
             if not pend or self._cancelar.is_set():
+                return
+            if solo_xml and not [t for t in pend if t["formato"] == "CFDI"]:
                 return
             for t in pend:
                 if self._cancelar.is_set():
