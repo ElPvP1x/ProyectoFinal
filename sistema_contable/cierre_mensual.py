@@ -33,7 +33,7 @@ from boveda import BovedaError
 from descarga_sat import DescargaError
 
 TERMINALES_SAT = {"Rechazada", "Error", "Vencida"}
-ESPERAS_SEG = (60, 120, 300, 600, 900)        # 1, 2, 5, 10 y luego cada 15 minutos
+ESPERAS_SEG = (5, 10, 15, 20, 30)             # empieza a los 5 s y se queda cada 30 s (consultar es gratis)
 MAX_HORAS = 12
 INTENTOS_RED = 3                               # una caída de internet/DNS no debe perder la solicitud
 ESPERA_RED_SEG = 20
