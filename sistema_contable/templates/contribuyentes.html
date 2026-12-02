@@ -17,6 +17,7 @@
   .hoja { padding-bottom: 24px; transition: border-color .25s, box-shadow .25s; }
   .hoja > :not(header, summary) { margin-inline: 24px; }
   .hoja > header + * { margin-top: 4px; }
+  .par-mes { display: grid; grid-template-columns: 1fr 120px; gap: 10px; }
   .hoja.activa { border-color: var(--sel); box-shadow: 0 0 0 3px var(--sel-suave); }
   #secSat > summary { padding: 20px 24px; font-size: 18px; font-weight: 650; letter-spacing: -.015em; font-family: var(--letra-titulo); }
   .acc-fila { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
@@ -102,7 +103,8 @@
     </header>
     <div id="formCierre" class="oculto">
       <div class="campos">
-        <div class="campo"><label for="cMes">Mes</label><input type="month" id="cMes"></div>
+        <div class="campo"><label for="cMesNum">Mes</label>
+          <div class="par-mes"><select id="cMesNum" aria-label="Mes"></select><select id="cAnio" aria-label="Año"></select></div></div>
         <div class="campo"><label for="cTipos">Qué descargar</label><select id="cTipos">
           <option value="ambos">Recibidas y emitidas</option><option value="recibidos">Solo recibidas (gastos)</option>
           <option value="emitidos">Solo emitidas (ingresos)</option></select></div>
@@ -383,8 +385,15 @@ const FASE_CIERRE = {terminado:['bien', 'Terminado'], cancelado:['neutral', 'Can
 const pesos = n => (n ?? 0).toLocaleString('es-MX', {style:'currency', currency:'MXN'});
 const abiertos = new Set();
 let sondeo = null, avisado = false;
-(() => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1);   // por defecto, el mes pasado
-  $('#cMes').value = d.toISOString().slice(0, 7); })();
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const mesElegido = () => `${$('#cAnio').value}-${String(Number($('#cMesNum').value) + 1).padStart(2, '0')}`;   // «2026-10»
+const mesTexto = m => { const [a, n] = String(m).split('-'); return MESES[Number(n) - 1] ? `${MESES[Number(n) - 1]} de ${a}` : m; };   // «2026-10» → «octubre de 2026»
+const mesLegible = () => `${MESES[Number($('#cMesNum').value)]} de ${$('#cAnio').value}`;
+(() => { const hoy = new Date(), d = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1);   // por defecto, el mes pasado
+  $('#cMesNum').innerHTML = MESES.map((m, i) => `<option value="${i}">${m[0].toUpperCase() + m.slice(1)}</option>`).join('');
+  let anios = ''; for (let a = hoy.getFullYear(); a >= hoy.getFullYear() - 6; a--) anios += `<option value="${a}">${a}</option>`;
+  $('#cAnio').innerHTML = anios;
+  $('#cMesNum').value = String(d.getMonth()); $('#cAnio').value = String(d.getFullYear()); })();
 async function cierre(){
   const j = await api('/cierre/estado'); if (!j.ok) return;
   const c = j.cierre, enCurso = j.en_curso;
@@ -393,7 +402,7 @@ async function cierre(){
   if (!c.mes) { $('#estadoCierre').innerHTML = ''; return; }
   const [cl, txt] = FASE_CIERRE[c.fase] || ['', c.fase];
   const proxima = enCurso && c.proxima_verificacion ? `<span class="texto2 chico">Siguiente consulta al SAT: ${esc(c.proxima_verificacion.slice(11, 16))}</span>` : '';
-  let h = `<div class="resumen-cierre"><h3>Cierre de ${esc(c.mes)}</h3><span class="estado ${cl}">${esc(txt)}</span>${proxima}</div>`;
+  let h = `<div class="resumen-cierre"><h3>Cierre de ${esc(mesTexto(c.mes))}</h3><span class="estado ${cl}">${esc(txt)}</span>${proxima}</div>`;
   const res = Object.entries(c.resultados || {});
   const listos = res.filter(([, r]) => r.estado === 'listo').length;
   if (listos >= 5) {   // con varios clientes, bajar todos los Excel de una vez en un ZIP
@@ -444,18 +453,18 @@ async function cierre(){
   if (enCurso && !sondeo) { avisado = false; sondeo = setInterval(cierre, 10000); }
   if (!enCurso && sondeo) {
     clearInterval(sondeo); sondeo = null; await estado();
-    if (!avisado) { avisado = true; msg(c.fase === 'terminado' ? 'ok' : 'aviso', `Cierre de ${c.mes}: ${txt.toLowerCase()}.`);
-      if ('Notification' in window && Notification.permission === 'granted') new Notification('Sistema Contable', {body: `Cierre de ${c.mes}: ${txt}`}); }
+    if (!avisado) { avisado = true; msg(c.fase === 'terminado' ? 'ok' : 'aviso', `Cierre de ${mesTexto(c.mes)}: ${txt.toLowerCase()}.`);
+      if ('Notification' in window && Notification.permission === 'granted') new Notification('Sistema Contable', {body: `Cierre de ${mesTexto(c.mes)}: ${txt}`}); }
   }
 }
 $('#btnCierre').onclick = async () => {
   const sel = $('#cTipos').value, tipos = sel === 'ambos' ? ['recibidos', 'emitidos'] : [sel];
   const n = CONTRIB.length;
-  const ok = await confirmar(`¿Procesar ${$('#cMes').value}?`,
+  const ok = await confirmar(`¿Procesar ${mesLegible()}?`,
     `Se pedirán al SAT las facturas de ${n} cliente${n === 1 ? '' : 's'}. Deja el sistema abierto hasta que termine.`, 'Procesar el mes');
   if (!ok) return;
   if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
-  const j = await post('/cierre/iniciar', {mes: $('#cMes').value, tipos, metadata: $('#cMeta').checked,
+  const j = await post('/cierre/iniciar', {mes: mesElegido(), tipos, metadata: $('#cMeta').checked,
                                           verificar_estatus: $('#cEstatus').checked, cerrar_boveda: $('#cCerrar').checked});
   if (!j.ok) return msg('error', j.error);
   msg('ok', 'Cierre iniciado. La pantalla se actualiza sola.');
