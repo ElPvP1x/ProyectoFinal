@@ -12,6 +12,7 @@ El observatorio se construye alrededor del **Sistema Contable (Auditor de CFDI 4
 - **Linaje (E2):** cada registro de Oro apunta a su archivo de Bronce, su hash y su fecha de ingesta (`datos/oro/linaje.csv`).
 - **Optimización (E3):** respaldo automático cuando una captura llega dañada, contrato de Oro, procesamiento incremental y lectura del DENUE por bloques. La comparativa antes / después está en `docs/E3/ENTREGA.md` y se reproduce con `bench/`.
 - **Dataset publicado (E3):** carpeta `publicacion/` (CSV y Parquet, CC BY 4.0 y ODbL 1.0) con su ficha técnica en `docs/E3/datasheet.md`.
+- **Reporte técnico final (E4):** `docs/reporte-final.pdf` (fuente en `docs/reporte-final.md`): instalación, operación, guía de incidentes, modelo de negocio y relatoría final.
 - **Documentos:** `docs/E0/` (propuesta), `docs/E1/` (cuaderno y ficha), `docs/E2/` (ficha y mapas), `docs/E3/` (ficha, datasheet y benchmark), `docs/etica-datos.md` y las relatorías `docs/relatoria-E1.md` a `docs/relatoria-E3.md`.
 
 Ejecutar la captura: `BANXICO_TOKEN=... INEGI_TOKEN=... python src/extractor.py`
