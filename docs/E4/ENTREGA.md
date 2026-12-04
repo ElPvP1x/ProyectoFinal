@@ -1,0 +1,31 @@
+# Ficha de entrega técnica — E4
+
+| Campo | Valor |
+|---|---|
+| Equipo / integrantes | Cristopher Amaro Granero, Yerik Monroy García |
+| Repositorio | https://github.com/ElPvP1x/ProyectoFinal |
+| Tag | `e4` |
+| Demo Day | miércoles 2 de diciembre de 2026 |
+
+## Entregables
+
+| Entregable | Ubicación | Estado |
+|---|---|---|
+| Reporte técnico ejecutivo | [`docs/reporte-final.pdf`](../reporte-final.pdf) (fuente: `docs/reporte-final.md`) | [x] resumen, arquitectura, operación, resultados por etapa, modelo de negocio y relatoría final |
+| Documentación integral del observatorio | [`docs/documentacion-tecnica.pdf`](../documentacion-tecnica.pdf) (fuente: `docs/E4/documentacion.html`, `docs/E4/portada.html`) | [x] arquitectura, fuentes y ética, capas de datos, Actions, instalación, operación, manual del Sistema Contable con capturas, calidad, seguridad, mantenimiento y diccionario de datos |
+| Capturas del sistema | `docs/E4/img/` | [x] Sistema Contable con datos sintéticos y GitHub Actions |
+| Relatoría final de aprendizaje | `docs/reporte-final.pdf`, sección 10 | [x] |
+| Modelo de negocio y sostenibilidad | `docs/reporte-final.pdf`, sección 9 | [x] |
+
+## Cómo regenerar los documentos
+
+```
+# Reporte (pandoc + portada TecNM)
+uv run --script herramientas/generar_doc.py docs/reporte-final.md reporte-final --alumno "Cristopher Amaro Granero|Yerik Monroy García"
+
+# Documentación (HTML impreso con Edge)
+pip install playwright pypdf
+python docs/E4/generar_pdf.py
+```
+
+Las capturas del Sistema Contable se tomaron con un lote sintético de CFDI de agosto de 2026 y una bóveda de demostración con e.firma generadas para la prueba; ningún RFC corresponde a un contribuyente real.

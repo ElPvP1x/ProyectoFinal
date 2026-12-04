@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Documentación técnica — Observatorio Contabilidad y Cumplimiento Fiscal</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm; }
+  :root { --verde: #1d5a3a; --verde-claro: #e9f2ec; --tinta: #1f2328; --gris: #59636e; --linea: #d8dee4; --fondo: #f6f8fa; }
+  * { box-sizing: border-box; }
+  html { font-family: "Segoe UI", system-ui, sans-serif; font-size: 10pt; color: var(--tinta); line-height: 1.5; }
+  body { margin: 0; }
+  h1, h2, h3 { line-height: 1.25; break-after: avoid; }
+  h1 { font-size: 20pt; color: var(--verde); margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid var(--verde); margin-top: 10mm; }
+  h1.salto { break-before: page; margin-top: 0; }
+  h1 .n { color: var(--gris); font-weight: 400; margin-right: 3mm; }
+  h2 { font-size: 13pt; margin: 7mm 0 2mm; }
+  h3 { font-size: 10.5pt; margin: 5mm 0 1.5mm; }
+  p { margin: 0 0 2.5mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  code, pre, .mono { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8.6pt; }
+  code { background: var(--fondo); padding: 0 1mm; border-radius: 2px; }
+  pre { background: var(--fondo); border: 1px solid var(--linea); border-radius: 4px; padding: 3mm 4mm; margin: 0 0 3.5mm; white-space: pre-wrap; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 9pt; }
+  thead { display: table-header-group; }
+  th { text-align: left; background: var(--verde-claro); color: var(--verde); font-weight: 600; }
+  th, td { border-bottom: 1px solid var(--linea); padding: 1.6mm 2mm; vertical-align: top; }
+  tr { break-inside: avoid; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  figure { margin: 2mm 0 5mm; break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 118mm; margin: 0 auto; border: 1px solid var(--linea); border-radius: 4px; display: block; }
+  figcaption { font-size: 8.6pt; color: var(--gris); margin-top: 1.5mm; }
+  figcaption b { color: var(--tinta); }
+  .nota { border-left: 3px solid var(--verde); background: var(--verde-claro); padding: 2.5mm 4mm; margin: 0 0 4mm; break-inside: avoid; }
+  .aviso { border-left: 3px solid #9a6700; background: #fff8e5; padding: 2.5mm 4mm; margin: 0 0 4mm; break-inside: avoid; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 2mm 0 5mm; }
+  .cifra { border: 1px solid var(--linea); border-radius: 4px; padding: 2.5mm 3mm; }
+  .cifra b { display: block; font-size: 15pt; color: var(--verde); line-height: 1.2; }
+  .cifra span { font-size: 8.4pt; color: var(--gris); }
+  .pasos { counter-reset: paso; list-style: none; padding-left: 0; }
+  .pasos > li { counter-increment: paso; position: relative; padding-left: 9mm; margin-bottom: 2.5mm; }
+  .pasos > li::before { content: counter(paso); position: absolute; left: 0; top: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--verde); color: #fff; font-size: 8.5pt; font-weight: 600; text-align: center; line-height: 6mm; }
+  .toc { columns: 2; column-gap: 10mm; padding: 0; list-style: none; }
+  .toc li { margin-bottom: 1.6mm; break-inside: avoid; }
+  .toc li span { color: var(--gris); display: inline-block; width: 8mm; }
+  .toc ul { list-style: none; padding-left: 8mm; margin: 1mm 0 0; font-size: 9pt; color: var(--gris); }
+  .chip { display: inline-block; font-size: 8pt; padding: 0 2mm; border-radius: 8px; background: var(--fondo); border: 1px solid var(--linea); }
+  .ok { color: #1a7f37; font-weight: 600; }
+  .sinsalto { break-inside: avoid; }
+  .primera { break-before: auto; }
+</style>
+</head>
+<body>
+
+<h1 class="primera">Contenido</h1>
+<ol class="toc">
+  <li><span>1</span>Introducción</li>
+  <li><span>2</span>Arquitectura del observatorio</li>
+  <li><span>3</span>Fuentes de datos, licencias y ética</li>
+  <li><span>4</span>Capas de datos
+    <ul><li>Bronce · Plata · Oro · Geoespacial · Publicación</li></ul></li>
+  <li><span>5</span>Automatización con GitHub Actions</li>
+  <li><span>6</span>Instalación y puesta en marcha</li>
+  <li><span>7</span>Operación del pipeline
+    <ul><li>Revisión semanal · comandos · guía de incidentes</li></ul></li>
+  <li><span>8</span>Manual del Sistema Contable
+    <ul><li>Auditar facturas · reglas fiscales · clientes y SAT</li></ul></li>
+  <li><span>9</span>Calidad, pruebas y rendimiento</li>
+  <li><span>10</span>Seguridad y privacidad</li>
+  <li><span>11</span>Mantenimiento y limitaciones</li>
+  <li><span>A</span>Anexo: diccionario de datos publicados</li>
+  <li><span>B</span>Anexo: estructura del repositorio</li>
+</ol>
+
+<div class="nota" style="margin-top:8mm">
+  <b>Para quién es este documento.</b> Para una persona que no participó en el proyecto y necesita instalarlo, operarlo o mantenerlo.
+  Todo lo que se describe se puede comprobar en el repositorio <span class="mono">github.com/ElPvP1x/ProyectoFinal</span> (tag <code>e4</code>).
+  Las capturas del Sistema Contable se tomaron con facturas y e.firma <b>sintéticas</b>: ningún RFC ni nombre corresponde a un contribuyente real.
+</div>
+
+<!-- 1 -->
+<h1 class="salto"><span class="n">1</span>Introducción</h1>
+<p>El <b>Observatorio Contabilidad y Cumplimiento Fiscal</b> reúne en un solo repositorio lo que un contador en México necesita para cerrar el mes con datos confiables:</p>
+<ul>
+  <li><b>Datos económicos oficiales</b> (tipo de cambio FIX, TIIE a 28 días, UDIS, INPC e inflación) capturados cada semana de Banxico, limpios y con su origen rastreable.</li>
+  <li><b>Mapa del sector</b>: dónde están los despachos contables (DENUE del INEGI), las oficinas del SAT, las recaudadoras y los bancos (OpenStreetMap), por entidad y municipio.</li>
+  <li><b>Sistema Contable</b>: una aplicación web local que audita las facturas (CFDI 4.0) que el contador descarga del SAT, aplica las reglas fiscales y entrega el total deducible, el IVA acreditable y un Excel depurado.</li>
+  <li><b>Dataset abierto</b> con las tablas curadas, su licencia y su descripción legible por máquina.</li>
+</ul>
+<div class="cifras">
+  <div class="cifra"><b>5</b><span>fuentes automatizadas</span></div>
+  <div class="cifra"><b>190</b><span>meses integrados (2011–2026), todos rastreables</span></div>
+  <div class="cifra"><b>16,936</b><span>despachos contables del DENUE en 992 municipios</span></div>
+  <div class="cifra"><b>28 / 28</b><span>pruebas del pipeline que pasan</span></div>
+</div>
+<h2>Usuario y problema</h2>
+<p>Contadores independientes, despachos pequeños y PyMEs que llevan su propia contabilidad. Cada mes repiten el mismo ciclo por cliente: bajar los CFDI del SAT, revisar a mano qué se deduce y qué no, convertir divisas y cuadrar contra el portal. El observatorio automatiza ese ciclo y le da contexto económico.</p>
+<h2>Alcance</h2>
+<div class="aviso">El tipo de cambio que usa el observatorio es el FIX de Banxico o una tasa de mercado; <b>no sustituye al publicado en el DOF</b> que exige el artículo 20 del CFF para declarar. El sistema tampoco decide lo que requiere criterio profesional: si un gasto es estrictamente indispensable, la materialidad de la operación o el prorrateo de IVA con actividades exentas.</div>
+<h2>Equipo</h2>
+<p>Cristopher Amaro Granero y Yerik Monroy García. Ingeniería de Datos, TecNM Campus Colima, proyecto integrador <i>Trusted Data Lab</i> (etapas E0 a E4).</p>
+
+<!-- 2 -->
+<h1><span class="n">2</span>Arquitectura del observatorio</h1>
+<p>El pipeline sigue una arquitectura por capas (<i>medallón</i>). Cada capa sólo lee de la anterior; Bronce nunca se modifica, así que cualquier capa posterior se puede reconstruir sin volver a descargar nada.</p>
+<figure>
+<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif" font-size="11">
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker></defs>
+  <g fill="#fff" stroke="#d8dee4">
+    <rect x="10" y="40" width="130" height="190" rx="5"/>
+  </g>
+  <text x="75" y="30" text-anchor="middle" font-weight="600" fill="#1f2328">Fuentes</text>
+  <g fill="#1f2328">
+    <text x="22" y="68">Banxico SIE</text><text x="22" y="84" fill="#59636e" font-size="9.5">FIX, TIIE, UDIS, INPC</text>
+    <text x="22" y="108">INEGI BIE</text><text x="22" y="124" fill="#59636e" font-size="9.5">INPC (opcional)</text>
+    <text x="22" y="148">DENUE (INEGI)</text><text x="22" y="164" fill="#59636e" font-size="9.5">despachos contables</text>
+    <text x="22" y="188">OpenStreetMap</text><text x="22" y="204" fill="#59636e" font-size="9.5">SAT, bancos, recaudadoras</text>
+    <text x="22" y="222" fill="#59636e" font-size="9.5">+ geoBoundaries</text>
+  </g>
+  <line x1="140" y1="135" x2="178" y2="135" stroke="#59636e" marker-end="url(#f)"/>
+  <g>
+    <rect x="180" y="95" width="120" height="80" rx="5" fill="#f3ebe0" stroke="#b08850"/>
+    <text x="240" y="118" text-anchor="middle" font-weight="700" fill="#6b4e1f">BRONCE</text>
+    <text x="240" y="136" text-anchor="middle" font-size="9.5" fill="#1f2328">respuesta cruda</text>
+    <text x="240" y="150" text-anchor="middle" font-size="9.5" fill="#1f2328">+ SHA-256 en</text>
+    <text x="240" y="163" text-anchor="middle" font-size="9.5" fill="#1f2328">manifiesto.csv</text>
+  </g>
+  <line x1="300" y1="135" x2="338" y2="135" stroke="#59636e" marker-end="url(#f)"/>
+  <g>
+    <rect x="340" y="95" width="120" height="80" rx="5" fill="#eef0f2" stroke="#8c959f"/>
+    <text x="400" y="118" text-anchor="middle" font-weight="700" fill="#424a53">PLATA</text>
+    <text x="400" y="136" text-anchor="middle" font-size="9.5">validación Pandera</text>
+    <text x="400" y="150" text-anchor="middle" font-size="9.5">imputación, atípicos</text>
+    <text x="400" y="163" text-anchor="middle" font-size="9.5">linaje por registro</text>
+  </g>
+  <line x1="400" y1="175" x2="400" y2="228" stroke="#59636e" marker-end="url(#f)"/>
+  <rect x="345" y="230" width="110" height="40" rx="5" fill="#fff" stroke="#cf222e" stroke-dasharray="4 3"/>
+  <text x="400" y="248" text-anchor="middle" font-size="9.5" fill="#cf222e" font-weight="600">Cuarentena</text>
+  <text x="400" y="262" text-anchor="middle" font-size="9" fill="#59636e">registro + motivo</text>
+  <line x1="460" y1="135" x2="498" y2="135" stroke="#59636e" marker-end="url(#f)"/>
+  <g>
+    <rect x="500" y="95" width="120" height="80" rx="5" fill="#fbf3d5" stroke="#bf8700"/>
+    <text x="560" y="118" text-anchor="middle" font-weight="700" fill="#7d4e00">ORO</text>
+    <text x="560" y="136" text-anchor="middle" font-size="9.5">tabla mensual</text>
+    <text x="560" y="150" text-anchor="middle" font-size="9.5">contrato de Oro</text>
+    <text x="560" y="163" text-anchor="middle" font-size="9.5">geo (GeoPandas)</text>
+  </g>
+  <line x1="620" y1="135" x2="638" y2="135" stroke="#59636e" marker-end="url(#f)"/>
+  <g>
+    <rect x="640" y="95" width="110" height="80" rx="5" fill="#e9f2ec" stroke="#1d5a3a"/>
+    <text x="695" y="118" text-anchor="middle" font-weight="700" fill="#1d5a3a">PUBLICACIÓN</text>
+    <text x="695" y="136" text-anchor="middle" font-size="9.5">CSV + Parquet</text>
+    <text x="695" y="150" text-anchor="middle" font-size="9.5">datapackage.json</text>
+    <text x="695" y="163" text-anchor="middle" font-size="9.5">CC BY 4.0 / ODbL</text>
+  </g>
+  <rect x="180" y="10" width="570" height="42" rx="5" fill="#fff" stroke="#d8dee4"/>
+  <text x="465" y="28" text-anchor="middle" font-weight="600">GitHub Actions — workflow captura-bronce, cada lunes 14:00 UTC</text>
+  <text x="465" y="44" text-anchor="middle" font-size="9.5" fill="#59636e">captura → verificación → Plata → Oro → geo → publicación → pruebas → commit de los datos</text>
+  <rect x="500" y="230" width="250" height="70" rx="5" fill="#fff" stroke="#1d5a3a"/>
+  <text x="625" y="252" text-anchor="middle" font-weight="700" fill="#1d5a3a">Sistema Contable (Flask, local)</text>
+  <text x="625" y="270" text-anchor="middle" font-size="9.5">audita CFDI de la descarga masiva del SAT</text>
+  <text x="625" y="285" text-anchor="middle" font-size="9.5">bóveda de e.firma · cierre del mes</text>
+  <line x1="560" y1="175" x2="560" y2="228" stroke="#59636e" stroke-dasharray="3 3" marker-end="url(#f)"/>
+  <text x="566" y="205" font-size="9" fill="#59636e">tipo de cambio</text>
+</svg>
+<figcaption><b>Figura 1.</b> Flujo de datos del observatorio. Las cajas de color son carpetas de <code>datos/</code>; la cuarentena guarda todo lo rechazado con su motivo.</figcaption>
+</figure>
+<h2>Decisiones de diseño</h2>
+<table>
+  <thead><tr><th style="width:36%">Decisión</th><th>Razón</th></tr></thead>
+  <tbody>
+    <tr><td>Arquitectura medallón (Bronce, Plata, Oro)</td><td>Si una fuente cambia de formato o una limpieza sale mal, se reprocesa desde Bronce sin volver a descargar.</td></tr>
+    <tr><td>Hash SHA-256 de cada captura en <code>manifiesto.csv</code></td><td>Integridad: un archivo alterado detiene el flujo. También es la base del linaje y del procesamiento incremental.</td></tr>
+    <tr><td>GitHub Actions en lugar de un servidor</td><td>Costo cero, historial público de cada corrida y datos versionados junto al código.</td></tr>
+    <tr><td>Fuentes en <code>config/fuentes.yml</code></td><td>Agregar o quitar una serie no exige tocar el código.</td></tr>
+    <tr><td>Reglas fiscales en <code>sistema_contable/config_reglas.json</code></td><td>Los topes y la UMA cambian cada año; se ajustan sin programar.</td></tr>
+    <tr><td>Sistema Contable local, no en la nube</td><td>Maneja e.firma y facturas de terceros: esos datos no salen de la computadora del contador.</td></tr>
+  </tbody>
+</table>
+<h2>Componentes de software</h2>
+<table>
+  <thead><tr><th style="width:28%">Módulo</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><code>src/extractor.py</code></td><td>Captura de Banxico e INEGI; guarda la respuesta cruda y la registra en el manifiesto.</td></tr>
+    <tr><td><code>src/extractor_geo.py</code></td><td>Captura del DENUE, OpenStreetMap (Overpass) y geoBoundaries.</td></tr>
+    <tr><td><code>src/capturas.py</code></td><td>Elige la captura más reciente que cumple el contrato de su fuente; si llega dañada usa la anterior y avisa.</td></tr>
+    <tr><td><code>src/plata.py</code>, <code>calidad.py</code>, <code>limpieza.py</code></td><td>Validación con Pandera, cuarentena, imputación de faltantes y detección de atípicos.</td></tr>
+    <tr><td><code>src/oro.py</code></td><td>Integración mensual, variables derivadas, normalización, discretización y contrato de Oro.</td></tr>
+    <tr><td><code>src/geo.py</code>, <code>denue.py</code></td><td>Unión espacial con GeoPandas, conteos por entidad y municipio, mapas.</td></tr>
+    <tr><td><code>src/linaje.py</code></td><td>Verifica hashes y rastrea cualquier mes de Oro hasta sus archivos de Bronce.</td></tr>
+    <tr><td><code>src/incremental.py</code></td><td>Huella por etapa (hashes de entrada + código): si nada cambió, reutiliza las salidas.</td></tr>
+    <tr><td><code>src/publicar.py</code></td><td>Genera <code>publicacion/</code> (CSV, Parquet, Data Package, hashes).</td></tr>
+    <tr><td><code>src/pipeline.py</code></td><td>Orquesta todo y aplica la puerta de calidad final.</td></tr>
+  </tbody>
+</table>
+
+<!-- 3 -->
+<h1><span class="n">3</span>Fuentes de datos, licencias y ética</h1>
+<table>
+  <thead><tr><th>Fuente</th><th>Qué aporta</th><th>Acceso</th><th>Licencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Banxico SIE</b></td><td>FIX (SF43718), INPC (SP1), TIIE 28 días (SF43783), UDIS (SP68257), desde 2010</td><td>API con token gratuito; 1 consulta por serie con pausa de 2 s</td><td>Uso libre citando la fuente</td></tr>
+    <tr><td><b>INEGI BIE</b></td><td>INPC del INEGI para contrastar</td><td>API con token; si falta, se omite con aviso</td><td>Términos de Libre Uso del INEGI</td></tr>
+    <tr><td><b>DENUE (INEGI)</b></td><td>Establecimientos SCIAN 541211 y 541219</td><td>Descarga masiva del sector 54, sin token, como máximo cada 90 días</td><td>Términos de Libre Uso del INEGI</td></tr>
+    <tr><td><b>OpenStreetMap</b></td><td>Bancos, oficinas del SAT, recaudadoras, despachos</td><td>Una consulta semanal a Overpass, reintentos de 30 a 240 s</td><td>ODbL 1.0</td></tr>
+    <tr><td><b>geoBoundaries</b></td><td>Polígonos de las 32 entidades</td><td>API pública</td><td>CC BY 3.0 IGO</td></tr>
+  </tbody>
+</table>
+<h2>Reglas de uso responsable</h2>
+<ul>
+  <li><b>robots.txt y términos revisados</b> para cada fuente (detalle en <code>docs/etica-datos.md</code>). Todas las peticiones se identifican con un User-Agent propio y esperan entre consultas.</li>
+  <li><b>Datos personales.</b> El DENUE trae nombre, teléfono, correo y domicilio de personas físicas. Sólo se leen las columnas de una lista blanca y lo publicado está agregado por municipio y entidad; dos pruebas automáticas lo verifican.</li>
+  <li><b>Atribución.</b> Cada mapa y cada tabla publicada citan sus fuentes; la forma de citar está en <code>publicacion/LICENCIA.md</code>.</li>
+  <li><b>Sesgos conocidos.</b> OSM cubre sólo el 0.52 % de los despachos que registra el DENUE (y ninguno en 16 entidades); por eso los despachos se cuentan con el DENUE y OSM se usa para lo que el DENUE no clasifica igual.</li>
+</ul>
+
+<!-- 4 -->
+<h1 class="salto"><span class="n">4</span>Capas de datos</h1>
+<h2>Bronce — <code>datos/bronce/</code></h2>
+<p>Cada captura se guarda tal como llegó en <code>datos/bronce/&lt;fuente&gt;/&lt;serie&gt;/&lt;AAAAMMDDTHHMMSSZ&gt;.json</code> (o <code>.zip</code> para el DENUE) y se agrega una fila a <code>manifiesto.csv</code> con fecha, fuente, serie, archivo, bytes y SHA-256. Al 4 de diciembre de 2026 hay 26 capturas. El <code>.gitattributes</code> impide que Git cambie los fines de línea para que el hash siga siendo válido en cualquier sistema.</p>
+<h2>Plata — <code>datos/plata/</code></h2>
+<table>
+  <thead><tr><th style="width:28%">Paso</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td>Validación (Pandera)</td><td>Tipos, fechas válidas, valores numéricos, rangos plausibles por serie y duplicados. Lo que no pasa va a <code>datos/cuarentena/cuarentena.csv</code> con su <code>motivo</code>.</td></tr>
+    <tr><td>Calendario y faltantes</td><td>Se completa el calendario de días hábiles; los faltantes (mecanismo MAR) se imputan por interpolación lineal, elegida por error mínimo, y quedan marcados en <code>imputado</code>.</td></tr>
+    <tr><td>Atípicos</td><td>IQR, Z robusto e Isolation Forest; se marcan (columnas <code>atipico_*</code>) pero no se eliminan.</td></tr>
+    <tr><td>Linaje</td><td>Cada registro lleva <code>archivo_bronce</code>, <code>sha256_bronce</code> y <code>fecha_ingesta</code>.</td></tr>
+  </tbody>
+</table>
+<h2>Oro — <code>datos/oro/</code></h2>
+<p><code>oro_mensual.csv</code> es la tabla lista para análisis: promedios mensuales, inflación anual, tasa real, versiones Min-Max y Z-Score, y variables discretizadas (<code>fix_nivel</code>, <code>tiie_nivel</code>, <code>inflacion_nivel</code>). El <b>contrato de Oro</b> revisa saltos mensuales e inflación plausible; el mes que no cumple no se publica y va a <code>oro_cuarentena.csv</code>. <code>linaje.csv</code> tiene una fila por mes y serie con los registros de Bronce que la formaron.</p>
+<pre>$ python src/linaje.py 2024-06
+Mes 2024-06: 71 registros crudos de Bronce
+inpc_general_mensual  &lt;-  datos/bronce/banxico_sie/inpc_general_mensual/20261201T042409Z.json  (ingesta 2026-12-01T04:24:09Z, 1 registros)
+tiie_28_dias_diaria   &lt;-  datos/bronce/banxico_sie/tiie_28_dias_diaria/20261201T042412Z.json   (ingesta 2026-12-01T04:24:12Z, 20 registros)
+...</pre>
+<h2>Geoespacial</h2>
+<p>Los establecimientos del DENUE y los elementos de OSM se convierten en puntos y se unen a los polígonos de entidades con <code>gpd.sjoin(..., predicate="within")</code>; los puntos costeros que quedan fuera del polígono simplificado se asignan a la entidad más cercana (≤ 5 km) y quedan marcados. La entidad que declara el DENUE coincide con la unión espacial en el 99.99 % de los casos.</p>
+<figure>
+  <img src="../E2/mapa_despachos_denue.png" alt="Mapas por entidad">
+  <figcaption><b>Figura 2.</b> Establecimientos de contabilidad del DENUE por entidad (izquierda) y cobertura de OpenStreetMap frente al DENUE (derecha). Se regenera en cada corrida si cambió la tabla.</figcaption>
+</figure>
+<h2>Publicación — <code>publicacion/</code></h2>
+<table>
+  <thead><tr><th>Archivo</th><th class="num">Filas</th><th>Licencia</th><th>Contenido</th></tr></thead>
+  <tbody>
+    <tr><td><code>observatorio_fiscal_mensual</code></td><td class="num">190</td><td>CC BY 4.0</td><td>FIX, TIIE, UDIS, INPC, inflación y tasa real por mes (ene-2011 a oct-2026), con linaje</td></tr>
+    <tr><td><code>despachos_contables_municipios</code></td><td class="num">992</td><td>CC BY 4.0</td><td>Establecimientos de contabilidad del DENUE por municipio</td></tr>
+    <tr><td><code>infraestructura_fiscal_entidades</code></td><td class="num">32</td><td>ODbL 1.0</td><td>DENUE, bancos, SAT y recaudadoras por entidad; cobertura de OSM</td></tr>
+  </tbody>
+</table>
+<p>Cada tabla está en CSV UTF-8 y Parquet. <code>datapackage.json</code> describe tipos, clave primaria, licencia y fuentes; <code>SHA256SUMS</code> permite verificar la descarga. La ficha completa (Datasheet for Datasets) está en <code>docs/E3/datasheet.md</code> y el diccionario en el Anexo A.</p>
+
+<!-- 5 -->
+<h1><span class="n">5</span>Automatización con GitHub Actions</h1>
+<p>El workflow <code>.github/workflows/captura.yml</code> corre cada lunes a las 14:00 UTC y también a mano desde la pestaña <i>Actions</i>. Una corrida típica tarda entre 1 y 4.5 minutos.</p>
+<ol class="pasos">
+  <li><b>Captura de series</b> — <code>python src/extractor.py</code> con los secretos <code>BANXICO_TOKEN</code> e <code>INEGI_TOKEN</code>.</li>
+  <li><b>Captura geoespacial</b> — <code>python src/extractor_geo.py</code>. Si falla, la corrida sigue con la captura anterior.</li>
+  <li><b>Verificación</b> — <code>python src/verificar_bronce.py</code> exige 36 meses o más.</li>
+  <li><b>Bronce → Plata → Oro → publicación</b> — <code>python src/pipeline.py</code> con la puerta de calidad.</li>
+  <li><b>Pruebas</b> — <code>python -m pytest -q tests</code>.</li>
+  <li><b>Guardar</b> — commit "captura bronce AAAA-MM-DD" con <code>datos/</code>, mapas y <code>publicacion/</code>.</li>
+</ol>
+<figure>
+  <img src="img/gh_actions.png" alt="Historial del workflow">
+  <figcaption><b>Figura 3.</b> Historial del workflow <code>captura-bronce</code>. La primera corrida (9-nov) falló al guardar: el push se rechazó porque el repositorio tenía commits más nuevos. Desde entonces todas terminan en verde.</figcaption>
+</figure>
+<figure>
+  <img src="img/gh_run.png" alt="Detalle de una corrida">
+  <figcaption><b>Figura 4.</b> Corrida programada del 30 de noviembre de 2026, 22:23 hora del centro (3 min 8 s, éxito). El aviso sobre Node.js 20 viene de las acciones de GitHub, no del proyecto.</figcaption>
+</figure>
+
+<!-- 6 -->
+<h1><span class="n">6</span>Instalación y puesta en marcha</h1>
+<h2>Requisitos</h2>
+<ul>
+  <li>Python 3.12 (el mismo que usa Actions) y Git.</li>
+  <li>Unos 600 MB libres para el entorno (pandas, GeoPandas, scikit-learn).</li>
+  <li>Token gratuito de Banxico (<span class="mono">banxico.org.mx/SieAPIRest/service/v1/token</span>); el del INEGI es opcional.</li>
+</ul>
+<h2>Pipeline de datos</h2>
+<pre>git clone https://github.com/ElPvP1x/ProyectoFinal.git
+cd ProyectoFinal
+python -m venv .venv
+.venv\Scripts\activate            # Linux o macOS: source .venv/bin/activate
+pip install -r requirements.txt pytest
+python -m pytest -q tests         # 28 pruebas, alrededor de 1 minuto</pre>
+<h2>Captura automática en un repositorio propio</h2>
+<ol class="pasos">
+  <li>Hacer <i>fork</i> del repositorio.</li>
+  <li>En <i>Settings → Secrets and variables → Actions</i>, crear <code>BANXICO_TOKEN</code> (obligatorio) e <code>INEGI_TOKEN</code> (opcional).</li>
+  <li>En <i>Settings → Actions → General</i>, dar permiso de escritura al workflow (lo necesita para guardar las capturas).</li>
+  <li>En <i>Actions</i>, abrir <b>captura-bronce</b> y pulsar <i>Run workflow</i>. Después corre solo cada lunes.</li>
+</ol>
+<h2>Sistema Contable</h2>
+<p>En Windows basta con doble clic en <code>sistema_contable/iniciar.bat</code>: crea su entorno, instala <code>sistema_contable/requirements.txt</code> y abre <span class="mono">http://127.0.0.1:5000</span>. A mano:</p>
+<pre>cd sistema_contable
+python -m venv .venv &amp;&amp; .venv\Scripts\activate
+pip install -r requirements.txt
+python app.py                     # sólo escucha en la propia computadora</pre>
+
+<!-- 7 -->
+<h1><span class="n">7</span>Operación del pipeline</h1>
+<h2>Revisión semanal (5 minutos)</h2>
+<ol class="pasos">
+  <li>En <i>Actions</i>, la corrida del lunes está en verde.</li>
+  <li>Existe el commit "captura bronce AAAA-MM-DD".</li>
+  <li>En el registro del paso <i>Bronce a Plata y Oro</i> no aparecen <code>AVISO captura descartada</code> ni <code>meses fuera del contrato de Oro</code>.</li>
+</ol>
+<h2>Comandos</h2>
+<table>
+  <thead><tr><th style="width:38%">Tarea</th><th>Comando</th></tr></thead>
+  <tbody>
+    <tr><td>Captura de series</td><td><code>BANXICO_TOKEN=... python src/extractor.py</code></td></tr>
+    <tr><td>Captura geoespacial (sin token)</td><td><code>python src/extractor_geo.py</code></td></tr>
+    <tr><td>Verificar Bronce</td><td><code>python src/verificar_bronce.py</code></td></tr>
+    <tr><td>Bronce → Plata → Oro → publicación</td><td><code>python src/pipeline.py</code></td></tr>
+    <tr><td>Recalcular aunque nada haya cambiado</td><td><code>FORZAR=1 python src/pipeline.py</code></td></tr>
+    <tr><td>Rastrear un mes hasta Bronce</td><td><code>python src/linaje.py 2024-06</code></td></tr>
+    <tr><td>Comparativa de rendimiento contra <code>e2</code></td><td><code>python bench/benchmark.py --datos .</code></td></tr>
+    <tr><td>Inyección de fallas</td><td><code>python bench/inyeccion_fallas.py --datos .</code></td></tr>
+  </tbody>
+</table>
+<h2>Códigos de salida de <code>pipeline.py</code></h2>
+<table>
+  <thead><tr><th class="num" style="width:12%">Código</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td><td>Todo bien.</td></tr>
+    <tr><td class="num">1</td><td>Puerta de calidad no superada: más de 5 % de Bronce en cuarentena o menos de 36 meses completos.</td></tr>
+    <tr><td class="num">2</td><td>Un archivo de Bronce no coincide con su hash: alguien lo modificó.</td></tr>
+  </tbody>
+</table>
+<h2>Guía de incidentes</h2>
+<table>
+  <thead><tr><th style="width:30%">Síntoma</th><th style="width:28%">Causa probable</th><th>Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td><code>Falta el secreto BANXICO_TOKEN</code></td><td>Secreto no configurado o vencido</td><td>Renovar el token en Banxico y actualizar el secreto.</td></tr>
+    <tr><td><code>ERROR SF43718 … serie vacia</code></td><td>Banxico cambió o retiró el ID</td><td>Buscar el ID vigente en el catálogo SIE y corregir <code>config/fuentes.yml</code>.</td></tr>
+    <tr><td><code>AVISO captura descartada</code></td><td>La fuente entregó un archivo dañado; se usó el anterior</td><td>Nada urgente; si se repite tres semanas, revisar la fuente.</td></tr>
+    <tr><td><code>AVISO geo: …</code></td><td>Falla de OSM, DENUE o geoBoundaries</td><td>Las series siguen; correr <code>extractor_geo.py</code> a mano más tarde.</td></tr>
+    <tr><td><code>meses fuera del contrato de Oro</code></td><td>Un valor integrado salta más de lo plausible</td><td>Revisar <code>oro_cuarentena.csv</code>; si el dato es correcto, ajustar el rango en <code>src/oro.py</code>.</td></tr>
+    <tr><td>Código 2, <code>DETENIDO por integridad</code></td><td>Se editó un archivo de Bronce</td><td>Restaurarlo con <code>git checkout -- datos/bronce/…</code>. Bronce no se edita nunca.</td></tr>
+    <tr><td>Código 1, <code>PUERTA DE CALIDAD NO SUPERADA</code></td><td>Captura masivamente inválida</td><td>Ver los motivos en <code>cuarentena.csv</code> antes de reintentar.</td></tr>
+    <tr><td>Falla el push del workflow</td><td>Commits manuales al mismo tiempo</td><td><code>git pull --rebase</code> y relanzar con <i>Run workflow</i>.</td></tr>
+  </tbody>
+</table>
+
+<!-- 8 -->
+<h1 class="salto"><span class="n">8</span>Manual del Sistema Contable</h1>
+<p>El Sistema Contable tiene dos pantallas: <b>Auditar facturas</b>, para revisar los archivos de un cliente, y <b>Clientes y SAT</b>, para guardar las e.firma y hacer el cierre del mes de todos los clientes. Los ejemplos de esta sección usan un lote sintético de agosto de 2026: 10 facturas recibidas y 3 emitidas.</p>
+<h2>8.1 Auditar facturas</h2>
+<figure>
+  <img src="img/sc_carga.png" alt="Carga de archivos">
+  <figcaption><b>Figura 5.</b> Se arrastran los archivos tal como salen del SAT: Excel del portal, XML sueltos o el <code>.zip</code> de la descarga masiva. El sistema reconoce qué es cada uno (Emitidas, Recibidas, Egresos, Pagos o Nóminas).</figcaption>
+</figure>
+<figure>
+  <img src="img/sc_resumen.png" alt="Resultado">
+  <figcaption><b>Figura 6.</b> Resultado: lo que hay que revisar, el giro probable del contribuyente y el resumen. De las 13 facturas, 6 suman y 7 quedan fuera, cada una con su motivo. Cada cifra se puede pulsar para ver de dónde sale.</figcaption>
+</figure>
+<figure>
+  <img src="img/sc_impuestos.png" alt="Impuestos">
+  <figcaption><b>Figura 7.</b> Impuestos del periodo y desglose por tasa de IVA (16 %, 0 %, exento, no objeto) leído del XML. El IVA acreditable sólo incluye lo que sí se deduce.</figcaption>
+</figure>
+<figure>
+  <img src="img/sc_por_archivo.png" alt="Por archivo">
+  <figcaption><b>Figura 8.</b> Resumen por archivo: cuánto suma y por qué queda fuera el resto (combustible en efectivo, nota de crédito, PPD sin pago, rechazos por reglas).</figcaption>
+</figure>
+<figure>
+  <img src="img/sc_no_suman.png" alt="Facturas que no suman">
+  <figcaption><b>Figura 9.</b> Pestaña <i>No suman</i>: cada factura rechazada con el motivo y su fundamento legal. Con <b>Descargar Excel depurado</b> se obtiene lo mismo en una hoja por archivo, más el resumen general, las notas de crédito, lo no sumado y el detalle completo.</figcaption>
+</figure>
+<h2>8.2 Reglas fiscales que aplica</h2>
+<table>
+  <thead><tr><th style="width:30%">Regla</th><th>Qué hace</th><th style="width:18%">Fundamento</th></tr></thead>
+  <tbody>
+    <tr><td>Cancelados</td><td>Se rechazan antes de todo; con la casilla <i>Revisar cancelaciones en el SAT</i> se consulta el estatus de cada UUID en línea.</td><td>—</td></tr>
+    <tr><td>Notas de crédito</td><td>Se informan pero no entran en la suma (o se restan, según la configuración).</td><td>LIVA 7</td></tr>
+    <tr><td>PPD sin pago</td><td>No suman hasta que llega su complemento de pago (REP); se unen por UUID.</td><td>LIVA 5-III</td></tr>
+    <tr><td>Efectivo ≥ $2,000</td><td>No deducible; el combustible en efectivo se rechaza sin importar el monto.</td><td>LISR 27-III</td></tr>
+    <tr><td>Conceptos no deducibles</td><td>Lista negra por palabra completa (spa, masaje, crucero…).</td><td>LISR 27-I (indispensable)</td></tr>
+    <tr><td>Inversiones (uso I01–I08)</td><td>No suman al gasto del mes; se deprecian y conservan su IVA acreditable.</td><td>LISR 34</td></tr>
+    <tr><td>Restaurantes</td><td>Sólo el 8.5 % con tarjeta; en efectivo, nada; bares nunca.</td><td>LISR 28-XX</td></tr>
+    <tr><td>Lista 69-B y RFC genérico</td><td>Rechaza proveedores definitivos y facturas a XAXX010101000 o con uso S01.</td><td>CFF 69-B, 29-A</td></tr>
+    <tr><td>Otro ejercicio y duplicados</td><td>Rechaza CFDI de otro año y repetidos por UUID dentro del mismo tipo de archivo.</td><td>LISR 27-XVIII</td></tr>
+  </tbody>
+</table>
+<p>Todos los parámetros (tope de efectivo, UMA, tasas, lista negra, ejercicio) están en <code>config_reglas.json</code>.</p>
+<h2>8.3 Clientes y SAT: bóveda de e.firma y cierre del mes</h2>
+<div class="dos">
+  <figure style="margin:0">
+    <img src="img/sc_contribuyentes.png" alt="Clientes y SAT">
+    <figcaption><b>Figura 10.</b> Pantalla <i>Clientes y SAT</i> con una bóveda de demostración y tres e.firma sintéticas.</figcaption>
+  </figure>
+  <div>
+    <h3>Bóveda de e.firma</h3>
+    <ul>
+      <li>Guarda el <code>.cer</code>, el <code>.key</code> y la contraseña de cada cliente en un solo archivo cifrado (AES-256-GCM, llave derivada con scrypt de la <b>frase maestra</b>).</li>
+      <li>La frase no se guarda: si se pierde, la bóveda no se recupera.</li>
+      <li>Al agregar una e.firma valida vigencia, RFC, contraseña y que el <code>.key</code> corresponda al <code>.cer</code>.</li>
+      <li>Se cierra sola tras 15 minutos sin uso y registra cada acceso en una bitácora.</li>
+    </ul>
+    <h3>Cierre del mes en un solo paso</h3>
+    <ol class="pasos">
+      <li>Abrir la bóveda con la frase maestra.</li>
+      <li>Elegir el mes y pulsar <b>Procesar el mes</b>.</li>
+      <li>Por cada cliente el sistema pide al SAT los recibidos, la Metadata y los emitidos, espera a que estén listos, descarga, audita y deja <code>cierres/&lt;mes&gt;/&lt;RFC&gt;_&lt;mes&gt;.xlsx</code>.</li>
+      <li>Al final se bajan todos los Excel en un ZIP. Si algo se interrumpe, al repetir con el mismo mes se reutilizan las solicitudes vigentes.</li>
+    </ol>
+  </div>
+</div>
+<h2>8.4 Validar contra el trabajo a mano</h2>
+<p>Antes de usarlo con un cliente real, <code>comparar_manual.py</code> compara factura por factura un mes ya cerrado contra el Excel que el contador hizo a mano y clasifica cada diferencia: error del sistema, regla nueva, error a mano o criterio. Las reglas nuevas se anotan en <code>plantillas/reglas_contadora.csv</code> y los tiempos en <code>plantillas/tiempos.csv</code>.</p>
+<pre>python comparar_manual.py --manual "trabajo\Agosto a mano.xlsx" --sistema "trabajo\Agosto depurado.xlsx"</pre>
+
+<!-- 9 -->
+<h1><span class="n">9</span>Calidad, pruebas y rendimiento</h1>
+<h2>Objetivos de calidad</h2>
+<table>
+  <thead><tr><th>Objetivo</th><th>Cómo se mide</th><th>Estado</th></tr></thead>
+  <tbody>
+    <tr><td>Cuarentena ≤ 5 % de Bronce</td><td><code>pipeline.py</code> falla si se supera</td><td class="ok">0 %</td></tr>
+    <tr><td>Nada se pierde en silencio</td><td>válidos + cuarentena = entrada</td><td class="ok">cumple</td></tr>
+    <tr><td>100 % de Oro con linaje</td><td><code>test_cada_registro_de_oro_es_rastreable</code></td><td class="ok">190/190 meses, 32/32 entidades</td></tr>
+    <tr><td>Cero datos personales publicados</td><td>pruebas de lista blanca y del Data Package</td><td class="ok">cumple</td></tr>
+    <tr><td>Concordancia geográfica ≥ 99 %</td><td>entidad del DENUE contra unión espacial</td><td class="ok">99.99 %</td></tr>
+    <tr><td>Pruebas al 100 %</td><td>cada corrida del workflow</td><td class="ok">28/28</td></tr>
+  </tbody>
+</table>
+<h2>Pruebas automáticas</h2>
+<p><b>Pipeline:</b> <code>tests/test_pipeline.py</code> (E1), <code>test_e2.py</code> y <code>test_e3.py</code>, 28 en total; corren en cada ejecución del workflow. <b>Sistema Contable:</b> 9 programas en <code>sistema_contable/pruebas/</code> con facturas y e.firma sintéticas y un SAT simulado (<code>python pruebas/prueba_app.py</code>, etc.). Última ejecución: 4 de diciembre de 2026, todas sin fallas.</p>
+<h2>Rendimiento y robustez (E3)</h2>
+<figure>
+  <img src="../E3/benchmark.png" alt="Benchmark">
+  <figcaption><b>Figura 11.</b> Tiempo y memoria por etapa antes (tag <code>e2</code>) y después (E3), mediana de 5 repeticiones.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Medida</th><th class="num">Antes (e2)</th><th class="num">Después</th><th class="num">Cambio</th></tr></thead>
+  <tbody>
+    <tr><td>Tiempo total con insumos sin cambios</td><td class="num">13.60 s</td><td class="num">7.13 s</td><td class="num">−47.6 %</td></tr>
+    <tr><td>Etapa geo con insumos sin cambios</td><td class="num">5.24 s</td><td class="num">0.47 s</td><td class="num">−91.0 %</td></tr>
+    <tr><td>Memoria pico del proceso</td><td class="num">404 MiB</td><td class="num">316 MiB</td><td class="num">−21.8 %</td></tr>
+    <tr><td>Memoria de la etapa geo</td><td class="num">175 MiB</td><td class="num">37 MiB</td><td class="num">−78.9 %</td></tr>
+    <tr><td>Fallas inyectadas que terminan mal</td><td class="num">9 de 12</td><td class="num">0 de 12</td><td class="num">—</td></tr>
+  </tbody>
+</table>
+
+<!-- 10 -->
+<h1><span class="n">10</span>Seguridad y privacidad</h1>
+<table>
+  <thead><tr><th style="width:30%">Riesgo</th><th>Control</th></tr></thead>
+  <tbody>
+    <tr><td>Fuga de e.firma</td><td>Bóveda cifrada local; frase maestra que no se guarda; cierre por inactividad; bitácora; ver una contraseña exige volver a escribir la frase.</td></tr>
+    <tr><td>Páginas ajenas que llamen a la app</td><td>Las rutas de bóveda, SAT y cierre sólo aceptan peticiones desde <code>localhost</code> con una cabecera propia (contra <i>DNS rebinding</i> y CSRF).</td></tr>
+    <tr><td>Datos de clientes en el repositorio</td><td>El <code>.gitignore</code> del Sistema Contable bloquea <code>*.cer</code>, <code>*.key</code>, <code>*.enc</code>, <code>boveda/</code>, <code>perfiles/</code>, <code>descargas/</code>, <code>cierres/</code> y <code>trabajo/</code>.</td></tr>
+    <tr><td>Tokens de las APIs</td><td>Sólo como secretos de GitHub o variables de entorno; el token del INEGI nunca se imprime.</td></tr>
+    <tr><td>Datos personales del DENUE</td><td>Lista blanca de columnas y publicación agregada; verificado por pruebas.</td></tr>
+    <tr><td>Respaldo de la bóveda</td><td>El archivo cifrado puede vivir en una carpeta sincronizada (<code>ruta_boveda</code>): el cifrado ocurre antes de sincronizar.</td></tr>
+  </tbody>
+</table>
+<div class="aviso">La e.firma tiene el mismo valor que la firma autógrafa del contribuyente. Se usa sólo con su <b>autorización por escrito</b>.</div>
+
+<!-- 11 -->
+<h1><span class="n">11</span>Mantenimiento y limitaciones</h1>
+<h2>Calendario</h2>
+<table>
+  <thead><tr><th style="width:28%">Cuándo</th><th>Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td>Cada semana</td><td>Revisión de la corrida de Actions (sección 7).</td></tr>
+    <tr><td>Mayo y noviembre</td><td>El INEGI publica un DENUE nuevo: confirmar que se descargue y que las columnas no cambiaron (en nov-2026 pasaron a mayúsculas).</td></tr>
+    <tr><td>Cada enero</td><td>Actualizar en <code>config_reglas.json</code> la UMA, los topes y el <code>ejercicio_fiscal</code>; revisar la lista 69-B.</td></tr>
+    <tr><td>Al cambiar el código de una etapa</td><td>Correr las pruebas; el procesamiento incremental recalcula solo porque la huella incluye el código.</td></tr>
+    <tr><td>Nueva versión del dataset</td><td>Subir la versión en <code>publicar.py</code> y crear un Release en GitHub.</td></tr>
+  </tbody>
+</table>
+<h2>Limitaciones conocidas</h2>
+<ul>
+  <li>La descarga masiva y el cierre del mes están probados contra un SAT simulado; falta probarlos con una e.firma real. El primer uso debe ser con un cliente pequeño y un mes.</li>
+  <li>El INPC del INEGI no se captura mientras no exista <code>INEGI_TOKEN</code>; el código ya lo soporta.</li>
+  <li>El benchmark corrió en Windows; falta repetirlo en Linux, donde corre producción.</li>
+  <li>En el Sistema Contable, el análisis por color de filas se desalinea si el Excel trae filas vacías intermedias, y los topes de viáticos aún no se aplican.</li>
+</ul>
+
+<!-- A -->
+<h1 class="salto"><span class="n">A</span>Anexo: diccionario de datos publicados</h1>
+<h2><code>observatorio_fiscal_mensual</code> (CC BY 4.0)</h2>
+<table>
+  <thead><tr><th style="width:26%">Columna</th><th style="width:10%">Tipo</th><th>Descripción</th></tr></thead>
+  <tbody>
+    <tr><td><code>mes</code></td><td>texto</td><td>Mes en formato AAAA-MM (clave primaria)</td></tr>
+    <tr><td><code>fix_prom</code>, <code>fix_cierre</code></td><td>número</td><td>Tipo de cambio FIX promedio y del último día hábil (pesos por dólar)</td></tr>
+    <tr><td><code>fix_std</code></td><td>número</td><td>Desviación estándar diaria del FIX en el mes</td></tr>
+    <tr><td><code>fix_var_mensual</code></td><td>número</td><td>Variación porcentual del FIX promedio contra el mes anterior</td></tr>
+    <tr><td><code>tiie_prom</code></td><td>número</td><td>TIIE a 28 días promedio del mes (%)</td></tr>
+    <tr><td><code>udis_prom</code></td><td>número</td><td>Valor promedio de la UDI (pesos)</td></tr>
+    <tr><td><code>inpc</code></td><td>número</td><td>INPC (base 2Q jul 2018 = 100)</td></tr>
+    <tr><td><code>inflacion_anual</code></td><td>número</td><td>Variación porcentual del INPC contra el mismo mes del año anterior</td></tr>
+    <tr><td><code>tasa_real</code></td><td>número</td><td>TIIE promedio menos inflación anual (puntos porcentuales)</td></tr>
+    <tr><td><code>dias_fix_imputados</code></td><td>entero</td><td>Días hábiles sin FIX completados por interpolación</td></tr>
+    <tr><td><code>fecha_ingesta</code>, <code>archivos_bronce</code></td><td>texto</td><td>Linaje: captura más reciente usada y archivos de Bronce que formaron el registro</td></tr>
+  </tbody>
+</table>
+<h2><code>despachos_contables_municipios</code> (CC BY 4.0)</h2>
+<table>
+  <thead><tr><th style="width:26%">Columna</th><th style="width:10%">Tipo</th><th>Descripción</th></tr></thead>
+  <tbody>
+    <tr><td><code>cve_geo</code></td><td>texto</td><td>Clave geoestadística del municipio, 5 dígitos (clave primaria)</td></tr>
+    <tr><td><code>cve_ent</code>, <code>entidad</code></td><td>texto</td><td>Clave (2 dígitos) y nombre de la entidad</td></tr>
+    <tr><td><code>cve_mun</code>, <code>municipio</code></td><td>texto</td><td>Clave (3 dígitos) y nombre del municipio</td></tr>
+    <tr><td><code>denue_contables</code></td><td>entero</td><td>Establecimientos de contabilidad en el DENUE</td></tr>
+    <tr><td><code>denue_contables_11_o_mas</code></td><td>entero</td><td>De ellos, con 11 o más personas ocupadas</td></tr>
+    <tr><td><code>fecha_ingesta</code>, <code>archivo_bronce</code></td><td>texto</td><td>Linaje: captura y zip del DENUE de origen</td></tr>
+  </tbody>
+</table>
+<h2><code>infraestructura_fiscal_entidades</code> (ODbL 1.0)</h2>
+<table>
+  <thead><tr><th style="width:26%">Columna</th><th style="width:10%">Tipo</th><th>Descripción</th></tr></thead>
+  <tbody>
+    <tr><td><code>clave_iso</code>, <code>entidad</code></td><td>texto</td><td>Clave ISO 3166-2 (clave primaria) y nombre</td></tr>
+    <tr><td><code>area_km2</code></td><td>número</td><td>Área en km² (EPSG:6372)</td></tr>
+    <tr><td><code>denue_contables</code>, <code>denue_contables_11_o_mas</code></td><td>entero</td><td>Establecimientos de contabilidad del DENUE, total y con 11 o más personas</td></tr>
+    <tr><td><code>denue_por_1000km2</code>, <code>pct_nacional_denue</code></td><td>número</td><td>Densidad y porcentaje nacional de despachos</td></tr>
+    <tr><td><code>despacho_contable</code>, <code>asesor_fiscal</code>, <code>oficina_sat</code>, <code>recaudacion_local</code>, <code>banco</code></td><td>entero</td><td>Conteos de OpenStreetMap por categoría</td></tr>
+    <tr><td><code>bancos_por_1000km2</code></td><td>número</td><td>Sucursales bancarias por 1,000 km²</td></tr>
+    <tr><td><code>cobertura_osm_pct</code></td><td>número</td><td>Despachos y asesores de OSM como porcentaje de los del DENUE</td></tr>
+    <tr><td><code>fecha_ingesta</code></td><td>texto</td><td>Fecha UTC de la captura más reciente usada</td></tr>
+  </tbody>
+</table>
+
+<!-- B -->
+<h1><span class="n">B</span>Anexo: estructura del repositorio</h1>
+<table>
+  <thead><tr><th style="width:38%">Ruta</th><th>Contenido</th></tr></thead>
+  <tbody>
+    <tr><td><code>.github/workflows/captura.yml</code></td><td>Captura y procesamiento semanal</td></tr>
+    <tr><td><code>config/fuentes.yml</code></td><td>Fuentes, series y filtros</td></tr>
+    <tr><td><code>src/</code></td><td>Extractores y etapas del pipeline (sección 2)</td></tr>
+    <tr><td><code>datos/bronce/</code>, <code>plata/</code>, <code>oro/</code>, <code>cuarentena/</code></td><td>Capas de datos</td></tr>
+    <tr><td><code>publicacion/</code></td><td>Dataset abierto, licencias, <code>datapackage.json</code>, <code>SHA256SUMS</code></td></tr>
+    <tr><td><code>bench/</code></td><td>Benchmark e inyección de fallas</td></tr>
+    <tr><td><code>tests/</code></td><td>28 pruebas del pipeline</td></tr>
+    <tr><td><code>sistema_contable/</code></td><td>Auditor de CFDI, bóveda, descarga del SAT, cierre mensual y sus pruebas</td></tr>
+    <tr><td><code>calidad/</code></td><td>Registros PSP de tiempo y defectos por integrante</td></tr>
+    <tr><td><code>docs/E0</code> … <code>docs/E4</code></td><td>Propuesta, fichas de entrega, cuaderno de limpieza, mapas, datasheet, benchmark y esta documentación</td></tr>
+    <tr><td><code>docs/relatoria-E*.md</code>, <code>docs/etica-datos.md</code></td><td>Relatorías de etapa y declaración de ética</td></tr>
+    <tr><td><code>docs/reporte-final.pdf</code></td><td>Reporte técnico ejecutivo: resultados, modelo de negocio y relatoría final</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>
