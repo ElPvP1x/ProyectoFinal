@@ -92,7 +92,7 @@
   },
   "linaje": {
     "archivo": "datos/oro/linaje.csv",
-    "filas": 813,
+    "filas": 814,
     "meses_sin_linaje": 0
   },
   "cortes_fix_terciles": [
