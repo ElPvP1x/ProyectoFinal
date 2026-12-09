@@ -1,0 +1,5 @@
+,Value,Num DF,Den DF,F Value,Pr > F
+Wilks' lambda,0.8328,18.0,577.4844,2.1442,0.004
+Pillai's trace,0.1759,18.0,618.0,2.1379,0.0041
+Hotelling-Lawley trace,0.1906,18.0,402.0392,2.1493,0.0043
+Roy's greatest root,0.1084,6.0,206.0,3.7201,0.0016

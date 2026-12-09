@@ -1,0 +1,13 @@
+{
+  "configuracion": {
+    "motor": "pyarrow",
+    "columnas": "lista_blanca",
+    "origen": "csv",
+    "tipos": "texto"
+  },
+  "prediccion_seg": 0.1257,
+  "pi95": [
+    0.1171,
+    0.135
+  ]
+}

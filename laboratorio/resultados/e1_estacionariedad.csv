@@ -1,0 +1,4 @@
+serie,ADF estadístico,ADF p,rezagos,KPSS estadístico,KPSS p
+FIX en nivel,-1.945,0.3114,2,1.255,0.01
+FIX diferenciado (d=1),-9.895,0.0,1,0.152,0.1
+log FIX diferenciado,-9.543,0.0,1,0.186,0.1

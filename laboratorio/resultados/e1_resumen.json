@@ -1,0 +1,12 @@
+{
+  "modelo": "ARIMA(0,1,1) sobre log FIX",
+  "theta_ma1": 0.2826,
+  "aic": -818.01,
+  "periodos": 190,
+  "ultimo_mes": "2026-10",
+  "ultimo_valor": 18.434,
+  "mape_movil_h6": 6.101,
+  "mape_movil_h1": 1.895,
+  "ljung_box_p12": 0.9817,
+  "frase_cliente": "Lo más probable es que el dólar promedie alrededor de 18.75 pesos en 2026-11. Con 95 % de confianza estará entre 17.77 y 19.79. A seis meses (2027-04) la incertidumbre crece: entre 15.92 y 22.09. El modelo no predice choques (elecciones, crisis); si ocurre uno, el tipo de cambio puede salir del rango."
+}

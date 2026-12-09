@@ -1,0 +1,7 @@
+variable,F de Welch,p,η² parcial,significativa (Bonferroni)
+log_despachos,2.2481,0.087,0.0334,False
+pct_11_mas,2.6352,0.0534,0.0318,False
+personal_medio,3.6785,0.0143,0.0401,False
+pct_altas_2024,0.1182,0.9492,0.0017,False
+log_dispersion,5.5911,0.0013,0.0516,True
+pct_mismo_punto,0.9967,0.3974,0.0155,False

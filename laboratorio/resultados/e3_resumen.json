@@ -1,0 +1,17 @@
+{
+  "municipios": 213,
+  "despachos_cubiertos": 13856,
+  "varianza_cp1_cp2_pct": 66.2,
+  "nombres_componentes": {
+    "CP1": "Tamaño y profesionalización",
+    "CP2": "Dispersión territorial",
+    "CP3": "Renovación del mercado"
+  },
+  "pillai": 0.1759,
+  "pillai_p": 0.0041,
+  "wilks": 0.8328,
+  "wilks_p": 0.004,
+  "p_permutaciones": 0.0023995200959808036,
+  "henze_zirkler_p": 3.3776919516128903e-163,
+  "box_m_p": 2.622296225162792e-24
+}
