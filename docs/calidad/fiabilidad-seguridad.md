@@ -60,7 +60,7 @@ Se aplica la tríada confidencialidad, integridad y disponibilidad.
 
 | Control | Qué se hizo | Resultado | Evidencia |
 |---|---|---|---|
-| **Secretos en el historial** | gitleaks revisa todo el historial (`fetch-depth: 0`) en cada push | Se verifica en la primera corrida del CI | `.github/workflows/ci.yml` |
+| **Secretos en el historial** | gitleaks revisa todo el historial (`fetch-depth: 0`) en cada push | 0 secretos en todo el historial | `.github/workflows/ci.yml`, corrida 48404038667 del CI, 9-dic-2026 |
 | **Vulnerabilidades de dependencias** | `pip-audit` sobre `requirements.txt` y `sistema_contable/requirements.txt` | 0 vulnerabilidades en 97 dependencias | Corrida local del 9-dic-2026; repetida en cada push |
 | **Tokens con el mínimo permiso** | `BANXICO_TOKEN` e `INEGI_TOKEN` solo como secretos de Actions. El token del INEGI va en la URL por diseño de su API, y el extractor nunca imprime la URL ni el mensaje completo del error | Prueba automática de que el token no aparece en la salida | `tests/test_extractor.py::test_inegi_no_imprime_el_token` |
 | **Permisos de los workflows** | `ci.yml`: `contents: read`. `captura.yml`: `contents: write` (guardar capturas) y `actions: read` (bitácora) | Mínimo necesario para cada flujo | Workflows |

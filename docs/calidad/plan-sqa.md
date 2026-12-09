@@ -60,7 +60,7 @@ La calidad no es un rol aparte. El Quality Lead no corrige: reporta, y el autor 
 | Cobertura de pruebas de `src/` | ≥ 60 % | 77 % | CI |
 | Errores del linter | 0 | 0 | CI |
 | Vulnerabilidades en dependencias | 0 | 0 | pip-audit |
-| Secretos en el historial | 0 | se mide en el CI | gitleaks |
+| Secretos en el historial | 0 | 0 | gitleaks (corrida 48404038667 del CI, 9-dic-2026) |
 | Registros en cuarentena | ≤ 5 % | 0 % | `datos/plata/reporte.json` |
 | Completitud de oro | ≥ 95 % | 100 % | `calidad/evaluacion.json` |
 | Densidad de defectos | ≤ 1 por 100 líneas | 1.33 | `calidad/metricas.json` |

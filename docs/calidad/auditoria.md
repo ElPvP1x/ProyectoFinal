@@ -50,7 +50,7 @@ Se aplicó el protocolo anterior al propio observatorio el 9 de diciembre de 202
 |---|---|---|---|
 | AI-01 | Cron diario; la fuente geoespacial pesada solo corre los lunes | `.github/workflows/captura.yml` | ✅ Cerrado (la bitácora diaria acumula evidencia desde el 10-dic) |
 | AI-02 | `tests/test_integracion.py` y `tests/test_extractor.py` (13 pruebas nuevas) | Cobertura 77 % | ✅ Cerrado |
-| AI-03 | `.github/workflows/ci.yml`: ruff, pytest con cobertura ≥ 60 %, puerta de datos, pip-audit, gitleaks y respaldo semanal | Workflow | ✅ Cerrado (pendiente la primera corrida verde) |
+| AI-03 | `.github/workflows/ci.yml`: ruff, pytest con cobertura ≥ 60 %, puerta de datos, pip-audit, gitleaks y respaldo semanal | Workflow | ✅ Cerrado (primera corrida verde: 48404038667) |
 | AI-04 | `tablero/app.py` (6 pestañas) | Tablero local | ✅ Cerrado |
 | AI-05 | — | — | ⏳ Abierto: requiere crear la cuenta del servicio de hospedaje |
 | AI-06 | — | — | ⏳ Abierto |

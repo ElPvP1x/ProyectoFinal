@@ -16,7 +16,7 @@ En esta etapa se midió todo con scripts del propio repositorio:
 
 También se agregó integración continua con linter, cobertura, pip-audit y gitleaks.
 
-**Resultado:** el observatorio cumple 5 de los 6 criterios del Sello TDL con evidencia. El sexto (0 secretos) queda listo y se confirma en la primera corrida del CI. Los hallazgos abiertos son de proceso, no de las cifras:
+**Resultado:** el observatorio cumple los 6 criterios del Sello TDL con evidencia. Los hallazgos abiertos son de proceso, no de las cifras:
 
 - no hay registros PSP de un integrante,
 - no hubo auditoría cruzada,
@@ -41,7 +41,7 @@ También se agregó integración continua con linter, cobertura, pip-audit y git
 | Disponibilidad de la captura, últimos 14 días | ≥ 95 % | 100 % (3 de 3 intentos); 99.99 % en todo el periodo | `calidad/metricas.json`, `calidad/bitacora_capturas.csv` | ✅ |
 | Completitud de la capa oro | ≥ 95 % | 100 % en los tres recursos publicados | `calidad/evaluacion.json` | ✅ |
 | Cobertura de pruebas | ≥ 60 % | 77 % de `src/` (41 pruebas) | CI, paso de pytest | ✅ |
-| Secretos en el repositorio | 0 | gitleaks sobre el historial completo en cada push | `.github/workflows/ci.yml` | ⏳ Primera corrida |
+| Secretos en el repositorio | 0 | 0 (gitleaks sobre el historial completo) | `.github/workflows/ci.yml`, corrida 48404038667 del CI, 9-dic-2026 | ✅ |
 | Hallazgos críticos abiertos | 0 | 0 (7 mayores y 5 menores; 4 mayores cerrados) | [auditoria.md](auditoria.md) | ✅ |
 | Reproducibilidad | Oro recalculado desde bronce = publicado | Igual | `tests/test_integracion.py::test_oro_es_reproducible` | ✅ |
 

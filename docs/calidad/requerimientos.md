@@ -31,7 +31,7 @@ La columna *Estado* es el resultado de la última verificación, del 9 de diciem
 |---|---|---|---|---|
 | RNF-01 | Disponibilidad de la captura ≥ 95 % en los últimos 14 días, con A = MTBF / (MTBF + MTTR) | Fiabilidad | `calidad/medir.py` → 100 % (3 de 3 intentos exitosos) | ✅ Cumple |
 | RNF-02 | Cuarentena ≤ 5 % de los registros de bronce por corrida | Fiabilidad / exactitud de datos | `src/pipeline.py` (`MAX_PCT_CUARENTENA`); `datos/plata/reporte.json` → 0 % | ✅ Cumple |
-| RNF-03 | Cero secretos en el historial del repositorio | Seguridad | gitleaks en `.github/workflows/ci.yml` sobre todo el historial | ⏳ Se verifica en la primera corrida del CI |
+| RNF-03 | Cero secretos en el historial del repositorio | Seguridad | gitleaks en `.github/workflows/ci.yml` sobre todo el historial | ✅ Cumple: 0 secretos (corrida 48404038667 del CI, 9-dic-2026) |
 | RNF-04 | Cero vulnerabilidades conocidas en las dependencias | Seguridad | `pip-audit -r requirements.txt -r sistema_contable/requirements.txt` → 0 de 97 | ✅ Cumple |
 | RNF-05 | Ninguna columna con datos personales (nombre, razón social, teléfono, correo, sitio web, domicilio) pasa de bronce | Seguridad / LFPDPPP | `tests/test_integracion.py::test_geo_sin_datos_personales`; `calidad/evaluar.py` → `columnas_personales` vacío | ✅ Cumple |
 | RNF-06 | Cobertura de pruebas automáticas de `src/` ≥ 60 % | Mantenibilidad | `pytest --cov=src --cov-fail-under=60` → 77 % | ✅ Cumple |
@@ -49,4 +49,4 @@ La columna *Estado* es el resultado de la última verificación, del 9 de diciem
 | "La captura debe funcionar siempre" | Imposible de cumplir; no tiene ventana | RNF-01: 95 % en 14 días, con fórmula |
 | "Proteger la privacidad" | No dice qué columnas | RNF-05, con la lista de columnas prohibidas |
 
-**Resultado:** 17 de 19 requerimientos se cumplen y están verificados. RF-03 se corrigió hoy y su evidencia se acumulará en la bitácora diaria. RNF-03 depende de la primera corrida de gitleaks en el CI.
+**Resultado:** 18 de 19 requerimientos se cumplen y están verificados. RF-03 se corrigió hoy y su evidencia se acumulará en la bitácora diaria.

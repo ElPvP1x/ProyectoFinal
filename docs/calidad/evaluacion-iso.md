@@ -32,7 +32,7 @@ Los valores salen de `calidad/medir.py`, `calidad/evaluar.py`, el CI y el experi
 | **Seguridad** | Confidencialidad | Columnas personales fuera de bronce | 0 | 0 | A |
 | | Integridad | Archivos de bronce con hash verificado | 100 % | 100 % | A |
 | | Responsabilidad | Filas de oro rastreables hasta su archivo de bronce | 100 % | 100 % | A |
-| | Resistencia | Vulnerabilidades en dependencias / secretos en el historial | 0 / 0 | 0 / se verifica en el CI | B |
+| | Resistencia | Vulnerabilidades en dependencias / secretos en el historial | 0 / 0 | 0 / 0 | A |
 | **Mantenibilidad** | Modularidad | Complejidad ciclomática media por función en `src/` | ≤ 5 | 4.18 (72 funciones) | A |
 | | Analizabilidad | % de funciones con complejidad ≤ 10 | ≥ 90 % | 95.8 % (máx. 13 en `pipeline.main`) | B |
 | | Capacidad de prueba | Cobertura de pruebas de `src/` | ≥ 60 % | 77 % (41 pruebas) | A |
