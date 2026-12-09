@@ -9,7 +9,11 @@ de Python y esa semana no se generaba nada. Ahora:
 - Si el hash no coincide con el manifiesto, NO hay respaldo: el archivo se alteró después
   de capturarse y el pipeline se detiene (linaje.ErrorIntegridad).
 """
-import json, pathlib, sys, zipfile
+import json
+import pathlib
+import sys
+import zipfile
+
 import linaje
 
 

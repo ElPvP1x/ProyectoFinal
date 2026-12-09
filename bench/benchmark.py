@@ -12,7 +12,16 @@ Uso:
 
 Resultados: docs/E3/benchmark_corridas.csv, docs/E3/benchmark_resumen.csv, docs/E3/benchmark.png
 """
-import argparse, io, json, pathlib, platform, shutil, statistics, subprocess, sys, tarfile, tempfile
+import argparse
+import io
+import json
+import pathlib
+import platform
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "docs" / "E3"

@@ -1,6 +1,10 @@
 """Flujo completo Bronce -> Plata -> Oro con puerta de calidad. Falla (exit 1) si la calidad no alcanza."""
 import sys
-import plata, oro, geo, publicar
+
+import geo
+import oro
+import plata
+import publicar
 from capturas import ErrorContrato
 
 MAX_PCT_CUARENTENA = 5.0   # objetivo de calidad: no mas de 5 % de registros a cuarentena

@@ -1,9 +1,13 @@
 """Bronce -> Plata: lee la captura mas reciente de cada serie, pasa la puerta de calidad,
 manda lo invalido a cuarentena y limpia lo valido (faltantes, atipicos)."""
-import json, pathlib
+import json
+import pathlib
+
 import numpy as np
 import pandas as pd
-import calidad, limpieza
+
+import calidad
+import limpieza
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 CALENDARIO = {  # frecuencia esperada de cada serie
@@ -101,7 +105,8 @@ def ejecutar(raiz=RAIZ, hoy=None) -> dict:
     dia = str((hoy or pd.Timestamp.today()).date())
     h = incremental.huella([f["sha256_bronce"] for f, _, _ in elegidas] + [dia],
                            ["plata.py", "limpieza.py", "calidad.py", "capturas.py"])
-    salidas = [raiz / "datos" / "plata" / f"{f['serie']}.csv" for f, _, _ in elegidas] +               [raiz / "datos" / "plata" / "reporte.json", raiz / "datos" / "cuarentena" / "cuarentena.csv"]
+    salidas = [raiz / "datos" / "plata" / f"{f['serie']}.csv" for f, _, _ in elegidas]
+    salidas += [raiz / "datos" / "plata" / "reporte.json", raiz / "datos" / "cuarentena" / "cuarentena.csv"]
     if incremental.vigente(raiz, "plata", h, salidas):
         rep = json.loads((raiz / "datos" / "plata" / "reporte.json").read_text(encoding="utf-8"))
         return rep | {"reutilizado": True}

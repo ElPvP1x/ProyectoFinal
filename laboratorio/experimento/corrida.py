@@ -13,7 +13,12 @@ Imprime una línea JSON: segundos, memoria pico (MB), filas de contabilidad y hu
 del resultado. La huella sirve para medir la tasa de error: toda configuración correcta debe
 producir exactamente las mismas filas de contabilidad.
 """
-import hashlib, io, json, pathlib, sys, time, zipfile
+import hashlib
+import io
+import json
+import sys
+import time
+import zipfile
 
 import pandas as pd
 import psutil

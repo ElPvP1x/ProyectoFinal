@@ -5,7 +5,12 @@ Uso: python bench/_correr.py <raiz> [--memoria]
   con --memoria: pico de memoria asignada por Python en cada etapa (tracemalloc; más lento)
 Imprime una línea JSON.
 """
-import json, os, pathlib, sys, time, tracemalloc
+import json
+import os
+import pathlib
+import sys
+import time
+import tracemalloc
 
 raiz = pathlib.Path(sys.argv[1]).resolve()
 memoria = "--memoria" in sys.argv
@@ -14,7 +19,10 @@ os.chdir(raiz)
 
 res = {}
 t = time.perf_counter()
-import plata, oro, geo  # noqa: E402
+import geo
+import oro
+import plata  # noqa: E402
+
 res["importar"] = {"s": time.perf_counter() - t}
 
 for nombre, f in [("plata", lambda: plata.ejecutar(raiz)),
@@ -30,6 +38,7 @@ for nombre, f in [("plata", lambda: plata.ejecutar(raiz)),
         tracemalloc.stop()
 
 import psutil  # noqa: E402
+
 mi = psutil.Process().memory_info()
 res["rss_pico_mib"] = getattr(mi, "peak_wset", None) or mi.rss
 if sys.platform != "win32":

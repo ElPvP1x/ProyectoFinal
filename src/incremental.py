@@ -11,7 +11,10 @@ exactamente el mismo resultado.
 El estado vive en datos/estado_incremental.json, que se versiona junto con las salidas.
 Para forzar el recálculo: variable de entorno FORZAR=1.
 """
-import hashlib, json, os, pathlib
+import hashlib
+import json
+import os
+import pathlib
 
 SRC = pathlib.Path(__file__).resolve().parent
 

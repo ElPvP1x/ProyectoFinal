@@ -1,0 +1,131 @@
+{
+  "iso25012": {
+    "recursos": {
+      "observatorio_fiscal_mensual": {
+        "filas": 190,
+        "columnas": 13,
+        "completitud_pct": 100.0,
+        "exactitud_sintactica_pct": 100.0,
+        "unicidad_llave_pct": 100.0,
+        "trazabilidad_pct": 100.0,
+        "comprensibilidad_pct": 100.0,
+        "integridad_archivo": true,
+        "columnas_personales": [],
+        "dias_desde_captura": 1
+      },
+      "despachos_contables_municipios": {
+        "filas": 992,
+        "columnas": 9,
+        "completitud_pct": 100.0,
+        "exactitud_sintactica_pct": 100.0,
+        "unicidad_llave_pct": 100.0,
+        "trazabilidad_pct": 100.0,
+        "comprensibilidad_pct": 100.0,
+        "integridad_archivo": true,
+        "columnas_personales": [],
+        "dias_desde_captura": 9
+      },
+      "infraestructura_fiscal_entidades": {
+        "filas": 32,
+        "columnas": 15,
+        "completitud_pct": 100.0,
+        "exactitud_sintactica_pct": 100.0,
+        "unicidad_llave_pct": 100.0,
+        "trazabilidad_pct": 100.0,
+        "comprensibilidad_pct": 100.0,
+        "integridad_archivo": true,
+        "columnas_personales": [],
+        "dias_desde_captura": 1
+      }
+    },
+    "observatorio_fiscal_mensual": {
+      "exactitud_semantica_inflacion_pct": 100.0,
+      "max_dif_inflacion_pp": 0.0,
+      "consistencia_tasa_real_pct": 100.0,
+      "consistencia_fix_con_plata_pct": 100.0,
+      "max_dif_fix": 1e-06,
+      "efecto_imputacion_max_mxn": 0.038,
+      "meses_afectados_por_imputacion": 109,
+      "dias_fix_imputados": 148,
+      "ultimo_mes_publicado": "2026-10",
+      "rezago_dias_ultimo_mes": 38,
+      "credibilidad_fuente_oficial_pct": 100.0,
+      "archivos_bronce_en_manifiesto_pct": 100.0
+    },
+    "eficiencia_kb": {
+      "despachos_contables_municipios.csv": 121.5,
+      "despachos_contables_municipios.parquet": 26.8,
+      "infraestructura_fiscal_entidades.csv": 3.4,
+      "infraestructura_fiscal_entidades.parquet": 11.9,
+      "observatorio_fiscal_mensual.csv": 72.4,
+      "observatorio_fiscal_mensual.parquet": 25.2
+    },
+    "formatos_abiertos": [
+      "",
+      ".csv",
+      ".json",
+      ".md",
+      ".parquet"
+    ]
+  },
+  "complejidad": {
+    "funciones": 72,
+    "cc_media": 4.18,
+    "cc_max": 13,
+    "funcion_cc_max": "pipeline.main",
+    "pct_cc_menor_o_igual_10": 95.8
+  },
+  "psp": {
+    "cristopher": {
+      "registros_tiempo": 0,
+      "registros_defectos": 0
+    },
+    "yerik": {
+      "registros_tiempo": 16,
+      "registros_defectos": 18,
+      "minutos_por_entrega": {
+        "E2": 335,
+        "E3": 55
+      },
+      "defectos_por_entrega": {
+        "E2": 11,
+        "E3": 7
+      },
+      "minutos_por_fase": {
+        "Codificacion": 197,
+        "Diseno": 27,
+        "Planeacion": 40,
+        "Postmortem": 58,
+        "Pruebas": 68
+      },
+      "defectos_inyectados_por_fase": {
+        "Codificacion": 8,
+        "Diseno": 9,
+        "Planeacion": 1
+      },
+      "defectos_eliminados_por_fase": {
+        "Compilacion": 1,
+        "Pruebas": 8,
+        "Revision": 9
+      },
+      "defectos_por_tipo": {
+        "Configuracion": 1,
+        "Datos": 3,
+        "Entorno": 1,
+        "Funcion": 3,
+        "Interfaz": 2,
+        "Logica": 2,
+        "Medicion": 2,
+        "Presentacion": 2,
+        "Sintaxis": 2
+      },
+      "minutos_correccion_total": 202,
+      "minutos_correccion_medio": 11.2,
+      "defectos_por_hora_revision": null,
+      "pct_eliminados_antes_de_pruebas": 50.0,
+      "eliminados_en_pruebas": 8,
+      "tiene_estimaciones": false
+    }
+  },
+  "pruebas": 41
+}

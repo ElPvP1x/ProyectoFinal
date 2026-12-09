@@ -17,7 +17,19 @@ mayo de 2026, para que "antes" (tag e2) tenga una corrida limpia con qué compar
 Uso: python bench/inyeccion_fallas.py --datos <raiz con datos/bronce y una captura del DENUE>
 Resultado: docs/E3/inyeccion_fallas.csv
 """
-import argparse, io, json, pathlib, re, shutil, subprocess, sys, tarfile, tempfile, zipfile, hashlib
+import argparse
+import hashlib
+import io
+import json
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import zipfile
+
 import pandas as pd
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]

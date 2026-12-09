@@ -1,0 +1,40 @@
+# Integración continua (puerta de calidad 2): un cambio que rompe algo no entra.
+# En cada push y pull request: linter, pruebas con cobertura mínima, puerta de datos,
+# vulnerabilidades de dependencias y secretos en todo el historial. Cada lunes, además,
+# respalda Bronce y prueba la restauración.
+name: integracion-continua
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 15 * * 1"
+  workflow_dispatch: {}
+permissions:
+  contents: read          # mínimo necesario: este flujo sólo lee el repositorio
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}            # gitleaks revisa el historial completo
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt pytest pytest-cov ruff pip-audit
+      - name: Linter (estándar de código, ruff.toml)
+        run: ruff check src tests tablero laboratorio/experimento bench calidad
+      - name: Pruebas con cobertura mínima de 60 %
+        run: python -m pytest -q tests --cov=src --cov-report=term --cov-fail-under=60
+      - name: Puerta de datos (serie histórica y contrato de Bronce)
+        run: python src/verificar_bronce.py
+      - name: Vulnerabilidades de dependencias
+        run: pip-audit -r requirements.txt -r sistema_contable/requirements.txt
+      - name: Secretos expuestos en el historial
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Respaldo de Bronce y prueba de restauración
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: mkdir -p respaldo && python calidad/respaldo.py --destino respaldo
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        with: {name: respaldo-bronce, path: respaldo/*.tar.gz, retention-days: 90}

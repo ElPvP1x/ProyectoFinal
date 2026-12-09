@@ -9,10 +9,17 @@ Oro     datos/oro/geo_entidades.csv    conteos y densidad por entidad + linaje
 Privacidad: de OSM sólo se conservan id, tipo, categoría y coordenadas. Nombres, teléfonos,
 correos y direcciones se descartan al leer Bronce, y el producto final está agregado por entidad.
 """
-import json, pathlib, re
+import json
+import pathlib
+import re
+
 import geopandas as gpd
 import pandas as pd
-import capturas, denue, incremental, linaje
+
+import capturas
+import denue
+import incremental
+import linaje
 from capturas import ErrorContrato
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
@@ -218,7 +225,8 @@ def _denue(raiz, entidades, ent, lin_e, dp, do, dq, con_mapa) -> dict:
         if not listo:
             denue.mapa(ent, ruta, lin_d["fecha_ingesta"])
             incremental.guardar(raiz, "mapa_denue", h)
-    return {"capturado": True, "reutilizado": reutilizado, "capturas_descartadas": descartadas, "registros": int(len(validos) + len(cuarentena)), "validos": int(len(validos)),
+    return {"capturado": True, "reutilizado": reutilizado, "capturas_descartadas": descartadas,
+            "registros": int(len(validos) + len(cuarentena)), "validos": int(len(validos)),
             "cuarentena": int(len(cuarentena)),
             "por_clase": pts["clase"].value_counts().to_dict(),
             "de_11_o_mas_personas": int(pts["de_11_o_mas"].sum()),

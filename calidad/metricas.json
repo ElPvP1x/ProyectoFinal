@@ -1,0 +1,41 @@
+{
+  "generado": "2026-12-09T18:24:00+00:00",
+  "total": {
+    "desde": "2026-11-09T23:00:26+00:00",
+    "hasta": "2026-12-09T18:24:00.018580+00:00",
+    "intentos": 9,
+    "exitosos": 7,
+    "fallas": 2,
+    "tasa_exito_pct": 77.78,
+    "mtbf_horas": 357.65,
+    "mttr_horas": 0.044,
+    "disponibilidad_pct": 99.988,
+    "horas_observadas": 715.4
+  },
+  "ultimos_14_dias": {
+    "desde": "2026-11-25T18:24:00.018580+00:00",
+    "hasta": "2026-12-09T18:24:00.018580+00:00",
+    "intentos": 3,
+    "exitosos": 3,
+    "fallas": 0,
+    "tasa_exito_pct": 100.0,
+    "mtbf_horas": null,
+    "mttr_horas": 0.0,
+    "disponibilidad_pct": 100.0,
+    "horas_observadas": 336.0
+  },
+  "objetivos_e0": {
+    "obj1_ultimas_4_programadas_exitosas_pct": 100.0,
+    "obj2_archivos_bronce": 31,
+    "obj2_en_manifiesto": 31,
+    "obj2_hash_coincide": 31,
+    "obj2_pct": 100.0,
+    "obj3_lineas_codigo_src": 1353,
+    "obj3_defectos": {
+      "cristopher": 0,
+      "yerik": 18
+    },
+    "obj3_defectos_por_100_lineas": 1.33,
+    "obj3_cumple": false
+  }
+}

@@ -1,0 +1,14 @@
+# Estándar de código del observatorio (plan SQA, sección 4). Lo revisa la integración continua en cada push.
+line-length = 140
+target-version = "py312"
+extend-exclude = ["sistema_contable", "docs", ".venv*"]
+
+[lint]
+# E/W pycodestyle, F pyflakes (errores reales), B bugbear (trampas comunes), I imports ordenados
+select = ["E", "W", "F", "B", "I"]
+ignore = ["E401", "E701", "E702", "E731", "E741", "B905"]
+
+[lint.per-file-ignores]
+"tests/*" = ["E402"]          # las pruebas agregan src/ al path antes de importar
+"bench/*" = ["E402"]
+"tablero/*" = ["E501"]        # textos largos para el cliente

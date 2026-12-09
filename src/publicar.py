@@ -11,7 +11,11 @@ Genera, a partir de la capa Oro, el paquete que se entrega a terceros:
 
 La ficha técnica completa está en docs/E3/datasheet.md.
 """
-import hashlib, json, pathlib, sys
+import hashlib
+import json
+import pathlib
+import sys
+
 import pandas as pd
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]

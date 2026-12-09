@@ -1,12 +1,24 @@
 """Pruebas de E3: respaldo de capturas, contratos, procesamiento incremental y publicación. Lotes DE PRUEBA."""
-import hashlib, json, sys, pathlib, zipfile
+import hashlib
+import json
+import pathlib
+import sys
+import zipfile
+
 import numpy as np
 import pandas as pd
 import pytest
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
-import capturas, denue, geo, incremental, linaje, oro, plata, publicar  # noqa: E402
+import capturas  # noqa: E402
+import denue
+import geo
+import incremental
+import linaje
+import oro
+import plata
+import publicar
 from capturas import ErrorContrato  # noqa: E402
 
 

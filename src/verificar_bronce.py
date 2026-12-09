@@ -3,7 +3,8 @@
 E3: la captura vigente es la más reciente que cumple su contrato (capturas.elegir), la misma que
 usa Plata. Antes se leía siempre la última y un JSON cortado detenía aquí todo el workflow.
 """
-import pathlib, sys
+import pathlib
+import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import plata  # noqa: E402

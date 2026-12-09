@@ -7,7 +7,8 @@ tablero muestra los datos nuevos sin tocar código.
 
 Ejecutar:  streamlit run tablero/app.py
 """
-import json, pathlib
+import json
+import pathlib
 
 import numpy as np
 import pandas as pd

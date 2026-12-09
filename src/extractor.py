@@ -1,6 +1,13 @@
 """Extractor etico de capa Bronce: guarda la respuesta CRUDA tal cual llega, con fecha y hash."""
-import hashlib, json, os, sys, time, datetime as dt, pathlib
-import requests, yaml
+import datetime as dt
+import hashlib
+import os
+import pathlib
+import sys
+import time
+
+import requests
+import yaml
 
 UA = "ObservatorioContabilidad-Academico/0.1 (proyecto escolar; contacto en el README del repo)"
 RAIZ = pathlib.Path(__file__).resolve().parents[1]

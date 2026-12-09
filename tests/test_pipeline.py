@@ -1,11 +1,16 @@
 """Pruebas de la puerta de calidad y de la limpieza. Los registros defectuosos aqui son DE PRUEBA, inventados a proposito."""
-import json, sys, pathlib
+import json
+import pathlib
+import sys
+
 import numpy as np
 import pandas as pd
 import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
-import calidad, limpieza, plata  # noqa: E402
+import calidad  # noqa: E402
+import limpieza
+import plata
 
 BASE = dict(fuente="banxico_sie", serie="tipo_cambio_fix_usd_mxn_diario", captura="prueba")
 

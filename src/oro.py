@@ -1,7 +1,11 @@
 """Plata -> Oro: integra las fuentes en una tabla mensual, normaliza, discretiza y reduce."""
-import json, pathlib
+import json
+import pathlib
+
 import pandas as pd
-import limpieza, linaje
+
+import limpieza
+import linaje
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 LINAJE = ("fecha_ingesta", "archivos_bronce", "registros_bronce")

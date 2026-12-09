@@ -1,10 +1,11 @@
 name: captura-bronce
 on:
   schedule:
-    - cron: "0 14 * * 1"
+    - cron: "0 14 * * *"     # diario: el proyecto pide capturar al menos una vez al dia
   workflow_dispatch: {}
 permissions:
-  contents: write
+  contents: write   # guardar las capturas en el repositorio
+  actions: read     # leer la bitacora de ejecuciones (calidad/medir.py)
 jobs:
   capturar:
     runs-on: ubuntu-latest
@@ -17,19 +18,25 @@ jobs:
         env:
           BANXICO_TOKEN: ${{ secrets.BANXICO_TOKEN }}
           INEGI_TOKEN: ${{ secrets.INEGI_TOKEN }}
-      - name: Captura geoespacial (OSM, geoBoundaries y DENUE del INEGI)
-        run: python src/extractor_geo.py
+      - name: Captura geoespacial (OSM, geoBoundaries y DENUE del INEGI), solo los lunes o a mano
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" != "schedule" ]; then python src/extractor_geo.py; fi
         continue-on-error: true   # si una fuente falla se usa su captura anterior
       - run: python src/verificar_bronce.py
       - name: Bronce a Plata y Oro (puerta de calidad)
         run: python src/pipeline.py
       - name: Pruebas
         run: pip install pytest && python -m pytest -q tests
+      - name: Bitacora de fiabilidad (MTBF, MTTR, disponibilidad)
+        continue-on-error: true
+        run: python calidad/medir.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Guardar capturas en el repo
         if: always()
         run: |
           git config user.name "bot-captura"
           git config user.email "bot@users.noreply.github.com"
-          git add datos/ docs/E2/*.png publicacion/
+          git add datos/ docs/E2/*.png publicacion/ calidad/bitacora_capturas.csv calidad/metricas.json
           git diff --cached --quiet || git commit -m "captura bronce $(date -u +%F)"
           git push

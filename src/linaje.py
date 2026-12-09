@@ -7,7 +7,13 @@ Cadena de custodia:
 
 Uso:  python src/linaje.py 2024-06      -> muestra los registros crudos de Bronce que formaron ese mes
 """
-import csv, datetime as dt, hashlib, json, pathlib, sys
+import csv
+import datetime as dt
+import hashlib
+import json
+import pathlib
+import sys
+
 import pandas as pd
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]

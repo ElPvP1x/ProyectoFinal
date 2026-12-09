@@ -10,8 +10,12 @@ Igual que el extractor de Banxico: se guarda la respuesta CRUDA con fecha y hash
 datos/bronce/manifiesto.csv. Una sola consulta por corrida y reintentos con espera
 creciente, para respetar la política de uso de Overpass.
 """
-import sys, time
-import requests, yaml
+import sys
+import time
+
+import requests
+import yaml
+
 from extractor import RAIZ, UA, guardar
 
 ESPERAS = [30, 60, 120, 240]  # segundos entre reintentos (backoff exponencial)
@@ -72,7 +76,9 @@ def geoboundaries(f) -> int:
 
 def denue(f) -> int:
     """Descarga masiva del DENUE (sector 54). Se guarda el zip tal cual llega."""
-    import datetime as dt, io, zipfile
+    import datetime as dt
+    import io
+    import zipfile
     carpeta = RAIZ / "datos" / "bronce" / f["id"] / f["serie"]
     previas = sorted(carpeta.glob("*.zip"))
     if previas and not f.get("forzar", False):

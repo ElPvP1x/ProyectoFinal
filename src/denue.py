@@ -12,7 +12,10 @@ Oro     columnas denue_* en datos/oro/geo_entidades.csv y datos/oro/geo_municipi
 Privacidad: muchos despachos son personas físicas cuyo nombre, teléfono, correo y domicilio
 aparecen en el DENUE. Nada de eso pasa de Bronce: sólo se leen las columnas de CAMPOS.
 """
-import io, pathlib, zipfile
+import io
+import pathlib
+import zipfile
+
 import geopandas as gpd
 import pandas as pd
 
@@ -106,6 +109,7 @@ def mapa(ent: gpd.GeoDataFrame, ruta: pathlib.Path, fecha_denue: str):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+
     from geo import para_dibujar
     e = para_dibujar(ent)
     fig, axs = plt.subplots(1, 2, figsize=(15, 6.2))

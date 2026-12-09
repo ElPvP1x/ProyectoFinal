@@ -17,7 +17,17 @@ borra al terminar: contienen las columnas personales del DENUE y nunca deben que
 Uso:  python laboratorio/experimento/ejecutar.py [--diseno todos|factorial_2k3|...] [--semilla 2026]
 Salida: laboratorio/resultados/e2_<diseño>.csv
 """
-import argparse, itertools, json, pathlib, random, shutil, subprocess, sys, tempfile, zipfile, datetime
+import argparse
+import datetime
+import itertools
+import json
+import pathlib
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
 
 import pandas as pd
 

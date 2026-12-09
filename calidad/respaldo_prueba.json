@@ -1,0 +1,10 @@
+{
+  "paquete": "bronce_20261209T182420Z.tar.gz",
+  "mb": 13.82,
+  "archivos_originales": 31,
+  "archivos_restaurados": 31,
+  "hash_distinto": [],
+  "segundos_respaldo": 2.12,
+  "segundos_restauracion_y_verificacion": 3.3,
+  "resultado": "OK"
+}

@@ -1,5 +1,9 @@
 """Pruebas de E2: linaje Bronce -> Oro y fuente geoespacial. Los lotes sinteticos son DE PRUEBA."""
-import hashlib, json, sys, pathlib
+import hashlib
+import json
+import pathlib
+import sys
+
 import geopandas as gpd
 import pandas as pd
 import pytest
@@ -7,7 +11,8 @@ from shapely.geometry import box
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
-import geo, linaje  # noqa: E402
+import geo  # noqa: E402
+import linaje
 
 
 def _bronce_falso(tmp_path, contenido=b'{"bmx": {"series": [{"datos": []}]}}', registrar=True):
@@ -108,6 +113,7 @@ def test_union_espacial_punto_en_poligono():
 # --- DENUE (segunda fuente geoespacial) ---
 def _denue_falso(tmp_path):
     import zipfile
+
     import denue
     cols = ["id", "clee", "nom_estab", "raz_social", "codigo_act", "nombre_act", "per_ocu", "nom_vial", "numero_ext",
             "cve_ent", "entidad", "cve_mun", "municipio", "telefono", "correoelec", "www", "latitud", "longitud", "fecha_alta"]
