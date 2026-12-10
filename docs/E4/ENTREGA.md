@@ -33,3 +33,7 @@ Las capturas del Sistema Contable se tomaron con un lote sintético de CFDI de a
 ## Calidad en los Sistemas de Información
 
 Evidencia en [`docs/calidad/`](../calidad/): informe y solicitud del Sello TDL (`informe-calidad.md`), requerimientos verificables, plan SQA (IEEE 730), fiabilidad y seguridad medidas, evaluación ISO/IEC 25010 y 25012, MoProSoft/CMMI, retrospectiva PSP y auditoría. Las métricas se regeneran con `calidad/medir.py`, `calidad/evaluar.py` y `calidad/respaldo.py`; el CI (`.github/workflows/ci.yml`) aplica linter, cobertura ≥ 60 %, pip-audit y gitleaks en cada push.
+
+## Reporte de inteligencia para el cliente
+
+[`reporte-inteligencia.md`](reporte-inteligencia.md) y [`Reporte_Inteligencia_Amaro_Monroy.pdf`](Reporte_Inteligencia_Amaro_Monroy.pdf): dos páginas con los tres hallazgos principales (pronóstico del dólar con su rango, perfil municipal de los despachos y confiabilidad de las cifras), la incertidumbre de cada uno y las recomendaciones.
