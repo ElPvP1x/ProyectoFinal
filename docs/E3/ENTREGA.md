@@ -9,6 +9,45 @@
 | Dataset publicado | carpeta [`publicacion/`](../../publicacion/) · GitHub Release `dataset-v1.0.0` |
 | Corrida de GitHub Actions | [corrida 46457821712](https://github.com/ElPvP1x/ProyectoFinal/actions/runs/46457821712) (30-nov-2026): descargó el DENUE, generó `publicacion/` con las 3 tablas y pasó las 28 pruebas |
 
+## Resumen en tres líneas
+
+Se optimizó el pipeline con mejoras medidas contra el tag `e2` (−47.6 % de tiempo con insumos sin cambios, −21.8 % de memoria, 0 de 12 fallas inyectadas sin contener) y se publicó el dataset con licencia abierta y datasheet.
+El análisis multivariado de 213 municipios (PCA y MANOVA) muestra perfiles regionales significativos pero pequeños.
+Se autoevaluó el proceso contra MoProSoft y CMMI y se hizo la retrospectiva PSP; el análisis multivariado y los documentos de calidad se completaron el 9 de diciembre.
+
+## Ingeniería de Datos
+
+| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+|---|---|---|
+| Optimización medida (50) | `bench/benchmark.py`, `docs/E3/benchmark.png`, `docs/E3/benchmark_resumen.csv`, `docs/E3/inyeccion_fallas.csv`, [`docs/E3/ENTREGA.md`](ENTREGA.md) | Desde cero el tiempo no mejora (−2.6 %); se reporta |
+| Dataset publicado (40) | `publicacion/`, `docs/E3/datasheet.md`, `publicacion/LICENCIA.md`, `publicacion/datapackage.json` | CC BY 4.0 y ODbL 1.0; hashes en `SHA256SUMS` |
+
+## Análisis Estadístico
+
+| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+|---|---|---|
+| Matriz y normalidad multivariada (15) | `laboratorio/E3_multivariado_despachos.ipynb`, `laboratorio/figuras/e3_qq_mahalanobis.png`, `e3_correlaciones.png` | Seis variables; Mardia y Henze-Zirkler rechazan normalidad |
+| Componentes principales (35) | `laboratorio/figuras/e3_sedimentacion.png`, `e3_biplot.png`, `laboratorio/resultados/e3_pca_cargas.csv` | Dos componentes con 66 % de varianza, con nombre de negocio |
+| MANOVA (25) | `laboratorio/resultados/e3_manova.csv`, `laboratorio/figuras/e3_permutaciones.png` | Wilks 0.833 y Pillai 0.176 (p = 0.004); permutaciones p = 0.002 |
+| Mapa en el tablero (15) | `tablero/app.py`, `laboratorio/resultados/e3_scores.csv` | Tablero local; sin URL pública |
+
+## Calidad en los Sistemas de Información
+
+| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+|---|---|---|
+| Cierre de la auditoría (30) | `docs/calidad/auditoria.md` (sección 4) | 0 críticos; 4 mayores cerrados y 3 mayores y 4 menores abiertos |
+| Modelos de proceso (25) | `docs/calidad/modelos-proceso.md` | MoProSoft y CMMI con brechas; madurez estimada: 2 |
+| Retrospectiva PSP (25) | `docs/calidad/retrospectiva-psp.md`, `calidad/*.csv` | **Los registros de Cristopher están vacíos**; solo hay datos de Yerik (E2 y E3) |
+| Tendencias (10) | `docs/calidad/informe-calidad.md` |  |
+
+## Relatoría de etapa
+
+[`docs/relatoria-E3.md`](../relatoria-E3.md)
+
+## Issues de la entrega anterior
+
+No hay issues abiertos ni cerrados en el repositorio (consultado en GitHub el 9 de diciembre de 2026): los docentes no dejaron observaciones como issues, así que no hay commits que los cierren.
+
 ## Entregables
 
 | Entregable | Ubicación | Estado |

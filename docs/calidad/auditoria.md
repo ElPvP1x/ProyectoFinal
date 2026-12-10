@@ -6,6 +6,8 @@ Equipo: Cristopher Amaro Granero y Yerik Monroy García · Calidad, unidad 4
 
 **No se realizó.** En el repositorio no hay registro de un reporte de otro equipo sobre este observatorio, ni de uno nuestro sobre otro observatorio, durante la ventana del 19 al 23 de noviembre. Tampoco hay issues de auditoría. Este documento no sustituye esa auditoría y no presenta como externa ninguna revisión hecha por nosotros.
 
+**Actualización del 9 de diciembre de 2026.** El equipo Hadas (Antonio Efraín Arellano Verduzco y Oscar Emiliano Ramírez García) registró una auditoría cruzada de nuestra entrega `e4` (anexo «Registro de auditoría cruzada», fuera del repositorio). Según ese registro, nuestro observatorio recibió una valoración general favorable sin hallazgos específicos, y las pruebas de Hadas al sistema de facturas encontraron un hallazgo **Mayor** (una factura sin UUID entra al total deducible) y uno **Menor** (el Excel no incluye el nombre del XML). Los dos se reprodujeron en [`auditoria-sistema-e4.md`](auditoria-sistema-e4.md) (AS-01 y AS-04), junto con dos hallazgos nuevos propios. Esa auditoría no ocurrió en la ventana del 19 al 23 de noviembre, y no tenemos el reporte de nuestro equipo sobre el observatorio de Hadas.
+
 **Qué hace falta para completarla:**
 
 1. Que la coordinación asigne un equipo auditor.

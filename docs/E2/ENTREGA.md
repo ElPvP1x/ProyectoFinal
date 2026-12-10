@@ -9,6 +9,46 @@
 | Fuente especializada elegida | **Geoespacial**, con dos fuentes cruzadas con GeoPandas: el **DENUE del INEGI** (establecimientos de contabilidad) y **OpenStreetMap** (bancos, oficinas del SAT y recaudadoras), sobre los polígonos de entidades de geoBoundaries / INEGI |
 | Corrida de GitHub Actions | [corrida 46457821712](https://github.com/ElPvP1x/ProyectoFinal/actions/runs/46457821712) (30-nov-2026): descargó el DENUE, generó los mapas y pasó las 28 pruebas |
 
+## Resumen en tres líneas
+
+Se integró una fuente geoespacial (DENUE del INEGI, OpenStreetMap y geoBoundaries) con unión espacial y mapas, sin datos personales.
+Cada registro de Oro se rastrea hasta su archivo de Bronce, su hash y su fecha de captura; la ética y legalidad están declaradas por fuente.
+El experimento factorial redujo 74 % el tiempo de lectura del DENUE y se evaluó el sistema con ISO/IEC 25010 y 25012. La auditoría cruzada no se realizó en la ventana (ver `docs/calidad/auditoria.md`).
+
+## Ingeniería de Datos
+
+| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+|---|---|---|
+| Fuente especializada (45) | `src/extractor_geo.py`, `src/denue.py`, `src/geo.py`, `docs/E2/mapa_despachos_denue.png`, `docs/E2/mapa_infraestructura.png` | Mapa en el tablero local; el tablero no tiene URL pública |
+| Declaración de ética y legalidad (30) | `docs/etica-datos.md` | Licencias, robots.txt, sesgos y privacidad por fuente |
+| Linaje de datos (15) | `src/linaje.py`, `datos/oro/linaje.csv` | 190 de 190 meses y 32 de 32 entidades con linaje |
+
+## Análisis Estadístico
+
+| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+|---|---|---|
+| Diseño y principios (25) | `laboratorio/E2_experimento_factorial.ipynb`, `laboratorio/experimento/` | 2³ con 3 réplicas en bloques y orden aleatorio. Entregado el 9-dic |
+| Dos factores con interacción (20) | `laboratorio/figuras/e2_dos_factores.png`, `e2_interacciones.png` | Formato × columnas; una corrida atípica con causa asignable |
+| Completo vs. fraccionado (20) | `laboratorio/resultados/e2_matriz_2k4.csv`, `e2_resumen.json` | 2⁴ contra 2⁴⁻¹ (I = ABCD); alias y ahorro de 50 % |
+| Análisis y confirmación (25) | `laboratorio/figuras/e2_efectos.png`, `e2_residuos_2k3.png`, `e2_confirmacion.png`, `laboratorio/resultados/e2_optimo.json` | Óptimo predicho 0.126 s; confirmado 0.127 s |
+
+## Calidad en los Sistemas de Información
+
+| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+|---|---|---|
+| Evaluación ISO/IEC 25010 (30) | `docs/calidad/evaluacion-iso.md`, `calidad/evaluacion.json` | Métrica por característica; el experimento es la evidencia de eficiencia de desempeño |
+| Evaluación ISO/IEC 25012 (25) | `docs/calidad/evaluacion-iso.md`, `calidad/evaluacion.json` | Completitud 100 % en las tres tablas publicadas |
+| Antecedentes normativos (10) | `docs/calidad/evaluacion-iso.md`, `docs/calidad/modelos-proceso.md` | ISO/IEC 9126 a SQuaRE; ISO 9001 en la tabla comparativa |
+| Auditoría cruzada (25) | `docs/calidad/auditoria.md`, `docs/calidad/auditoria-sistema-e4.md` | **No se realizó en la ventana del 19 al 23 de nov.** Autoauditoría interna con 12 hallazgos |
+
+## Relatoría de etapa
+
+[`docs/relatoria-E2.md`](../relatoria-E2.md)
+
+## Issues de la entrega anterior
+
+No hay issues abiertos ni cerrados en el repositorio (consultado en GitHub el 9 de diciembre de 2026): los docentes no dejaron observaciones como issues, así que no hay commits que los cierren.
+
 ## Entregables
 
 | Entregable | Ubicación | Estado |

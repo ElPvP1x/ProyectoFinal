@@ -8,6 +8,50 @@
 | Sector | Contabilidad y cumplimiento fiscal (Sistema Contable, Auditor de CFDI 4.0) |
 | Profesores agregados como colaboradores | [usuario 1], [usuario 2], [usuario 3] |
 
+## Resumen en tres líneas
+
+Se automatizó el paso de Bronce a Plata y Oro con una puerta de calidad que manda a cuarentena, con su motivo, los registros inválidos.
+Se pronostica el FIX con cuatro modelos elegidos por su error en datos que no vieron (gana ARIMA(0,1,1)).
+La captura mide su disponibilidad (100 % en 14 días) y el CI corre pruebas, linter, pip-audit y gitleaks. El pronóstico y las métricas se completaron el 9 de diciembre, después de la fecha de entrega.
+
+## Ingeniería de Datos
+
+| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+|---|---|---|
+| Valores faltantes (15) | `docs/E1/limpieza.ipynb` (sección 2), `datos/plata/reporte.json` | MAR; interpolación lineal elegida por error mínimo |
+| Atípicos y ruido (15) | `docs/E1/limpieza.ipynb` (sección 3), `src/limpieza.py` | IQR, Z robusto e Isolation Forest; se marcan, no se borran |
+| Normalización, discretización y reducción (15) | `docs/E1/limpieza.ipynb` (secciones 5 a 7), `datos/oro/reporte.json` | Min-Max y Z-Score; selección por redundancia |
+| Integración de fuentes (20) | `src/plata.py`, `src/oro.py` | Banxico integrada; INEGI sin captura (falta `INEGI_TOKEN`) |
+| Puerta de calidad (25) | `src/calidad.py`, `datos/cuarentena/cuarentena.csv`, `tests/test_pipeline.py` | Pandera con cuarentena y motivo; cuarentena real vacía, probada con un lote de seis defectos |
+
+## Análisis Estadístico
+
+| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+|---|---|---|
+| Caracterización y descomposición (15) | `laboratorio/E1_pronostico_fix.ipynb`, `laboratorio/figuras/e1_serie.png`, `e1_descomposicion.png` | Aditiva; fuerza estacional 0.02 |
+| Estacionariedad y autocorrelación (15) | `laboratorio/figuras/e1_acf_pacf.png`, `laboratorio/reporte-estadistico.md` | ADF p = 0.31 en nivel; d = 1 |
+| Cuatro modelos (25) | `laboratorio/E1_pronostico_fix.ipynb` | Simple, Holt, Holt-Winters y ARIMA(0,1,1) por AIC |
+| Selección por error (20) | `laboratorio/figuras/e1_modelos_prueba.png`, `laboratorio/resultados/` | MAPE a 6 meses: ARIMA 6.10 %, Holt-Winters 6.68 % |
+| Residuos y comunicación (15) | `laboratorio/figuras/e1_residuos.png`, `e1_pronostico.png` | Ljung-Box p = 0.98; intervalo empírico por no normalidad. Entregado el 9-dic |
+
+## Calidad en los Sistemas de Información
+
+| Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
+|---|---|---|
+| Fiabilidad y disponibilidad (25) | `calidad/bitacora_capturas.csv`, `calidad/metricas.json`, `docs/calidad/fiabilidad-seguridad.md` | Disponibilidad 100 % (14 días); tasa de éxito total 77.78 % |
+| Seguridad (15) | `.github/workflows/ci.yml`, `calidad/respaldo.py`, `calidad/respaldo_prueba.json` | gitleaks y pip-audit en CI; respaldo de Bronce probado |
+| Requerimientos (10) | `docs/calidad/requerimientos.md` |  |
+| Plan SQA (25) | `docs/calidad/plan-sqa.md` | Estructura IEEE 730 |
+| Integración continua (15) | `.github/workflows/ci.yml` | Linter, pruebas con cobertura mínima, puerta de datos, pip-audit y gitleaks |
+
+## Relatoría de etapa
+
+[`docs/relatoria-E1.md`](../relatoria-E1.md)
+
+## Issues de la entrega anterior
+
+No hay issues abiertos ni cerrados en el repositorio (consultado en GitHub el 9 de diciembre de 2026): los docentes no dejaron observaciones como issues, así que no hay commits que los cierren.
+
 ## Entregables
 
 | Entregable | Ubicación | Estado |
