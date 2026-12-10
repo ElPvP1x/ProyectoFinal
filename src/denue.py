@@ -12,6 +12,7 @@ Oro     columnas denue_* en datos/oro/geo_entidades.csv y datos/oro/geo_municipi
 Privacidad: muchos despachos son personas físicas cuyo nombre, teléfono, correo y domicilio
 aparecen en el DENUE. Nada de eso pasa de Bronce: sólo se leen las columnas de CAMPOS.
 """
+import csv
 import io
 import pathlib
 import zipfile
@@ -27,9 +28,6 @@ GRANDES = ("11 a 30 personas", "31 a 50 personas", "51 a 100 personas", "101 a 2
 CAJA_MX = (-118.6, 14.3, -86.5, 32.8)
 
 
-BLOQUE = 50_000   # filas por bloque al leer el CSV
-
-
 def _normal(c: str) -> str:
     return c.strip().strip('"').lower()
 
@@ -37,29 +35,31 @@ def _normal(c: str) -> str:
 def leer_csv(ruta: pathlib.Path) -> pd.DataFrame:
     """Lee del zip sólo las columnas de CAMPOS y sólo las filas de contabilidad.
 
-    E3: antes se descomprimía el CSV completo (63 MB) en memoria y se filtraba al final.
-    Ahora se lee por bloques directamente del zip y cada bloque se filtra al llegar, así
-    que en memoria sólo vive un bloque más las filas de contabilidad. Los nombres de columna
-    se comparan sin importar mayúsculas: el DENUE del 20-nov-2026 los cambió a MAYÚSCULAS.
+    E4 (optimización medida): el experimento factorial de Análisis Estadístico
+    (laboratorio/E2_experimento_factorial.ipynb) mostró que el motor pyarrow con lista blanca
+    de columnas es el factor que más reduce el tiempo de lectura (−64 %), sin cambiar una sola
+    fila (huella SHA-256 idéntica en las 94 corridas). Antes se leía por bloques con el motor C.
+    El óptimo del experimento leía un CSV ya descomprimido, pero Bronce se conserva tal como lo
+    publica el INEGI (zip con su hash en el manifiesto), así que aquí se lee del zip.
+    Los nombres de columna se comparan sin importar mayúsculas: el DENUE del 20-nov-2026 los
+    cambió a MAYÚSCULAS.
     """
     from capturas import ErrorContrato
     with zipfile.ZipFile(ruta) as z:
         nombres = [n for n in z.namelist() if n.startswith("conjunto_de_datos/") and n.endswith(".csv")]
         if not nombres:
             raise ErrorContrato(f"el zip no trae conjunto_de_datos/*.csv: {z.namelist()}")
-        with z.open(nombres[0]) as f:
-            bloques = pd.read_csv(io.TextIOWrapper(f, encoding="latin-1"), dtype=str, chunksize=BLOQUE,
-                                  usecols=lambda c: _normal(c) in CAMPOS)
-            partes = []
-            for b in bloques:
-                b.columns = [_normal(c) for c in b.columns]
-                faltan = sorted(set(CAMPOS) - set(b.columns))
-                if faltan:
-                    raise ErrorContrato(f"al CSV del DENUE le faltan columnas: {faltan}")
-                partes.append(b[b["codigo_act"].isin(ACTIVIDADES)])
-    if not partes:
+        datos = z.read(nombres[0])
+    if not datos.strip():
         raise ErrorContrato("el CSV del DENUE está vacío")
-    return pd.concat(partes, ignore_index=True)[CAMPOS]
+    encabezado = next(csv.reader([datos.split(b"\n", 1)[0].decode("latin-1").lstrip("\ufeff")]))
+    columnas = [c for c in encabezado if _normal(c) in CAMPOS]
+    faltan = sorted(set(CAMPOS) - {_normal(c) for c in columnas})
+    if faltan:
+        raise ErrorContrato(f"al CSV del DENUE le faltan columnas: {faltan}")
+    df = pd.read_csv(io.BytesIO(datos), encoding="latin-1", engine="pyarrow", dtype=str, usecols=columnas)
+    df.columns = [_normal(c) for c in df.columns]
+    return df[df["codigo_act"].isin(ACTIVIDADES)].reset_index(drop=True)[CAMPOS]
 
 
 def leer(ruta: pathlib.Path, ficha: dict) -> tuple[pd.DataFrame, pd.DataFrame]:

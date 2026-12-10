@@ -76,3 +76,11 @@ Evidencia en [`docs/calidad/`](../calidad/): informe y solicitud del Sello TDL (
 ## Reporte de inteligencia para el cliente
 
 [`reporte-inteligencia.md`](reporte-inteligencia.md) y [`Reporte_Inteligencia_Amaro_Monroy.pdf`](Reporte_Inteligencia_Amaro_Monroy.pdf): dos páginas con los tres hallazgos principales (pronóstico del dólar con su rango, perfil municipal de los despachos y confiabilidad de las cifras), la incertidumbre de cada uno y las recomendaciones.
+
+## Optimización aplicada (resultado del experimento E2 de Análisis Estadístico)
+
+`src/denue.py` lee ahora el DENUE con el motor pyarrow y lista blanca de columnas, los dos factores del óptimo que no exigen modificar Bronce. Medición con `bench/optimizacion_denue.py` (10 corridas por versión, procesos separados, orden aleatorio): de 1.06 s a 0.67 s (−36 %, IC 95 % de 21 % a 48 %, Welch p < 0.001), mismas 16,988 filas con huella idéntica; la memoria sube de 48 a 136 MB porque ya no se lee por bloques. La inyección de fallas da el mismo resultado que en E3 (11 contenidas, 1 detenida con motivo). Datos: [`optimizacion_denue.csv`](optimizacion_denue.csv) y [`optimizacion_denue.json`](optimizacion_denue.json).
+
+## Relatoría final
+
+[`docs/relatoria-final.md`](../relatoria-final.md) y su PDF: historia de E0 a E4 con las seis preguntas; la reflexión de cada integrante queda para que la escriba cada uno.

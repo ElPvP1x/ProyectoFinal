@@ -1,0 +1,25 @@
+{
+  "captura_bronce": "datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip",
+  "reps_por_version": 10,
+  "commit_antes": "2460ea1",
+  "segundos_media": {
+    "antes": 1.0599,
+    "despues": 0.669
+  },
+  "segundos_de": {
+    "antes": 0.2841,
+    "despues": 0.1104
+  },
+  "memoria_mb_media": {
+    "antes": 47.6,
+    "despues": 136.0
+  },
+  "reduccion_tiempo_pct": 35.7,
+  "reduccion_ic95_pct": [
+    20.9,
+    47.7
+  ],
+  "welch_p": 0.000376,
+  "mismas_filas": true,
+  "filas": 16988
+}
