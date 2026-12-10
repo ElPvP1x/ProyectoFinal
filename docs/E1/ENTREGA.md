@@ -31,7 +31,7 @@ La captura mide su disponibilidad (100 % en 14 días) y el CI corre pruebas, lin
 | Caracterización y descomposición (15) | `laboratorio/E1_pronostico_fix.ipynb`, `laboratorio/figuras/e1_serie.png`, `e1_descomposicion.png` | Aditiva; fuerza estacional 0.02 |
 | Estacionariedad y autocorrelación (15) | `laboratorio/figuras/e1_acf_pacf.png`, `laboratorio/reporte-estadistico.md` | ADF p = 0.31 en nivel; d = 1 |
 | Cuatro modelos (25) | `laboratorio/E1_pronostico_fix.ipynb` | Simple, Holt, Holt-Winters y ARIMA(0,1,1) por AIC |
-| Selección por error (20) | `laboratorio/figuras/e1_modelos_prueba.png`, `laboratorio/resultados/` | MAPE a 6 meses: ARIMA 6.10 %, Holt-Winters 6.68 % |
+| Selección por error (20) | `laboratorio/figuras/e1_modelos_prueba.png`, `laboratorio/resultados/e1_seleccion_modelos.csv` | Origen móvil a 6 meses (36 orígenes): ARIMA MAE 1.146, RMSE 1.427, MAPE 6.10 %; Holt-Winters MAE 1.244, RMSE 1.459, MAPE 6.68 %. Prueba de 12 meses: ARIMA MAE 0.806, RMSE 0.918, MAPE 4.64 %. Criterio fijado antes: menor MAPE a 6 meses |
 | Residuos y comunicación (15) | `laboratorio/figuras/e1_residuos.png`, `e1_pronostico.png` | Ljung-Box p = 0.98; intervalo empírico por no normalidad. Entregado el 9-dic |
 
 ## Calidad en los Sistemas de Información
