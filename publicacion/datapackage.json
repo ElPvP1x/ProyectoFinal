@@ -28,7 +28,7 @@
   ],
   "temporal": {
     "inicio": "2011-01",
-    "fin": "2026-10"
+    "fin": "2026-11"
   },
   "keywords": [
     "contabilidad",
@@ -131,7 +131,7 @@
           "mes"
         ]
       },
-      "filas": 190
+      "filas": 191
     },
     {
       "name": "despachos_contables_municipios",

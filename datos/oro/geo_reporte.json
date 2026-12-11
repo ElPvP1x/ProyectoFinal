@@ -18,7 +18,7 @@
   "entidades_sin_despachos": 5,
   "denue": {
     "capturado": true,
-    "reutilizado": true,
+    "reutilizado": false,
     "capturas_descartadas": [],
     "registros": 16988,
     "validos": 16988,
@@ -36,6 +36,8 @@
     "osm_entre_denue_pct": 0.52,
     "municipios_con_despachos": 992,
     "linaje": {
+      "fuente": "inegi_denue",
+      "serie": "denue_sector54",
       "archivo_bronce": "datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip",
       "sha256_bronce": "f45285df388328968d6896baa94e35e72480294371942dcf02f54243c0770fd8",
       "fecha_ingesta": "2026-11-30T16:09:34Z"
@@ -58,6 +60,8 @@
       "fecha_ingesta": "2026-11-23T14:47:43Z"
     },
     "denue": {
+      "fuente": "inegi_denue",
+      "serie": "denue_sector54",
       "archivo_bronce": "datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip",
       "sha256_bronce": "f45285df388328968d6896baa94e35e72480294371942dcf02f54243c0770fd8",
       "fecha_ingesta": "2026-11-30T16:09:34Z"
