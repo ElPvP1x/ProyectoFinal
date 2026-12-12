@@ -8,3 +8,4 @@ run_id,intento,evento,inicio,fin,resultado,duracion_min
 46457821712,1,workflow_dispatch,2026-11-30T16:05:32Z,2026-11-30T16:09:56Z,success,4.4
 46575411190,1,schedule,2026-12-01T04:23:40Z,2026-12-01T04:26:48Z,success,3.13
 47977763150,1,schedule,2026-12-08T03:18:23Z,2026-12-08T03:23:35Z,success,5.2
+48731908543,1,schedule,2026-12-11T06:53:52Z,2026-12-11T06:55:11Z,success,1.32
