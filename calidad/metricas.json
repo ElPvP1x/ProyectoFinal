@@ -1,22 +1,22 @@
 {
-  "generado": "2026-12-19T18:00:21+00:00",
+  "generado": "2026-12-20T18:06:04+00:00",
   "total": {
     "desde": "2026-11-09T23:00:26+00:00",
-    "hasta": "2026-12-19T18:00:21.060661+00:00",
-    "intentos": 18,
-    "exitosos": 16,
+    "hasta": "2026-12-20T18:06:04.059961+00:00",
+    "intentos": 19,
+    "exitosos": 17,
     "fallas": 2,
-    "tasa_exito_pct": 88.89,
-    "mtbf_horas": 477.46,
+    "tasa_exito_pct": 89.47,
+    "mtbf_horas": 489.5,
     "mttr_horas": 0.044,
     "disponibilidad_pct": 99.991,
-    "horas_observadas": 955.0
+    "horas_observadas": 979.1
   },
   "ultimos_14_dias": {
-    "desde": "2026-12-05T18:00:21.060661+00:00",
-    "hasta": "2026-12-19T18:00:21.060661+00:00",
-    "intentos": 10,
-    "exitosos": 10,
+    "desde": "2026-12-06T18:06:04.059961+00:00",
+    "hasta": "2026-12-20T18:06:04.059961+00:00",
+    "intentos": 11,
+    "exitosos": 11,
     "fallas": 0,
     "tasa_exito_pct": 100.0,
     "mtbf_horas": null,
@@ -26,9 +26,9 @@
   },
   "objetivos_e0": {
     "obj1_ultimas_4_programadas_exitosas_pct": 100.0,
-    "obj2_archivos_bronce": 72,
-    "obj2_en_manifiesto": 72,
-    "obj2_hash_coincide": 72,
+    "obj2_archivos_bronce": 76,
+    "obj2_en_manifiesto": 76,
+    "obj2_hash_coincide": 76,
     "obj2_pct": 100.0,
     "obj3_lineas_codigo_src": 1355,
     "obj3_defectos": {
