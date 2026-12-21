@@ -1,17 +1,17 @@
 {
-  "elementos_bronce": 5246,
-  "validos": 5246,
+  "elementos_bronce": 5282,
+  "validos": 5282,
   "cuarentena": 0,
   "motivos_cuarentena": {},
   "por_categoria": {
-    "banco": 5036,
-    "despacho_contable": 84,
+    "banco": 5058,
+    "despacho_contable": 97,
     "oficina_sat": 63,
-    "recaudacion_local": 58,
+    "recaudacion_local": 59,
     "asesor_fiscal": 5
   },
   "asignacion": {
-    "dentro": 5239,
+    "dentro": 5275,
     "mas_cercana_5km": 7
   },
   "entidades": 32,
@@ -33,7 +33,7 @@
       "dentro": 16961,
       "mas_cercana_5km": 27
     },
-    "osm_entre_denue_pct": 0.52,
+    "osm_entre_denue_pct": 0.6,
     "municipios_con_despachos": 992,
     "linaje": {
       "archivo_bronce": "datos/bronce/inegi_denue/denue_sector54/20261130T160934Z.zip",
@@ -46,9 +46,9 @@
     "puntos": {
       "fuente": "osm_overpass",
       "serie": "infraestructura_contable_mx",
-      "archivo_bronce": "datos/bronce/osm_overpass/infraestructura_contable_mx/20261214T044807Z.json",
-      "sha256_bronce": "8826ef9a6f518b23f20467e54f71e83988b698364daec6699266b23c63705143",
-      "fecha_ingesta": "2026-12-14T04:48:07Z"
+      "archivo_bronce": "datos/bronce/osm_overpass/infraestructura_contable_mx/20261221T215803Z.json",
+      "sha256_bronce": "d03012e2dc3b05a9d8f4ee2445096d1b51618646b85cf2bfd69db5a6515603a4",
+      "fecha_ingesta": "2026-12-21T21:58:03Z"
     },
     "entidades": {
       "fuente": "geoboundaries",
