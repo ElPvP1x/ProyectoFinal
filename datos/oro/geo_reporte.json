@@ -1,17 +1,17 @@
 {
-  "elementos_bronce": 5282,
-  "validos": 5282,
+  "elementos_bronce": 5285,
+  "validos": 5285,
   "cuarentena": 0,
   "motivos_cuarentena": {},
   "por_categoria": {
-    "banco": 5058,
+    "banco": 5060,
     "despacho_contable": 97,
     "oficina_sat": 63,
-    "recaudacion_local": 59,
+    "recaudacion_local": 60,
     "asesor_fiscal": 5
   },
   "asignacion": {
-    "dentro": 5275,
+    "dentro": 5278,
     "mas_cercana_5km": 7
   },
   "entidades": 32,
@@ -46,9 +46,9 @@
     "puntos": {
       "fuente": "osm_overpass",
       "serie": "infraestructura_contable_mx",
-      "archivo_bronce": "datos/bronce/osm_overpass/infraestructura_contable_mx/20261221T215803Z.json",
-      "sha256_bronce": "d03012e2dc3b05a9d8f4ee2445096d1b51618646b85cf2bfd69db5a6515603a4",
-      "fecha_ingesta": "2026-12-21T21:58:03Z"
+      "archivo_bronce": "datos/bronce/osm_overpass/infraestructura_contable_mx/20261228T233649Z.json",
+      "sha256_bronce": "454267463a497b077504af78e2792d6916fb6204a00d6609b6367e7f9de552a2",
+      "fecha_ingesta": "2026-12-28T23:36:49Z"
     },
     "entidades": {
       "fuente": "geoboundaries",
