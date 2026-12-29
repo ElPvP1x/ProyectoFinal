@@ -1,6 +1,6 @@
 {
-  "registros_bronce": 14953,
-  "validos": 14953,
+  "registros_bronce": 14956,
+  "validos": 14956,
   "cuarentena": 0,
   "pct_cuarentena": 0.0,
   "motivos": {},
@@ -45,83 +45,83 @@
       ],
       "linaje": {
         "fuente": "banxico_sie",
-        "archivo_bronce": "datos/bronce/banxico_sie/inpc_general_mensual/20261228T233622Z.json",
+        "archivo_bronce": "datos/bronce/banxico_sie/inpc_general_mensual/20261229T210101Z.json",
         "sha256_bronce": "e5175398d87f926235995257c9b343da3193f417e3ee9283d8fdb54ddec1d4e6",
-        "fecha_ingesta": "2026-12-28T23:36:22Z"
+        "fecha_ingesta": "2026-12-29T21:01:01Z"
       },
       "registros": 203
     },
     "tiie_28_dias_diaria": {
       "faltantes": {
-        "n": 4431,
+        "n": 4432,
         "faltantes": 159,
         "pct": 3.588,
-        "p_mes": 3.9764860239515245e-18,
-        "p_nivel_previo": 0.754899867140203,
-        "p_volatilidad_previa": 0.07778080254784352,
+        "p_mes": 4.083798523669478e-18,
+        "p_nivel_previo": 0.7550263714090482,
+        "p_volatilidad_previa": 0.07703197644851253,
         "mecanismo": "MAR (depende de: mes)"
       },
       "imputacion_evaluada": [
         {
           "metodo": "interpolacion_lineal",
-          "MAE": 0.00797,
-          "RMSE": 0.02011
+          "MAE": 0.00758,
+          "RMSE": 0.01905
         },
         {
           "metodo": "ultimo_valor (ffill)",
-          "MAE": 0.01204,
-          "RMSE": 0.04495
+          "MAE": 0.01012,
+          "RMSE": 0.03099
         },
         {
           "metodo": "media_global",
-          "MAE": 2.11535,
-          "RMSE": 2.52661
+          "MAE": 2.11845,
+          "RMSE": 2.53045
         }
       ],
       "metodo_imputacion": "interpolacion_lineal",
       "atipicos": {
-        "atipico_iqr": 619,
-        "atipico_zrobusto": 431,
-        "atipico_iforest": 44,
-        "consenso_2_o_mas": 431
+        "atipico_iqr": 620,
+        "atipico_zrobusto": 432,
+        "atipico_iforest": 45,
+        "consenso_2_o_mas": 432
       },
       "limites_iqr": [
-        -0.002569342459316365,
-        0.0026566273833849297
+        -0.002570166069802593,
+        0.00265835124927144
       ],
       "linaje": {
         "fuente": "banxico_sie",
-        "archivo_bronce": "datos/bronce/banxico_sie/tiie_28_dias_diaria/20261228T233624Z.json",
-        "sha256_bronce": "af3f6b6db6d2e05a1349cc5b95418d805f997a981e1ebdc094c5752d4d50d45f",
-        "fecha_ingesta": "2026-12-28T23:36:24Z"
+        "archivo_bronce": "datos/bronce/banxico_sie/tiie_28_dias_diaria/20261229T210103Z.json",
+        "sha256_bronce": "9d2c5c36ea85965b7c40956241867f45bb304a6b62d007b24bffebd213c8fe9a",
+        "fecha_ingesta": "2026-12-29T21:01:03Z"
       },
-      "registros": 4272
+      "registros": 4273
     },
     "tipo_cambio_fix_usd_mxn_diario": {
       "faltantes": {
-        "n": 4431,
+        "n": 4432,
         "faltantes": 159,
         "pct": 3.588,
-        "p_mes": 3.9764860239515245e-18,
-        "p_nivel_previo": 0.7666861202880171,
-        "p_volatilidad_previa": 0.09463925093496285,
+        "p_mes": 4.083798523669478e-18,
+        "p_nivel_previo": 0.7691737843573622,
+        "p_volatilidad_previa": 0.09472136693231978,
         "mecanismo": "MAR (depende de: mes)"
       },
       "imputacion_evaluada": [
         {
           "metodo": "interpolacion_lineal",
-          "MAE": 0.07285,
-          "RMSE": 0.10246
+          "MAE": 0.07244,
+          "RMSE": 0.09934
         },
         {
           "metodo": "ultimo_valor (ffill)",
-          "MAE": 0.09486,
-          "RMSE": 0.13386
+          "MAE": 0.09059,
+          "RMSE": 0.12411
         },
         {
           "metodo": "media_global",
-          "MAE": 2.64375,
-          "RMSE": 3.08598
+          "MAE": 2.63875,
+          "RMSE": 3.07541
         }
       ],
       "metodo_imputacion": "interpolacion_lineal",
@@ -132,20 +132,20 @@
         "consenso_2_o_mas": 85
       },
       "limites_iqr": [
-        -0.014432146940987045,
-        0.014144638267562848
+        -0.014426040245378413,
+        0.014136304082809747
       ],
       "linaje": {
         "fuente": "banxico_sie",
-        "archivo_bronce": "datos/bronce/banxico_sie/tipo_cambio_fix_usd_mxn_diario/20261228T233619Z.json",
-        "sha256_bronce": "75ffc23a486fe2c49e4c4404d227e660f693918da93c280d881516fe426cfb16",
-        "fecha_ingesta": "2026-12-28T23:36:19Z"
+        "archivo_bronce": "datos/bronce/banxico_sie/tipo_cambio_fix_usd_mxn_diario/20261229T210059Z.json",
+        "sha256_bronce": "a14f5dd3eb61cd978c5d574da467df3e30a6d00f381028ff95b745f91d251dc4",
+        "fecha_ingesta": "2026-12-29T21:00:59Z"
       },
-      "registros": 4272
+      "registros": 4273
     },
     "valor_udis_diario": {
       "faltantes": {
-        "n": 6206,
+        "n": 6207,
         "faltantes": 0,
         "pct": 0.0,
         "p_mes": null,
@@ -156,38 +156,38 @@
       "imputacion_evaluada": [
         {
           "metodo": "interpolacion_lineal",
-          "MAE": 1e-05,
-          "RMSE": 8e-05
+          "MAE": 3e-05,
+          "RMSE": 0.00014
         },
         {
           "metodo": "ultimo_valor (ffill)",
-          "MAE": 0.00101,
-          "RMSE": 0.00129
+          "MAE": 0.00103,
+          "RMSE": 0.00132
         },
         {
           "metodo": "media_global",
-          "MAE": 1.11433,
-          "RMSE": 1.31296
+          "MAE": 1.12311,
+          "RMSE": 1.32658
         }
       ],
       "metodo_imputacion": "no aplica",
       "atipicos": {
-        "atipico_iqr": 249,
-        "atipico_zrobusto": 95,
+        "atipico_iqr": 250,
+        "atipico_zrobusto": 96,
         "atipico_iforest": 62,
-        "consenso_2_o_mas": 95
+        "consenso_2_o_mas": 96
       },
       "limites_iqr": [
-        -0.0002440670739642936,
-        0.00048753468055218185
+        -0.00024409536315070368,
+        0.0004875830564633754
       ],
       "linaje": {
         "fuente": "banxico_sie",
-        "archivo_bronce": "datos/bronce/banxico_sie/valor_udis_diario/20261228T233627Z.json",
-        "sha256_bronce": "e8447541ee698c3b383eaa127b22bc2f45e0b398c5e6aca59d3d8f05d86549fd",
-        "fecha_ingesta": "2026-12-28T23:36:27Z"
+        "archivo_bronce": "datos/bronce/banxico_sie/valor_udis_diario/20261229T210106Z.json",
+        "sha256_bronce": "0679234311530f6a2073c2f0e4685be35e3391c431dd7759e237142196ca863d",
+        "fecha_ingesta": "2026-12-29T21:01:06Z"
       },
-      "registros": 6206
+      "registros": 6207
     }
   },
   "capturas_descartadas": []
